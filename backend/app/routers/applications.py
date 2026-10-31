@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from .. import ai, matching, services, supa
 from ..auth import User, get_user, member_session
 from ..errors import ApiError
+from ..image_rules import PhotoRuleError, check_photo_bytes
 from ..util import hamming_hex, mask
 
 router = APIRouter(prefix="/api/v1", tags=["resident"])
@@ -246,14 +247,12 @@ async def upload_document(app_id: uuid.UUID, doc_type: str = Form(..., pattern=r
     """Simplest path for the app: send the photo here; the backend stores it privately and reads it."""
     a = await owned_app(app_id, user, member_id, select="id,status")
     must_be_draft(a)
-    ctype = (photo.content_type or "").split(";")[0]
-    if ctype not in PHOTO_TYPES:
-        raise ApiError(422, "UNPROCESSABLE_IMAGE", "Photo must be JPEG, PNG or WebP", "photo")
-    data = await photo.read(MAX_PHOTO + 1)
-    if len(data) > MAX_PHOTO:
-        raise ApiError(413, "TOO_LARGE", "Photo is larger than 5 MB", "photo")
-    if len(data) < 1000:
-        raise ApiError(422, "UNPROCESSABLE_IMAGE", "Photo is empty", "photo")
+    data = await photo.read(MAX_PHOTO + 1)  # never read more than the cap
+    try:
+        info = check_photo_bytes(data)  # real file type from the bytes (not the header), 5 MB, 200-6000 px
+    except PhotoRuleError as e:
+        raise ApiError(e.status, e.code, e.message, "photo")
+    ctype = info.mime
     try:
         q = json.loads(quality) if quality else None
     except ValueError:

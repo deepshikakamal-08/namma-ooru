@@ -46,3 +46,29 @@ New project → root directory `app` → framework Vite → add the `.env` value
 - Questions and results are read aloud with Sarvam's Tamil voice; if that fails, the phone's own voice is used.
 - Every answer can be typed. Every misread document field can be corrected.
 - The declaration wording is ours; have it reviewed before a real pilot.
+
+## Camera (in-app only)
+
+Document photos come from the device camera only. The APK uses `@capacitor/camera`
+with `CameraSource.Camera`, so there is no gallery picker. (A browser cannot fully
+block the gallery; only the APK can.)
+
+### Android permissions
+`android/app/src/main/AndroidManifest.xml` must contain:
+
+```xml
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+```
+
+### Build the APK
+```bash
+cd app
+npm install
+npm run build
+npx cap sync android
+npx cap open android      # Android Studio: Build > Build APK(s)
+# or: cd android && ./gradlew assembleDebug
+```
+Install with `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`.

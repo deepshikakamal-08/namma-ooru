@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, type AppDoc, type Application, type DocSpec, type Extracted, type Service } from "../api";
 import { MAX_PHOTO_SIDE } from "../config";
 import { inspect, type Inspection } from "../lib/quality";
+import { takePhoto } from "../lib/camera";
 import { go, useApp } from "../store";
 import { Btn, ErrorBox, Screen, Spinner } from "../ui";
 import { service as getService } from "./data";
@@ -37,10 +38,25 @@ function DocCard({ spec, doc, appId, onChange }: { spec: DocSpec; doc?: AppDoc; 
   const [edit, setEdit] = useState<Partial<Extracted> | null>(null);
   const [dup, setDup] = useState(false);
 
+  // In-app camera only. On the phone app (APK) this opens the camera directly, with no gallery.
+  // In a web browser we fall back to the file input with capture="environment".
+  async function shoot() {
+    setError(null);
+    try {
+      const r = await takePhoto();
+      if (r.kind === "photo") await gotPhoto(r.dataUrl);
+      else if (r.kind === "use-file-input") input.current?.click();
+      else if (r.kind === "denied") setError(new Error(t("cameraDenied")));
+    } catch (e) { setError(e); }
+  }
+
   async function picked(f?: File | null) {
     if (!f) return;
+    await gotPhoto(await readFile(f));
+  }
+
+  async function gotPhoto(url: string) {
     setError(null);
-    const url = await readFile(f);
     const insp = await inspect(url).catch(() => ({ ok: true, quality: { blur: 0, brightness: 0, glare: 0 }, phash: "" } as Inspection));
     if (insp.ok) upload(url, insp); else setPending({ url, insp });
   }
@@ -84,7 +100,7 @@ function DocCard({ spec, doc, appId, onChange }: { spec: DocSpec; doc?: AppDoc; 
           <img src={pending.url} alt="" className="thumb" />
           <p>{t(pending.insp.reason ?? "blur")}</p>
           <div className="two">
-            <Btn onClick={() => input.current?.click()}>{t("retake")}</Btn>
+            <Btn onClick={shoot}>{t("retake")}</Btn>
             <Btn kind="ghost" onClick={() => upload(pending.url, pending.insp)}>{t("useAnyway")}</Btn>
           </div>
         </div>
@@ -113,12 +129,12 @@ function DocCard({ spec, doc, appId, onChange }: { spec: DocSpec; doc?: AppDoc; 
           {!edit && (
             <div className="two">
               <Btn kind="ghost" onClick={() => setEdit({ ...(ex ?? {}) })}><Icon name="edit" size={18} /> {t("change")}</Btn>
-              <Btn kind="ghost" onClick={() => input.current?.click()}>{t("retake")}</Btn>
+              <Btn kind="ghost" onClick={shoot}>{t("retake")}</Btn>
             </div>
           )}
         </>
       ) : (
-        <Btn big onClick={() => input.current?.click()}><Icon name="camera" /> {t("takePhoto")}</Btn>
+        <Btn big onClick={shoot}><Icon name="camera" /> {t("takePhoto")}</Btn>
       )}
       {dup && <p className="note">{t("duplicate")}</p>}
       <ErrorBox error={error} />

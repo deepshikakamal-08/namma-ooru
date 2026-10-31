@@ -57,6 +57,7 @@ const T = {
   // documents
   documents: { ta: "ஆவணங்கள்", en: "Documents" },
   docsIntro: { ta: "ஒவ்வொரு ஆவணத்தையும் படம் எடுங்கள். ஆதார் கட்டாயம்.", en: "Take a photo of each document. Aadhaar is required." },
+  cameraDenied: { ta: "கேமரா அனுமதி தேவை. அமைப்புகளில் கேமராவை அனுமதிக்கவும்.", en: "Camera permission is needed. Please allow the camera in Settings." },
   takePhoto: { ta: "படம் எடு", en: "Take photo" },
   retake: { ta: "மீண்டும் எடு", en: "Retake" },
   useAnyway: { ta: "இதையே பயன்படுத்து", en: "Use anyway" },

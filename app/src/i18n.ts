@@ -22,7 +22,6 @@ const T = {
   usePhone: { ta: "கைபேசி மூலம் உள்நுழைய", en: "Log in with mobile instead" },
   email: { ta: "மின்னஞ்சல்", en: "Email" },
   password: { ta: "கடவுச்சொல்", en: "Password" },
-  officerLink: { ta: "அலுவலர் உள்நுழைவு", en: "Officer login" },
   wrongOtp: { ta: "OTP தவறு. மீண்டும் முயற்சிக்கவும்.", en: "Wrong OTP. Please try again." },
   // members
   whoIsUsing: { ta: "யார் பயன்படுத்துகிறார்கள்?", en: "Who is using the phone?" },

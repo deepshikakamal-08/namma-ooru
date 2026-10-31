@@ -20,25 +20,22 @@ Data flow: **App → Backend (FastAPI) → Supabase (Postgres + Auth + Storage)*
 
 See `PHASE2_STATUS.md` for progress, and each folder's README to run it.
 
-## Roles (who can do what)
-| Role | Who | Opens | Can do |
-|---|---|---|---|
-| **Super admin** | Namma Ooru team | `#/superadmin` | Create / suspend departments, create admin logins, overview of every department, all activity |
-| **Admin** | Local body / department head | `#/admin` | Create / disable officer logins in own department, department dashboard, own activity |
-| **Officer** | Department staff | `#/officer` | Inbox of own department, approve / return |
-| **Resident** | Citizen | app home | Apply, check, submit, track |
+## Pages and roles
+| Page | Who | Sign-in |
+|---|---|---|
+| Landing site + **resident app** (`/`, Android APK) | Residents (clients) only, no staff links | Phone OTP + family PIN |
+| **Staff portal** `/staff` | Officers + department admins (same portal; the admin gets Dashboard + Officers tabs) | Email + password |
+| **Super admin** `/superadmin` | Namma Ooru team | Email + password **+ authenticator code (two-step)** |
 
+- **Super admin:** create / suspend departments, create admin logins, overview of every department, all activity.
+- **Admin:** applications of own department, department dashboard, create / disable officer logins, own activity.
+- **Officer:** applications of own department (approve / return), own activity.
 Each level creates logins only for the level below. Every request is checked three times:
-the app's route guard → the API (role + department) → the database (row-level security).
+the page (role + route guard) → the API (role + department) → the database (row-level security).
 
 **Set up once:** run `backend/supabase/03_roles_departments.sql` in Supabase, then make yourself super admin:
 `update public.profiles set role = 'superadmin', department_id = null where id = '<your uid>';`
-Log in at `<app>/#/superadmin` and create departments, admins and officers from the screens.
-
-## Two-step verification (MFA) for staff
-Officers, admins and the super admin sign in with **password + a 6-digit code** from an authenticator app
-(Google Authenticator / Microsoft Authenticator). The first sign-in shows a QR code to set it up.
-The backend refuses staff requests whose token has not passed MFA (`aal2`). Residents use phone OTP + family PIN.
-- Supabase → Authentication → Multi-Factor: **Authenticator app (TOTP) = enabled** (free).
-- Lost phone: admin / super admin → staff list → **Reset 2-step**.
-- Emergency switch only: `STAFF_MFA=off` (backend) and `VITE_STAFF_MFA=off` (app).
+Supabase → Authentication → Multi-Factor: **Authenticator app (TOTP) = enabled**.
+Open `<app>/superadmin`, set up the authenticator, then create departments and admins.
+Share the `/staff` link only with officers and admins (it is not linked anywhere public).
+Emergency switch for the super-admin two-step check: `STAFF_MFA=off` (backend) + `VITE_STAFF_MFA=off` (app).

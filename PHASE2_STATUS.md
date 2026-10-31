@@ -15,9 +15,10 @@ Super admin → admin → officer → resident. Departments table, department-sc
 dashboard, create / disable logins (Supabase Admin API), activity log per department, route guard in
 the app. Tests: `python backend/tests/test_roles.py` → 23/23.
 
-## Two-step verification for staff (added)
-Password + authenticator-app code (Supabase TOTP) for officer / admin / super admin; backend requires `aal2`
-on every staff endpoint; "Reset 2-step" for lost phones. Tests: `python backend/tests/test_roles.py` → 30/30.
+## Separate pages + two-step for super admin (mentor feedback)
+Resident app + landing: clients only. `/staff`: officers + department admins share one portal (admin sees
+extra tabs). `/superadmin`: separate page, password + authenticator code (Supabase TOTP); the API requires
+`aal2` for the super admin. Tests: `python backend/tests/test_roles.py` → 29/29.
 
 ## Photo safety + load test (added)
 - In-app camera only on the phone app (Capacitor Camera, no gallery); web falls back to the camera input.

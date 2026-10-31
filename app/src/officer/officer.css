@@ -139,3 +139,14 @@
 .ofc-qr img { width: 184px; height: 184px; }
 .ofc-secret { background: #f3f6f4; border-radius: 6px; padding: 0.4rem 0.6rem; word-break: break-all; font-size: 0.9rem; margin-top: 0.2rem; }
 .ofc-code { font-size: 1.4rem; letter-spacing: 0.4em; text-align: center; font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+/* super admin page: darker header, so it is never confused with the staff portal */
+.ofc-super .ofc-top { background: #06351f; }
+
+/* header: keep labels on one line; on narrower screens the tabs move to their own row */
+.ofc-brand, .ofc-navbtn, .ofc-top-right .ofc-btn { white-space: nowrap; }
+.ofc-top-right .ofc-muted { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1150px) {
+  .ofc-top { flex-wrap: wrap; }
+  .ofc-nav { order: 3; width: 100%; }
+}

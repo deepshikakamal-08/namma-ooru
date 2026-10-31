@@ -108,11 +108,7 @@ async def f_noop(*a, **k):
 supa.select, supa.insert, supa.update, supa.audit = f_select, f_insert, f_update, f_audit
 supa.auth_user, supa.create_login, supa.set_login_blocked = f_auth_user, f_create_login, f_noop
 supa.signed_url = f_noop
-supa.reset_mfa = lambda uid: f_count()
 
-
-async def f_count():
-    return 1
 services.load()
 client = TestClient(app)
 H = lambda who, aal="aal2": {"Authorization": f"Bearer {tok(who, aal)}"}  # noqa: E731
@@ -167,7 +163,9 @@ def run():
     r = client.post(f"/api/v1/panchayat/applications/{A2}/decision", headers=H("of1"), json={"decision": "approve"})
     check("officer cannot decide another dept's application", r.status_code == 404, r.text)
     r = client.get("/api/v1/panchayat/inbox", headers=H("ad1"))
-    check("admin is not an officer (inbox 403)", r.status_code == 403, r.text)
+    check("admin shares the staff portal: sees own dept inbox", r.status_code == 200 and [a["ref_no"] for a in r.json()] == ["NO-2026-00112"], r.text)
+    r = client.get("/api/v1/panchayat/inbox", headers=H("sa"))
+    check("super admin is not in the staff portal (inbox 403)", r.status_code == 403, r.text)
 
     r = client.patch(f"/api/v1/admin/staff/{OF1}", headers=H("ad1"), json={"active": False})
     check("admin disables own officer", r.status_code == 200 and r.json()["active"] is False, r.text)
@@ -182,21 +180,16 @@ def run():
     r = client.get("/api/v1/admin/activity", headers=H("ad1"))
     check("admin activity only own dept", r.status_code == 200 and "admin_created" not in [a["action"] for a in r.json()], r.text)
 
-    r = client.post(f"/api/v1/admin/staff/{OF2}/reset-mfa", headers=H("ad1"))
-    check("admin cannot reset MFA of another dept's officer (403)", r.status_code == 403, r.text)
-    r = client.post(f"/api/v1/admin/staff/{OF2}/reset-mfa", headers=H("sa"))
-    check("super admin resets an officer's MFA", r.status_code == 200 and r.json()["reset"] is True, r.text)
-
-    # two-step verification (MFA): staff need "aal2"; residents do not
+    # two-step verification (MFA): only the SUPER ADMIN needs "aal2"
     auth._cache.clear()
     r = client.get("/api/v1/admin/overview", headers=H("sa", "aal1"))
     check("super admin without MFA is blocked", r.status_code == 403 and r.json()["error"]["code"] == "MFA_REQUIRED", r.text)
+    r = client.get("/api/v1/admin/overview", headers=H("sa", "aal2"))
+    check("super admin with MFA gets in", r.status_code == 200, r.text)
     r = client.get("/api/v1/admin/dashboard", headers=H("ad1", "aal1"))
-    check("admin without MFA is blocked", r.status_code == 403 and r.json()["error"]["code"] == "MFA_REQUIRED", r.text)
+    check("admin does not need MFA", r.status_code == 200, r.text)
     r = client.get("/api/v1/panchayat/inbox", headers=H("of2", "aal1"))
-    check("officer without MFA is blocked", r.status_code == 403 and r.json()["error"]["code"] == "MFA_REQUIRED", r.text)
-    r = client.get("/api/v1/panchayat/inbox", headers=H("of2", "aal2"))
-    check("officer with MFA gets in", r.status_code == 200, r.text)
+    check("officer does not need MFA", r.status_code == 200, r.text)
     r = client.get("/api/v1/members", headers=H("res", "aal1"))
     check("resident does not need MFA (OTP + PIN)", r.status_code == 200, r.text)
 

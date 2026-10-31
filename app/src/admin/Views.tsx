@@ -78,12 +78,6 @@ function CreateLogin({ title, onCreate }: { title: string; onCreate: (email: str
 }
 
 function StaffTable({ rows, onToggle, showWork }: { rows: Staff[]; onToggle: (s: Staff) => void; showWork?: boolean }) {
-  const [note, setNote] = useState<string | null>(null);
-  async function resetMfa(s: Staff) {
-    if (!window.confirm(`Reset two-step verification for ${s.display_name}? They will set up their authenticator again at next sign-in.`)) return;
-    try { await adminApi.resetMfa(s.id); setNote(`Two-step verification reset for ${s.display_name}.`); }
-    catch (e) { setNote(e instanceof Error ? e.message : "Failed"); }
-  }
   if (!rows.length) return <div className="ofc-card ofc-empty">No logins yet</div>;
   return (
     <div className="ofc-card ofc-table-wrap">
@@ -97,14 +91,12 @@ function StaffTable({ rows, onToggle, showWork }: { rows: Staff[]; onToggle: (s:
               {showWork && <td>{s.approved ?? 0}</td>}
               {showWork && <td>{s.returned ?? 0}</td>}
               <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                <button className="ofc-btn ofc-btn-ghost" onClick={() => resetMfa(s)} title="Lost phone? Remove their authenticator">Reset 2-step</button>{" "}
                 <button className={`ofc-btn ${s.active ? "ofc-btn-ghost" : "ofc-btn-primary"}`} onClick={() => onToggle(s)}>{s.active ? "Disable" : "Enable"}</button>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      {note && <p className="ofc-ok" style={{ margin: "0.6rem 1rem" }}>{note}</p>}
     </div>
   );
 }

@@ -1,12 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { login, verifyMfa, USE_MOCK, type LoginStep } from "./api";
+import type { StaffRole } from "./types";
 import { Logo } from "../icons";
 import "./officer.css";
 
-// Staff sign-in: 1) email + password  2) two-step verification with an authenticator app
+// Sign-in for the staff portal (officer, admin: email + password) and the super admin page
+// (email + password, then two-step verification with an authenticator app:
 // (first time: scan a QR code to set it up; after that: just type the 6-digit code).
-export default function Login({ onDone }: { onDone: () => void }) {
-  const [email, setEmail] = useState(USE_MOCK ? "officer.demo@nammaooru.test" : "");
+export default function Login({ onDone, allowed, title, subtitle }: { onDone: () => void; allowed: StaffRole[]; title: string; subtitle: string }) {
+  const superPage = allowed.includes("superadmin");
+  const [email, setEmail] = useState(USE_MOCK ? (allowed.includes("superadmin") ? "superadmin@nammaooru.test" : "officer.demo@nammaooru.test") : "");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<LoginStep | null>(null);
@@ -26,7 +29,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
       setBusy(false);
     }
   }
-  const submitPassword = (e: FormEvent) => { e.preventDefault(); run(() => login(email.trim(), password)); };
+  const submitPassword = (e: FormEvent) => { e.preventDefault(); run(() => login(email.trim(), password, allowed)); };
   const submitCode = (e: FormEvent) => {
     e.preventDefault();
     if (step && step.step !== "done") run(() => verifyMfa(step.pending, step.factorId, code));
@@ -44,7 +47,7 @@ export default function Login({ onDone }: { onDone: () => void }) {
     <div className="ofc ofc-login-wrap">
       {!step || step.step === "done" ? (
         <form className="ofc-card ofc-login" onSubmit={submitPassword}>
-          <div className="ofc-login-head"><Logo size={40} /><div><h1>Staff login</h1><p className="ofc-muted">Namma Ooru · officers, admins and super admin</p></div></div>
+          <div className="ofc-login-head"><Logo size={40} /><div><h1>{title}</h1><p className="ofc-muted">{subtitle}</p></div></div>
           <label className="ofc-label">
             Email
             <input className="ofc-input" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" />
@@ -54,14 +57,14 @@ export default function Login({ onDone }: { onDone: () => void }) {
             <input className="ofc-input" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
           </label>
           {error && <p className="ofc-error">{error}</p>}
-          <button className="ofc-btn ofc-btn-primary ofc-btn-big" disabled={busy}>{busy ? "Signing in…" : "Continue"}</button>
-          <p className="ofc-muted ofc-small">Step 1 of 2 · Next: code from your authenticator app</p>
-          {USE_MOCK && <p className="ofc-muted ofc-small">Demo mode: password demo123, code 123456</p>}
+          <button className="ofc-btn ofc-btn-primary ofc-btn-big" disabled={busy}>{busy ? "Signing in…" : superPage ? "Continue" : "Sign in"}</button>
+          {superPage && <p className="ofc-muted ofc-small">Step 1 of 2 · Next: code from your authenticator app</p>}
+          {USE_MOCK && <p className="ofc-muted ofc-small">Demo mode: password demo123{superPage ? ", code 123456" : ""}</p>}
         </form>
       ) : step.step === "enroll" ? (
         <form className="ofc-card ofc-login ofc-login-wide" onSubmit={submitCode}>
           <h1>Set up two-step verification</h1>
-          <p className="ofc-muted">Staff accounts need a second step. You do this once.</p>
+          <p className="ofc-muted">The super admin account needs a second step. You do this once.</p>
           <ol className="ofc-steps">
             <li>Install <b>Google Authenticator</b> or <b>Microsoft Authenticator</b> on your phone.</li>
             <li>In the app, tap <b>+</b> → <b>Scan a QR code</b>, and scan this:

@@ -123,17 +123,6 @@ async def set_login_blocked(user_id: str, blocked: bool) -> None:
     _check(r, "update login")
 
 
-async def reset_mfa(user_id: str) -> int:
-    """Remove a user's authenticator (lost phone). They set up a new one at next sign-in."""
-    r = await _req("GET", f"/auth/v1/admin/users/{user_id}/factors")
-    _check(r, "list factors")
-    factors = r.json() if isinstance(r.json(), list) else r.json().get("factors", [])
-    for f in factors:
-        d = await _req("DELETE", f"/auth/v1/admin/users/{user_id}/factors/{f['id']}")
-        _check(d, "remove factor")
-    return len(factors)
-
-
 # ---------------- Storage (private bucket) ----------------
 def _obj(path: str) -> str:
     return quote(path, safe="/")

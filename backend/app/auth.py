@@ -4,7 +4,7 @@
 - require_officer / require_admin / require_superadmin / require_staff check the role (and that the
   account is active and, for officers/admins, has a department).
 - member sessions: after the right 4-digit PIN, a 30-minute signed token (X-Member-Session).
-- staff must have passed two-step verification (token "aal" = "aal2") unless STAFF_MFA=off.
+- the super admin must have passed two-step verification (token "aal" = "aal2") unless STAFF_MFA=off.
 - PINs are stored only as a salted PBKDF2 hash (Python standard library, nothing to install).
 """
 import base64
@@ -84,7 +84,8 @@ def _aal(token: str) -> Optional[str]:
 
 
 def _need_mfa(user: User) -> None:
-    if config.STAFF_MFA and user.aal != "aal2":
+    """Two-step verification is required for the SUPER ADMIN only (mentor decision)."""
+    if user.is_superadmin and config.STAFF_MFA and user.aal != "aal2":
         raise ApiError(403, "MFA_REQUIRED", "Two-step verification needed. Please sign in again with your authenticator code")
 
 
@@ -95,18 +96,17 @@ def forget(user_id: str) -> None:
 
 
 async def require_officer(user: User = Depends(get_user)) -> User:
-    if not user.is_officer:
-        raise ApiError(403, "FORBIDDEN", "Officer access only")
-    _need_mfa(user)
+    """Department staff (officer or department admin), in the shared staff portal. Always own department."""
+    if not (user.is_officer or user.is_admin):
+        raise ApiError(403, "FORBIDDEN", "Officer or admin access only")
     if not user.department_id:
-        raise ApiError(403, "NO_DEPARTMENT", "This officer is not assigned to a department yet")
+        raise ApiError(403, "NO_DEPARTMENT", "This account is not assigned to a department yet")
     return user
 
 
 async def require_admin(user: User = Depends(get_user)) -> User:
     if not user.is_admin:
         raise ApiError(403, "FORBIDDEN", "Admin access only")
-    _need_mfa(user)
     if not user.department_id:
         raise ApiError(403, "NO_DEPARTMENT", "This admin is not assigned to a department yet")
     return user

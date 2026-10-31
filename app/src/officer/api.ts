@@ -52,11 +52,8 @@ export function logout() {
 
 const STAFF_ROLES: (string | undefined)[] = ["panchayat", "admin", "superadmin"];
 
-/** Where each role lands after signing in (and the only area it may open). */
-export const HOME: Record<StaffRole, string> = { panchayat: "officer", admin: "admin", superadmin: "superadmin" };
-
 // ---------- staff sign-in: password, then two-step verification (authenticator app, TOTP) ----------
-export const MFA_ON = env.VITE_STAFF_MFA !== "off"; // staff MFA is on unless explicitly switched off
+export const MFA_ON = env.VITE_STAFF_MFA !== "off"; // super-admin two-step verification, on unless switched off
 interface Pending { token: string; email: string; role: StaffRole }
 export type LoginStep =
   | { step: "done"; session: Session }
@@ -81,13 +78,21 @@ function finish(p: Pending): LoginStep {
   return { step: "done", session: s };
 }
 
-export async function login(email: string, password: string): Promise<LoginStep> {
+const WRONG_PORTAL: Record<StaffRole, string> = {
+  superadmin: "This is the staff portal. The super admin signs in on the super admin page.",
+  admin: "This page is for the Namma Ooru super admin only. Department admins use the staff portal.",
+  panchayat: "This page is for the Namma Ooru super admin only. Officers use the staff portal.",
+};
+
+/** allowed = the roles this page accepts (staff portal: officer + admin; super admin page: superadmin). */
+export async function login(email: string, password: string, allowed: StaffRole[]): Promise<LoginStep> {
   if (USE_MOCK) {
     await wait(300);
     if (password !== "demo123") throw new ApiError("UNAUTHENTICATED", "Wrong email or password (demo password: demo123)");
     const role: StaffRole = email.startsWith("super") ? "superadmin" : email.startsWith("admin") ? "admin" : "panchayat";
+    if (!allowed.includes(role)) throw new ApiError("FORBIDDEN", WRONG_PORTAL[role]);
     const pending = { token: "mock-token", email: email || "officer.demo", role };
-    return MFA_ON ? { step: "enroll", pending, factorId: "mock", qr: "", secret: "DEMO SECRET ONLY" } : finish(pending);
+    return MFA_ON && role === "superadmin" ? { step: "enroll", pending, factorId: "mock", qr: "", secret: "DEMO SECRET ONLY" } : finish(pending);
   }
   if (!SB_URL || !SB_ANON) throw new ApiError("CONFIG", "Supabase URL / anon key missing in app/.env");
 
@@ -109,8 +114,9 @@ export async function login(email: string, password: string): Promise<LoginStep>
   const role = Array.isArray(rows) ? rows[0]?.role : undefined;
   if (!STAFF_ROLES.includes(role)) throw new ApiError("FORBIDDEN", "This account is not a staff account");
   if (rows[0]?.active === false) throw new ApiError("FORBIDDEN", "This account has been disabled. Contact your administrator");
+  if (!allowed.includes(role)) throw new ApiError("FORBIDDEN", WRONG_PORTAL[role as StaffRole]);
   const pending: Pending = { token, email, role };
-  if (!MFA_ON) return finish(pending);
+  if (!MFA_ON || role !== "superadmin") return finish(pending); // two-step verification: super admin only
 
   // 3. Two-step verification: use the verified authenticator, or set one up the first time
   const user = await sb<{ factors?: { id: string; factor_type: string; status: string }[] }>("/auth/v1/user", token);

@@ -207,21 +207,6 @@ async def set_staff_active(user_id: uuid.UUID, body: StaffPatch, user: User = De
     return {**_staff_view(target), "active": body.active}
 
 
-@router.post("/staff/{user_id}/reset-mfa")
-async def reset_staff_mfa(user_id: uuid.UUID, user: User = Depends(require_manager)):
-    """Lost phone: remove the staff member's authenticator so they can set up a new one."""
-    rows = await supa.select("profiles", id=f"eq.{user_id}", select="*")
-    if not rows or rows[0].get("role") not in ("panchayat", "admin"):
-        raise ApiError(404, "NOT_FOUND", "Staff member not found")
-    target = rows[0]
-    if user.is_admin and (target["role"] != "panchayat" or target.get("department_id") != user.department_id):
-        raise ApiError(403, "FORBIDDEN", "You can only manage officers of your own department")
-    removed = await supa.reset_mfa(str(user_id))
-    auth.forget(str(user_id))
-    await supa.audit(None, user.id, "mfa_reset", {"target": target.get("display_name")})
-    return {"reset": True, "removed": removed}
-
-
 # ---------------- dashboard + activity ----------------
 @router.get("/dashboard")
 async def dashboard(department_id: Optional[uuid.UUID] = Query(None), user: User = Depends(require_manager)):

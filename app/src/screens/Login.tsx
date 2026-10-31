@@ -66,7 +66,6 @@ export default function Login() {
       )}
       <div className="center-links">
         <button className="link" onClick={() => { setMode(mode === "phone" ? "email" : "phone"); setError(null); }}>{mode === "phone" ? t("useEmail") : t("usePhone")}</button>
-        <a className="link" href="#/officer">{t("officerLink")}</a>
       </div>
     </Screen>
   );

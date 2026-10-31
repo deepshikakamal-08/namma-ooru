@@ -112,15 +112,6 @@
       "status": "used_for_detail_check"
     },
     {
-      "key": "identity_proof",
-      "name": {
-        "en": "Applicant identity proof",
-        "ta": "விண்ணப்பதாரர் அடையாளச் சான்று"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
       "key": "transfer_deed",
       "name": {
         "en": "Registered sale / gift / settlement deed, or inheritance evidence",

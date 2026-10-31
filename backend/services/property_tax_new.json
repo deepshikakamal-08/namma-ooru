@@ -95,15 +95,6 @@
       "status": "used_for_detail_check"
     },
     {
-      "key": "identity_proof",
-      "name": {
-        "en": "Applicant identity proof",
-        "ta": "விண்ணப்பதாரர் அடையாளச் சான்று"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
       "key": "ownership_document",
       "name": {
         "en": "Registered ownership document or other accepted ownership evidence",

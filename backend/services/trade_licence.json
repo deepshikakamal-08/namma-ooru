@@ -98,15 +98,6 @@
       "status": "used_for_detail_check"
     },
     {
-      "key": "identity_proof",
-      "name": {
-        "en": "Accepted identity proof",
-        "ta": "ஏற்கப்பட்ட அடையாளச் சான்று"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
       "key": "business_address_proof",
       "name": {
         "en": "Business address proof: lease/rental agreement, or property-tax receipt if owner-occupied",

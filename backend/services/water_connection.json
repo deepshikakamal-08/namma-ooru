@@ -72,33 +72,6 @@
       "status": "used_for_detail_check"
     },
     {
-      "key": "ration_card",
-      "name": {
-        "en": "Smart ration card",
-        "ta": "குடும்ப அட்டை"
-      },
-      "required": false,
-      "status": "used_for_detail_check"
-    },
-    {
-      "key": "voter_id",
-      "name": {
-        "en": "Voter ID (EPIC card)",
-        "ta": "வாக்காளர் அடையாள அட்டை"
-      },
-      "required": false,
-      "status": "used_for_detail_check"
-    },
-    {
-      "key": "identity_proof",
-      "name": {
-        "en": "Applicant identity proof",
-        "ta": "விண்ணப்பதாரர் அடையாளச் சான்று"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
       "key": "ownership_or_occupancy",
       "name": {
         "en": "Ownership or accepted occupancy proof",

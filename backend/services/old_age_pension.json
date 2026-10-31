@@ -107,15 +107,6 @@
       "status": "suggested"
     },
     {
-      "key": "address_proof",
-      "name": {
-        "en": "Smart ration card or accepted address proof",
-        "ta": "குடும்ப அட்டை அல்லது ஏற்கப்பட்ட முகவரிச் சான்று"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
       "key": "self_declaration",
       "name": {
         "en": "Self-declaration",

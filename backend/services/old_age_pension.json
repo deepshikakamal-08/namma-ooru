@@ -73,53 +73,35 @@
     {
       "key": "ration_card",
       "name": {
-        "en": "Smart ration card",
-        "ta": "குடும்ப அட்டை"
+        "en": "Smart ration card (address proof)",
+        "ta": "குடும்ப அட்டை (முகவரிச் சான்று)"
       },
-      "required": false,
+      "required": true,
       "status": "used_for_detail_check"
     },
     {
       "key": "voter_id",
       "name": {
-        "en": "Voter ID (EPIC card)",
-        "ta": "வாக்காளர் அடையாள அட்டை"
+        "en": "Voter ID (age proof)",
+        "ta": "வாக்காளர் அடையாள அட்டை (வயதுச் சான்று)"
       },
       "required": false,
       "status": "used_for_detail_check"
-    },
-    {
-      "key": "photograph",
-      "name": {
-        "en": "Applicant photograph",
-        "ta": "விண்ணப்பதாரர் புகைப்படம்"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
-      "key": "aadhaar_consent",
-      "name": {
-        "en": "Aadhaar consent form",
-        "ta": "ஆதார் ஒப்புதல் படிவம்"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
-      "key": "self_declaration",
-      "name": {
-        "en": "Self-declaration",
-        "ta": "சுய உறுதிமொழி"
-      },
-      "required": true,
-      "status": "suggested"
     },
     {
       "key": "bank_passbook",
       "name": {
         "en": "Bank passbook",
         "ta": "வங்கிக் கணக்குப் புத்தகம்"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "photograph",
+      "name": {
+        "en": "Applicant photograph",
+        "ta": "விண்ணப்பதாரர் புகைப்படம்"
       },
       "required": true,
       "status": "suggested"

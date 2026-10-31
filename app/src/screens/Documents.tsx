@@ -138,8 +138,8 @@ export default function Documents({ appId }: { appId: string }) {
 
   if (!svc || !app) return <Screen title={t("documents")} back={() => go("home")}>{error ? <ErrorBox error={error} onRetry={load} /> : <Spinner text={t("loading")} />}</Screen>;
   const byType = new Map(app.documents.map((d) => [d.doc_type, d]));
-  const main = svc.documents.filter((d) => d.detail_check);
-  const rest = svc.documents.filter((d) => !d.detail_check);
+  const main = svc.documents; // show every document this service needs, nothing hidden
+  const rest = svc.documents.filter(() => false);
   const hasAadhaar = byType.has("aadhaar");
 
   async function check() {

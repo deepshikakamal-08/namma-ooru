@@ -77,24 +77,6 @@
       "status": "used_for_detail_check"
     },
     {
-      "key": "ration_card",
-      "name": {
-        "en": "Smart ration card",
-        "ta": "குடும்ப அட்டை"
-      },
-      "required": false,
-      "status": "used_for_detail_check"
-    },
-    {
-      "key": "voter_id",
-      "name": {
-        "en": "Voter ID (EPIC card)",
-        "ta": "வாக்காளர் அடையாள அட்டை"
-      },
-      "required": false,
-      "status": "used_for_detail_check"
-    },
-    {
       "key": "ownership_document",
       "name": {
         "en": "Registered ownership document or other accepted ownership evidence",
@@ -110,15 +92,6 @@
         "ta": "பட்டா / சர்வே விவரம் (பொருந்தினால்)"
       },
       "required": false,
-      "status": "suggested"
-    },
-    {
-      "key": "building_details",
-      "name": {
-        "en": "Building address, measurements and usage",
-        "ta": "கட்டட முகவரி, அளவு மற்றும் பயன்பாடு"
-      },
-      "required": true,
       "status": "suggested"
     },
     {

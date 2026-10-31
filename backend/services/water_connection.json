@@ -72,31 +72,13 @@
       "status": "used_for_detail_check"
     },
     {
-      "key": "ownership_or_occupancy",
-      "name": {
-        "en": "Ownership or accepted occupancy proof",
-        "ta": "உரிமை அல்லது ஏற்கப்பட்ட குடியிருப்புச் சான்று"
-      },
-      "required": true,
-      "status": "suggested"
-    },
-    {
       "key": "tax_receipt",
       "name": {
-        "en": "Property-tax assessment / receipt (if applicable)",
-        "ta": "சொத்து வரி மதிப்பீடு / ரசீது (பொருந்தினால்)"
-      },
-      "required": false,
-      "status": "used_for_detail_check"
-    },
-    {
-      "key": "application_form",
-      "name": {
-        "en": "Prescribed application form",
-        "ta": "குறிப்பிட்ட விண்ணப்பப் படிவம்"
+        "en": "Property-tax receipt (ownership proof)",
+        "ta": "சொத்து வரி ரசீது (உரிமைச் சான்று)"
       },
       "required": true,
-      "status": "suggested"
+      "status": "used_for_detail_check"
     }
   ],
   "match_fields": [

@@ -1,0 +1,29 @@
+{
+  "selected_model": "gradient_boosting",
+  "classes": [
+    "different",
+    "probably_same",
+    "same"
+  ],
+  "feature_names": [
+    "jaro_winkler_main",
+    "token_sort_ratio",
+    "token_set_ratio",
+    "sound_key_lev_sim",
+    "sound_key_equal",
+    "initials",
+    "first_main_equal",
+    "token_count_diff",
+    "length_ratio"
+  ],
+  "fuzzy_threshold_same": 0.9700000000000004,
+  "fuzzy_threshold_probably_same": 0.5900000000000001,
+  "validation_macro_f1": {
+    "logistic_regression": 0.9555335968379447,
+    "gradient_boosting": 0.9566137566137566
+  },
+  "fuzzy_validation_macro_f1": 0.8878385176025829,
+  "train_rows": 637,
+  "validation_rows": 149,
+  "cross_split_rows_ignored": 12
+}

@@ -1,0 +1,799 @@
+﻿pair_id,base_id_a,base_id_b,name_a,name_b,label,how,split
+P0001,B060,B060,Sundari R,R. Sundari,same,initial moved to front,train
+P0002,B075,B007,Kannan T,R. Kalpana,different,random different,val
+P0003,B129,B129,Marimuthu S,Marimuthu,probably_same,initial missing,train
+P0004,B068,B016,Raja A,M. Sumathi,different,random different,train
+P0005,B086,B086,Dhandapani S,S. Thandapani,probably_same,dh->th,train
+P0006,B062,B062,Vimala R,Vimmala R,probably_same,single->double,train
+P0007,B114,B010,Vijay R,N. Priya,different,random different,val
+P0008,B058,B058,Poongodi M,Pungodi,probably_same,oo->u,train
+P0009,B030,B030,Mahalakshmi,மகாலட்சுமி,same,Tamil script vs English,val
+P0010,B029,B029,Latha K,Lata K,probably_same,th->t,train
+P0011,B123,B123,Sakthivel V,  Sakthivel   V ,same,extra spaces,train
+P0012,B080,B096,Sekar P,V. Muthu,different,random different,train
+P0013,B116,B116,Azhagesan R,Azhagesan.R,same,dot instead of space,train
+P0014,B035,B035,Shanthi A,  Shanthi   A ,same,extra spaces,train
+P0015,B073,B073,Ganesan N,Ganesan G,different,"same name, different initial",train
+P0016,B109,B109,Thangaraj A,Thangarag,probably_same,j->g,train
+P0017,B114,B114,Vijay R,R. Vijai,probably_same,final y->i,val
+P0018,B015,B014,Geetha M,R. Revathi,different,random different,train
+P0019,B029,B029,K. Latha,Latha,probably_same,initial missing,train
+P0020,B019,B019,Kamala S,Kammala,probably_same,single->double,val
+P0021,B042,B042,Deepa N,N. Deepa,same,initial moved to front,train
+P0022,B097,B097,Muthukumar G,Muthugumar,probably_same,k->g,train
+P0023,B040,B047,Amutha A,R. Nagammal,different,random different,train
+P0024,B063,B066,Murugesan V,A. Sendhur,different,random different,train
+P0025,B062,B031,Vimala R,Nirmala R,different,"lookalike, same initial",train
+P0026,B023,B023,V. Bhuvaneswari,Bhuvaneswari (V),same,initial in brackets,train
+P0027,B080,B080,Sekar P,Sekar.P,same,dot instead of space,train
+P0028,B067,B078,Ravi K,G. Pandian,different,random different,train
+P0029,B003,B003,P. Selvi,Selvi (P),same,initial in brackets,train
+P0030,B014,B014,Revathi R,R. Revati,probably_same,th->t,train
+P0031,B094,B094,Manikandan M,Mannikandan M,probably_same,single->double,train
+P0032,B019,B019,Kamala S,Kamalaa,probably_same,final a->aa,val
+P0033,B013,B013,Parvathi S,Parvathee,probably_same,final i->ee,train
+P0034,B003,B079,Selvi P,Selvam P,different,"lookalike, same initial",train
+P0035,B096,B097,Muthu V,Muthukumar V,different,"lookalike, same initial",train
+P0036,B020,B020,T. Saroja,Saroja (T),same,initial in brackets,train
+P0037,B026,B027,Indira N,P. Janaki,different,random different,train
+P0038,B010,B050,Priya N,T. Sivagami,different,random different,val
+P0039,B100,B100,K. Paramasivam,K paramasivam,same,"lowercase, dot removed",train
+P0040,B055,B055,Jothi M,M. Jothee,probably_same,final i->ee,train
+P0041,B027,B027,Janaki P,P. Janakee,probably_same,final i->ee,train
+P0042,B126,B126,Dinesh T,Dinnesh T,probably_same,single->double,train
+P0043,B001,B001,Lakshmi R,R. Lakshmi,same,initial moved to front,train
+P0044,B059,B059,Radha P,Radha S,different,"same name, different initial",train
+P0045,B104,B104,Saravanan P,Saravannan,probably_same,single->double,val
+P0046,B124,B056,Thiyagarajan N,R. Kanimozhi,different,random different,train
+P0047,B052,B052,Akila N,  Akila   N ,same,extra spaces,train
+P0048,B104,B091,Saravanan P,M. Kumar,different,random different,val
+P0049,B081,B081,Suresh T,T. Suresh,same,initial moved to front,train
+P0050,B050,B050,Sivagami T,T. Sivagamee,probably_same,final i->ee,val
+P0051,B044,B044,Hema S,S. Hemaa,probably_same,final a->aa,train
+P0052,B015,B015,M. Geetha,M geetha,same,"lowercase, dot removed",train
+P0053,B034,B048,Sangeetha M,V. Ponni,different,random different,train
+P0054,B052,B020,Akila N,T. Saroja,different,random different,train
+P0055,B082,B082,Ramesh M,Ramesh G,different,"same name, different initial",train
+P0056,B123,B123,Sakthivel V,Sakthiwel V,probably_same,v->w,train
+P0057,B077,B077,Palani K,Palani N,different,"same name, different initial",train
+P0058,B001,B001,Lakshmi R,Lakshmee,probably_same,final i->ee,train
+P0059,B015,B015,Geetha M,Geedha M,probably_same,th->dh,train
+P0060,B071,B071,Karthikeyan P,Karthikeyan N,different,"same name, different initial",train
+P0061,B087,B087,Elangovan,இளங்கோவன்,same,Tamil script vs English,val
+P0062,B055,B036,Jothi M,R. Tamilselvi,different,random different,train
+P0063,B054,B124,Ezhilarasi N,N. Thiyagarajan,different,random different,train
+P0064,B095,B095,Mohan G,Mohan,probably_same,initial missing,train
+P0065,B127,B112,Gopal P,T. Velmurugan,different,random different,train
+P0066,B036,B017,Tamilselvi R,T. Vasanthi,different,random different,train
+P0067,B059,B059,Radha P,  Radha   P ,same,extra spaces,train
+P0068,B102,B102,Prakash T,T. Prakas,probably_same,sh->s,train
+P0069,B070,B070,Arumugam M,Arumukam,probably_same,g->k,train
+P0070,B074,B074,Velu K,VELU K.,same,uppercase + dot,val
+P0071,B125,B107,Babu G,N. Sivakumar,different,random different,val
+P0072,B014,B014,Revathi R,Revathee R,probably_same,final i->ee,train
+P0073,B037,B044,Uma R,Hema R,different,"lookalike, same initial",train
+P0074,B048,B048,Ponni V,Poni,probably_same,double->single,train
+P0075,B014,B013,Revathi R,Parvathi R,different,"lookalike, same initial",train
+P0076,B011,B001,Anitha V,R. Lakshmi,different,random different,train
+P0077,B108,B094,Sundaram V,M. Manikandan,different,random different,train
+P0078,B003,B071,Selvi P,P. Karthikeyan,different,random different,train
+P0079,B108,B108,V. Sundaram,Sundaram (V),same,initial in brackets,train
+P0080,B049,B049,Rajeswari R,Rageswari R,probably_same,j->g,train
+P0081,B068,B068,Raja A,Rajaa,probably_same,final a->aa,train
+P0082,B099,B099,Natarajan P,Nattarajan P,probably_same,single->double,train
+P0083,B100,B093,Paramasivam K,A. Mani,different,random different,train
+P0084,B127,B127,Gopal,கோபால்,same,Tamil script vs English,train
+P0085,B083,B083,Rajendran A,Rajendran K,different,"same name, different initial",train
+P0086,B043,B043,Gowri P,Gowri,probably_same,initial missing,val
+P0087,B025,B025,G. Devi,G devi,same,"lowercase, dot removed",val
+P0088,B096,B096,Muthu V,  Muthu   V ,same,extra spaces,train
+P0089,B103,B103,Rajkumar T,Rajkumar.T,same,dot instead of space,train
+P0090,B035,B121,Shanthi A,R. Pugazhendhi,different,random different,train
+P0091,B025,B042,Devi G,Deepa G,different,"lookalike, same initial",cross_split
+P0092,B092,B092,Kumaresan N,N. Koomaresan,probably_same,u->oo,train
+P0093,B074,B074,Velu K,Welu,probably_same,v->w,val
+P0094,B007,B007,Kalpana R,R. Kalpanaa,probably_same,final a->aa,val
+P0095,B063,B063,Murugesan V,V. Moorugesan,probably_same,u->oo,train
+P0096,B131,B131,T. Raman,Raman,probably_same,initial missing,train
+P0097,B028,B028,S. Kaveri,S kaveri,same,"lowercase, dot removed",train
+P0098,B048,B130,Ponni V,Ponnusamy V,different,"lookalike, same initial",cross_split
+P0099,B083,B083,Rajendran,ராஜேந்திரன்,same,Tamil script vs English,train
+P0100,B062,B062,Vimala R,R. Wimala,probably_same,v->w,train
+P0101,B045,B045,Kalaivani G,G. Kalaiwani,probably_same,v->w,val
+P0102,B008,B008,Mala T,Malaa T,probably_same,final a->aa,train
+P0103,B076,B076,Krishnan M,Krishnan T,different,"same name, different initial",train
+P0104,B035,B123,Shanthi A,V. Sakthivel,different,random different,train
+P0105,B129,B067,Marimuthu S,K. Ravi,different,random different,train
+P0106,B096,B096,V. Muthu,V muthu,same,"lowercase, dot removed",train
+P0107,B105,B105,Sathish N,Satish N,probably_same,th->t,val
+P0108,B049,B049,Rajeswari R,Rajeswari.R,same,dot instead of space,train
+P0109,B002,B007,Kavitha S,Kalpana S,different,"lookalike, same initial",cross_split
+P0110,B082,B082,M. Ramesh,M ramesh,same,"lowercase, dot removed",train
+P0111,B124,B124,Thiyagarajan N,Thiyagaragan,probably_same,j->g,train
+P0112,B054,B054,Ezhilarasi N,Esilarasi N,probably_same,zh->s,train
+P0113,B042,B042,N. Deepa,Deepa,probably_same,initial missing,train
+P0114,B081,B100,Suresh T,K. Paramasivam,different,random different,train
+P0115,B106,B106,Shanmugam,சண்முகம்,same,Tamil script vs English,train
+P0116,B118,B087,Ilango K,Elangovan K,different,"lookalike, same initial",val
+P0117,B018,B018,Valli N,VALLI N.,same,uppercase + dot,train
+P0118,B109,B109,Thangaraj A,THANGARAJ A.,same,uppercase + dot,train
+P0119,B107,B010,Sivakumar N,N. Priya,different,random different,val
+P0120,B006,B006,Meena K,Meenna,probably_same,single->double,val
+P0121,B115,B115,Anbalagan S,S. Anbalagan,same,initial moved to front,train
+P0122,B068,B068,Raja,ராஜா,same,Tamil script vs English,train
+P0123,B102,B102,Prakash T,PRAKASH T.,same,uppercase + dot,train
+P0124,B016,B016,Sumathi M,Sumathi.M,same,dot instead of space,train
+P0125,B040,B040,Amutha A,Amuthaa A,probably_same,final a->aa,train
+P0126,B097,B097,Muthukumar G,G. Muthukummar,probably_same,single->double,train
+P0127,B071,B055,Karthikeyan P,M. Jothi,different,random different,train
+P0128,B097,B108,Muthukumar G,V. Sundaram,different,random different,train
+P0129,B125,B125,G. Babu,Babu (G),same,initial in brackets,val
+P0130,B078,B078,Pandian G,Pandian,probably_same,initial missing,train
+P0131,B041,B053,Bharathi A,Banu A,different,"lookalike, same initial",cross_split
+P0132,B050,B050,Sivagami T,T. Sivagami,same,initial moved to front,val
+P0133,B107,B107,Sivakumar N,N. Siwakumar,probably_same,v->w,val
+P0134,B013,B013,Parvathi S,Parvati S,probably_same,th->t,train
+P0135,B129,B129,Marimuthu S,S. Marimuthu,same,initial moved to front,train
+P0136,B046,B046,T. Muthulakshmi,T muthulakshmi,same,"lowercase, dot removed",train
+P0137,B079,B079,Selvam V,Selwam,probably_same,v->w,train
+P0138,B016,B120,Sumathi M,N. Madhavan,different,random different,train
+P0139,B028,B028,Kaveri S,S. Kaveree,probably_same,final i->ee,train
+P0140,B071,B071,Karthikeyan P,KARTHIKEYAN P.,same,uppercase + dot,train
+P0141,B025,B025,Devi G,Devi K,different,"same name, different initial",val
+P0142,B067,B067,Ravi K,K. Ravi,same,initial moved to front,train
+P0143,B003,B003,Selvi P,Selvi.P,same,dot instead of space,train
+P0144,B061,B061,Thilaga M,Thilaga A,different,"same name, different initial",train
+P0145,B076,B076,Krishnan M,Krishnan.M,same,dot instead of space,train
+P0146,B087,B089,Elangovan A,P. Iyappan,different,random different,val
+P0147,B109,B109,Thangaraj,தங்கராஜ்,same,Tamil script vs English,train
+P0148,B008,B036,Mala T,R. Tamilselvi,different,random different,train
+P0149,B030,B030,Mahalakshmi V,Mahalaxmi,probably_same,ksh->x,val
+P0150,B056,B056,Kanimozhi R,Kanimozhee R,probably_same,final i->ee,train
+P0151,B023,B119,Bhuvaneswari V,V. Kathiresan,different,random different,train
+P0152,B035,B016,Shanthi A,Sumathi A,different,"lookalike, same initial",train
+P0153,B068,B068,Raja A,Raga,probably_same,j->g,train
+P0154,B018,B063,Valli N,V. Murugesan,different,random different,train
+P0155,B035,B026,Shanthi A,N. Indira,different,random different,train
+P0156,B062,B062,R. Vimala,Vimala (R),same,initial in brackets,train
+P0157,B002,B002,Kavitha S,Kavidha,probably_same,th->dh,train
+P0158,B099,B098,Natarajan P,Nagarajan P,different,"lookalike, same initial",train
+P0159,B121,B121,Pugazhendhi R,Pugazhendhee R,probably_same,final i->ee,train
+P0160,B113,B113,Venkatesan G,Venkatesan V,different,"same name, different initial",train
+P0161,B126,B126,Dinesh T,Dines,probably_same,sh->s,train
+P0162,B087,B087,Elangovan A,A. Ellangovan,probably_same,single->double,val
+P0163,B023,B023,V. Bhuvaneswari,Bhuvaneswari,probably_same,initial missing,train
+P0164,B002,B002,Kavitha S,KAVITHA S.,same,uppercase + dot,train
+P0165,B058,B058,Poongodi M,Poongodi.M,same,dot instead of space,train
+P0166,B043,B043,Gowri P,  Gowri   P ,same,extra spaces,val
+P0167,B013,B029,Parvathi S,K. Latha,different,random different,train
+P0168,B074,B111,Velu K,Vadivel K,different,"lookalike, same initial",val
+P0169,B062,B119,Vimala R,V. Kathiresan,different,random different,train
+P0170,B001,B001,Lakshmi R,Lakshmi K,different,"same name, different initial",train
+P0171,B054,B054,Ezhilarasi N,  Ezhilarasi   N ,same,extra spaces,train
+P0172,B050,B050,Sivagami T,Sivagami,probably_same,initial missing,val
+P0173,B037,B037,Uma R,Uma,probably_same,initial missing,train
+P0174,B019,B019,S. Kamala,Kamala,probably_same,initial missing,val
+P0175,B066,B066,Sendhur A,A. Senthur,probably_same,dh->th,train
+P0176,B051,B051,Vanitha P,Vanidha,probably_same,th->dh,train
+P0177,B080,B080,Sekar P,Segar P,probably_same,k->g,train
+P0178,B066,B066,A. Sendhur,Sendhur,probably_same,initial missing,train
+P0179,B093,B093,Mani A,Manni A,probably_same,single->double,train
+P0180,B026,B109,Indira N,A. Thangaraj,different,random different,train
+P0181,B116,B116,R. Azhagesan,R azhagesan,same,"lowercase, dot removed",train
+P0182,B033,B033,Rani K,K. Rani,same,initial moved to front,train
+P0183,B036,B036,Tamilselvi R,Tamilselvi S,different,"same name, different initial",train
+P0184,B122,B122,V. Raghu,Raghu,probably_same,initial missing,train
+P0185,B029,B029,Latha K,Ladha K,probably_same,th->dh,train
+P0186,B131,B101,Raman T,M. Perumal,different,random different,train
+P0187,B093,B094,Mani A,Manikandan A,different,"lookalike, same initial",train
+P0188,B103,B077,Rajkumar T,K. Palani,different,random different,train
+P0189,B045,B045,Kalaivani G,Kalaivanee G,probably_same,final i->ee,val
+P0190,B009,B009,Malar R,  Malar   R ,same,extra spaces,train
+P0191,B003,B003,Selvi P,Selwi P,probably_same,v->w,train
+P0192,B108,B108,Sundaram V,Sundaram.V,same,dot instead of space,train
+P0193,B003,B003,Selvi P,Selvee P,probably_same,final i->ee,train
+P0194,B104,B104,Saravanan P,Saravanan A,different,"same name, different initial",val
+P0195,B105,B105,N. Sathish,N sathish,same,"lowercase, dot removed",val
+P0196,B049,B120,Rajeswari R,N. Madhavan,different,random different,train
+P0197,B012,B012,Saraswathi S,Saraswathi M,different,"same name, different initial",train
+P0198,B013,B013,S. Parvathi,S parvathi,same,"lowercase, dot removed",train
+P0199,B009,B009,Malar R,Mallar,probably_same,single->double,train
+P0200,B048,B048,Ponni V,Ponnee,probably_same,final i->ee,train
+P0201,B105,B089,Sathish N,P. Iyappan,different,random different,val
+P0202,B111,B111,Vadivel K,Vadivel,probably_same,initial missing,val
+P0203,B082,B082,Ramesh M,Ramesh,probably_same,initial missing,train
+P0204,B106,B049,Shanmugam V,R. Rajeswari,different,random different,train
+P0205,B066,B042,Sendhur A,N. Deepa,different,random different,train
+P0206,B085,B085,Chinnasamy M,M. Chinnassamy,probably_same,single->double,train
+P0207,B007,B007,R. Kalpana,R kalpana,same,"lowercase, dot removed",val
+P0208,B008,B008,Mala T,Malla T,probably_same,single->double,train
+P0209,B075,B075,T. Kannan,Kannan,probably_same,initial missing,val
+P0210,B039,B039,Yamuna R,Yamuna.R,same,dot instead of space,train
+P0211,B082,B082,Ramesh M,M. Rames,probably_same,sh->s,train
+P0212,B040,B040,Amutha,அமுதா,same,Tamil script vs English,train
+P0213,B052,B052,Akila N,Akila,probably_same,initial missing,train
+P0214,B118,B118,Ilango K,Ilango,probably_same,initial missing,val
+P0215,B050,B010,Sivagami T,N. Priya,different,random different,val
+P0216,B112,B122,Velmurugan T,V. Raghu,different,random different,train
+P0217,B086,B086,Dhandapani S,Dandapani S,probably_same,dh->d,train
+P0218,B032,B032,Padma P,Padma,probably_same,initial missing,train
+P0219,B025,B025,G. Devi,Devi (G),same,initial in brackets,val
+P0220,B113,B100,Venkatesan G,K. Paramasivam,different,random different,train
+P0221,B060,B060,Sundari R,Soondari R,probably_same,u->oo,train
+P0222,B038,B017,Vijaya V,T. Vasanthi,different,random different,train
+P0223,B023,B023,Bhuvaneswari V,Bhuvanneswari V,probably_same,single->double,train
+P0224,B069,B069,Ramasamy A,A. Ramasamy,same,initial moved to front,train
+P0225,B036,B036,Tamilselvi R,Tamilselvi.R,same,dot instead of space,train
+P0226,B066,B047,Sendhur A,R. Nagammal,different,random different,train
+P0227,B098,B098,Nagarajan K,Nakarajan,probably_same,g->k,train
+P0228,B131,B023,Raman T,V. Bhuvaneswari,different,random different,train
+P0229,B065,B065,Senthil G,SENTHIL G.,same,uppercase + dot,train
+P0230,B076,B076,M. Krishnan,Krishnan (M),same,initial in brackets,train
+P0231,B120,B068,Madhavan N,A. Raja,different,random different,train
+P0232,B080,B081,Sekar P,Suresh P,different,"lookalike, same initial",train
+P0233,B088,B123,Govindan V,V. Sakthivel,different,random different,train
+P0234,B121,B121,Pugazhendhi R,Pugasendhi,probably_same,zh->s,train
+P0235,B007,B064,Kalpana R,P. Murugan,different,random different,val
+P0236,B101,B101,Perumal M,Peroomal M,probably_same,u->oo,train
+P0237,B117,B117,Durai K,Durai,probably_same,initial missing,train
+P0238,B059,B033,Radha P,Rani P,different,"lookalike, same initial",train
+P0239,B131,B098,Raman T,K. Nagarajan,different,random different,train
+P0240,B054,B054,N. Ezhilarasi,N ezhilarasi,same,"lowercase, dot removed",train
+P0241,B001,B001,Lakshmi R,Laksmi,probably_same,ksh->ks,train
+P0242,B034,B034,Sangeetha M,Sangeethaa,probably_same,final a->aa,train
+P0243,B073,B073,N. Ganesan,Ganesan (N),same,initial in brackets,train
+P0244,B117,B117,Durai K,Doorai K,probably_same,u->oo,train
+P0245,B101,B101,Perumal M,Perumal.M,same,dot instead of space,train
+P0246,B113,B113,Venkatesan G,  Venkatesan   G ,same,extra spaces,train
+P0247,B053,B053,Banu A,Banu,probably_same,initial missing,val
+P0248,B001,B030,Lakshmi R,Mahalakshmi R,different,"lookalike, same initial",cross_split
+P0249,B076,B076,Krishnan M,Krisnan M,probably_same,sh->s,train
+P0250,B069,B069,Ramasamy A,Ramasami,probably_same,final y->i,train
+P0251,B096,B096,Muthu V,Mutu,probably_same,th->t,train
+P0252,B117,B117,Durai K,K. Duraee,probably_same,final i->ee,train
+P0253,B004,B004,Jayalakshmi M,M. Jayalakshmi,same,initial moved to front,train
+P0254,B023,B023,V. Bhuvaneswari,V bhuvaneswari,same,"lowercase, dot removed",train
+P0255,B065,B055,Senthil G,M. Jothi,different,random different,train
+P0256,B028,B028,Kaveri,காவேரி,same,Tamil script vs English,train
+P0257,B070,B070,Arumugam M,Aroomugam M,probably_same,u->oo,train
+P0258,B058,B058,Poongodi M,M. Poongodee,probably_same,final i->ee,train
+P0259,B075,B010,Kannan T,N. Priya,different,random different,val
+P0260,B050,B050,Sivagami T,Sivagammi,probably_same,single->double,val
+P0261,B012,B012,Saraswathi,சரஸ்வதி,same,Tamil script vs English,train
+P0262,B003,B003,Selvi P,Selvi,probably_same,initial missing,train
+P0263,B084,B084,Balasubramanian S,S. Balasubramanian,same,initial moved to front,train
+P0264,B078,B083,Pandian G,A. Rajendran,different,random different,train
+P0265,B066,B066,Sendhur A,Sendhoor A,probably_same,u->oo,train
+P0266,B097,B097,Muthukumar G,Muthukumar.G,same,dot instead of space,train
+P0267,B053,B105,Banu A,N. Sathish,different,random different,val
+P0268,B130,B053,Ponnusamy R,A. Banu,different,random different,val
+P0269,B067,B067,Ravi K,K. Ravee,probably_same,final i->ee,train
+P0270,B024,B024,Chitra M,Chithra,probably_same,t->th,val
+P0271,B019,B019,Kamala S,Kamala G,different,"same name, different initial",val
+P0272,B042,B042,Deepa N,  Deepa   N ,same,extra spaces,train
+P0273,B120,B120,Madhavan N,N. Madavan,probably_same,dh->d,train
+P0274,B111,B111,Vadivel K,Wadivel K,probably_same,v->w,val
+P0275,B053,B053,Banu A,Bannu A,probably_same,single->double,val
+P0276,B063,B012,Murugesan V,S. Saraswathi,different,random different,train
+P0277,B077,B077,Palani K,K. Pallani,probably_same,single->double,train
+P0278,B007,B007,Kalpana R,KALPANA R.,same,uppercase + dot,val
+P0279,B013,B013,Parvathi S,PARVATHI S.,same,uppercase + dot,train
+P0280,B019,B019,Kamala,கமலா,same,Tamil script vs English,val
+P0281,B032,B032,Padma,பத்மா,same,Tamil script vs English,train
+P0282,B126,B126,T. Dinesh,T dinesh,same,"lowercase, dot removed",train
+P0283,B121,B121,Pugazhendhi R,Pugazhendhi T,different,"same name, different initial",train
+P0284,B099,B099,Natarajan P,Nataragan P,probably_same,j->g,train
+P0285,B092,B063,Kumaresan N,V. Murugesan,different,random different,train
+P0286,B031,B031,Nirmala A,NIRMALA A.,same,uppercase + dot,train
+P0287,B093,B093,Mani A,A. Manee,probably_same,final i->ee,train
+P0288,B129,B021,Marimuthu S,M. Pushpa,different,random different,train
+P0289,B109,B109,Thangaraj A,A. Tangaraj,probably_same,th->t,train
+P0290,B065,B065,Senthil G,Sentil G,probably_same,th->t,train
+P0291,B114,B114,Vijay R,Vigay,probably_same,j->g,val
+P0292,B089,B089,Iyappan P,Iyapan P,probably_same,double->single,val
+P0293,B001,B046,Lakshmi R,Muthulakshmi R,different,"lookalike, same initial",train
+P0294,B121,B121,Pugazhendhi R,Pugazhendhi.R,same,dot instead of space,train
+P0295,B104,B104,P. Saravanan,Saravanan (P),same,initial in brackets,val
+P0296,B112,B112,Velmurugan T,Velmurukan T,probably_same,g->k,train
+P0297,B119,B119,Kathiresan V,V. Kadhiresan,probably_same,th->dh,train
+P0298,B043,B043,Gowri P,Gowree P,probably_same,final i->ee,val
+P0299,B026,B026,Indira N,Indiraa,probably_same,final a->aa,train
+P0300,B059,B059,Radha P,P. Radhaa,probably_same,final a->aa,train
+P0301,B077,B077,K. Palani,Palani (K),same,initial in brackets,train
+P0302,B053,B053,A. Banu,Banu (A),same,initial in brackets,val
+P0303,B056,B056,Kanimozhi R,  Kanimozhi   R ,same,extra spaces,train
+P0304,B102,B102,T. Prakash,Prakash (T),same,initial in brackets,train
+P0305,B008,B008,T. Mala,Mala (T),same,initial in brackets,train
+P0306,B069,B103,Ramasamy A,T. Rajkumar,different,random different,train
+P0307,B058,B058,Poongodi,பூங்கொடி,same,Tamil script vs English,train
+P0308,B038,B038,V. Vijaya,Vijaya (V),same,initial in brackets,train
+P0309,B121,B121,Pugazhendhi R,Pugazhendhi,probably_same,initial missing,train
+P0310,B031,B031,Nirmala A,A. Nirmalla,probably_same,single->double,train
+P0311,B083,B098,Rajendran A,Nagarajan A,different,"lookalike, same initial",train
+P0312,B038,B038,Vijaya V,Vigaya V,probably_same,j->g,train
+P0313,B104,B104,Saravanan P,Sarawanan P,probably_same,v->w,val
+P0314,B051,B051,Vanitha P,Vanitha R,different,"same name, different initial",train
+P0315,B063,B063,Murugesan V,Murukesan,probably_same,g->k,train
+P0316,B120,B120,N. Madhavan,Madhavan (N),same,initial in brackets,train
+P0317,B053,B053,Banu A,BANU A.,same,uppercase + dot,val
+P0318,B122,B122,Raghu V,Raghu A,different,"same name, different initial",train
+P0319,B027,B027,P. Janaki,Janaki (P),same,initial in brackets,train
+P0320,B034,B034,Sangeetha M,SANGEETHA M.,same,uppercase + dot,train
+P0321,B109,B124,Thangaraj A,Thiyagarajan A,different,"lookalike, same initial",train
+P0322,B006,B006,K. Meena,Meena,probably_same,initial missing,val
+P0323,B010,B010,N. Priya,Priya,probably_same,initial missing,val
+P0324,B004,B004,Jayalakshmi M,M. Jayalaxmi,probably_same,ksh->x,train
+P0325,B006,B006,Meena K,Mina,probably_same,ee->i,val
+P0326,B028,B128,Kaveri S,T. Kalaiselvan,different,random different,train
+P0327,B043,B043,P. Gowri,P gowri,same,"lowercase, dot removed",val
+P0328,B115,B115,Anbalagan S,Anbalakan S,probably_same,g->k,train
+P0329,B079,B079,Selvam V,Selvam,probably_same,initial missing,train
+P0330,B087,B075,Elangovan A,T. Kannan,different,random different,val
+P0331,B088,B088,Govindan V,Govindan.V,same,dot instead of space,train
+P0332,B073,B073,Ganesan N,Gannesan,probably_same,single->double,train
+P0333,B075,B075,Kannan T,T. Kanan,probably_same,double->single,val
+P0334,B081,B032,Suresh T,P. Padma,different,random different,train
+P0335,B092,B092,Kumaresan N,Kummaresan,probably_same,single->double,train
+P0336,B029,B015,Latha K,Geetha K,different,"lookalike, same initial",train
+P0337,B012,B012,Saraswathi S,Saraswati,probably_same,th->t,train
+P0338,B130,B130,Ponnusamy R,R. Ponnussamy,probably_same,single->double,val
+P0339,B124,B124,Thiyagarajan N,Thiyakarajan,probably_same,g->k,train
+P0340,B123,B123,V. Sakthivel,Sakthivel (V),same,initial in brackets,train
+P0341,B080,B080,Sekar P,P. Sekar,same,initial moved to front,train
+P0342,B025,B007,Devi G,R. Kalpana,different,random different,val
+P0343,B124,B124,Thiyagarajan N,N. Thiyagarajan,same,initial moved to front,train
+P0344,B090,B090,Jayakumar R,Gayakumar R,probably_same,j->g,train
+P0345,B081,B081,Suresh T,SURESH T.,same,uppercase + dot,train
+P0346,B025,B025,Devi G,Devee G,probably_same,final i->ee,val
+P0347,B032,B032,Padma P,P. Padmaa,probably_same,final a->aa,train
+P0348,B010,B010,Priya N,Priyaa,probably_same,final a->aa,val
+P0349,B036,B036,Tamilselvi R,R. Tamilselwi,probably_same,v->w,train
+P0350,B088,B054,Govindan V,N. Ezhilarasi,different,random different,train
+P0351,B103,B103,Rajkumar T,T. Rajkummar,probably_same,single->double,train
+P0352,B029,B029,Latha K,Latha.K,same,dot instead of space,train
+P0353,B031,B042,Nirmala A,N. Deepa,different,random different,train
+P0354,B021,B021,Pushpa M,Pushpa.M,same,dot instead of space,train
+P0355,B130,B130,Ponnusamy R,R. Ponnusami,probably_same,final y->i,val
+P0356,B038,B038,Vijaya V,Vijayaa,probably_same,final a->aa,train
+P0357,B017,B017,Vasanthi T,Vasanthi N,different,"same name, different initial",train
+P0358,B110,B110,Thirumalai,திருமலை,same,Tamil script vs English,train
+P0359,B016,B016,Sumathi M,Sumati,probably_same,th->t,train
+P0360,B051,B067,Vanitha P,K. Ravi,different,random different,train
+P0361,B064,B064,Murugan P,Murukan P,probably_same,g->k,val
+P0362,B055,B055,Jothi,ஜோதி,same,Tamil script vs English,train
+P0363,B114,B114,R. Vijay,R vijay,same,"lowercase, dot removed",val
+P0364,B106,B121,Shanmugam V,R. Pugazhendhi,different,random different,train
+P0365,B129,B129,Marimuthu S,Marimutu,probably_same,th->t,train
+P0366,B124,B124,N. Thiyagarajan,N thiyagarajan,same,"lowercase, dot removed",train
+P0367,B031,B023,Nirmala A,V. Bhuvaneswari,different,random different,train
+P0368,B017,B017,T. Vasanthi,Vasanthi (T),same,initial in brackets,train
+P0369,B044,B044,Hema S,HEMA S.,same,uppercase + dot,train
+P0370,B066,B066,A. Sendhur,A sendhur,same,"lowercase, dot removed",train
+P0371,B086,B086,Dhandapani S,Dhandapani.S,same,dot instead of space,train
+P0372,B059,B059,Radha P,Ratha P,probably_same,dh->th,train
+P0373,B132,B132,Selvaraj P,  Selvaraj   P ,same,extra spaces,train
+P0374,B093,B093,Mani A,  Mani   A ,same,extra spaces,train
+P0375,B129,B129,Marimuthu S,MARIMUTHU S.,same,uppercase + dot,train
+P0376,B075,B019,Kannan T,S. Kamala,different,random different,val
+P0377,B118,B118,Ilango K,  Ilango   K ,same,extra spaces,val
+P0378,B095,B120,Mohan G,Madhavan G,different,"lookalike, same initial",train
+P0379,B072,B072,Subramanian R,Subramanian,probably_same,initial missing,val
+P0380,B052,B052,Akila N,Akilla N,probably_same,single->double,train
+P0381,B052,B052,Akila N,N. Akilaa,probably_same,final a->aa,train
+P0382,B067,B067,Ravi K,RAVI K.,same,uppercase + dot,train
+P0383,B061,B061,Thilaga M,Thillaga M,probably_same,single->double,train
+P0384,B091,B091,Kumar M,Kumar.M,same,dot instead of space,val
+P0385,B090,B090,Jayakumar R,Jayakoomar,probably_same,u->oo,train
+P0386,B127,B127,Gopal P,Goppal,probably_same,single->double,train
+P0387,B113,B037,Venkatesan G,R. Uma,different,random different,train
+P0388,B103,B103,Rajkumar T,T. Rajkumar,same,initial moved to front,train
+P0389,B088,B011,Govindan V,V. Anitha,different,random different,train
+P0390,B127,B127,Gopal P,Gobal P,probably_same,p->b,train
+P0391,B017,B017,Vasanthi T,Vasanthee,probably_same,final i->ee,train
+P0392,B070,B070,Arumugam,ஆறுமுகம்,same,Tamil script vs English,train
+P0393,B052,B124,Akila N,N. Thiyagarajan,different,random different,train
+P0394,B047,B047,Nagammal R,Nagamal,probably_same,double->single,train
+P0395,B057,B017,Mangai S,T. Vasanthi,different,random different,train
+P0396,B070,B070,Arumugam M,  Arumugam   M ,same,extra spaces,train
+P0397,B095,B049,Mohan G,R. Rajeswari,different,random different,train
+P0398,B003,B036,Selvi P,Tamilselvi P,different,"lookalike, same initial",train
+P0399,B063,B063,Murugesan V,V. Murugesan,same,initial moved to front,train
+P0400,B030,B030,Mahalakshmi V,Mahallakshmi V,probably_same,single->double,val
+P0401,B018,B018,Valli N,Walli,probably_same,v->w,train
+P0402,B106,B106,Shanmugam V,Shanmoogam V,probably_same,u->oo,train
+P0403,B106,B106,Shanmugam V,Shanmukam,probably_same,g->k,train
+P0404,B029,B029,Latha,லதா,same,Tamil script vs English,train
+P0405,B065,B065,Senthil,செந்தில்,same,Tamil script vs English,train
+P0406,B116,B116,Azhagesan R,Azhagessan,probably_same,single->double,train
+P0407,B100,B100,Paramasivam K,K. Paramasiwam,probably_same,v->w,train
+P0408,B022,B022,Dhanalakshmi T,Dhanalaxmi,probably_same,ksh->x,train
+P0409,B122,B122,V. Raghu,Raghu (V),same,initial in brackets,train
+P0410,B122,B102,Raghu V,T. Prakash,different,random different,train
+P0411,B130,B104,Ponnusamy R,P. Saravanan,different,random different,val
+P0412,B090,B090,R. Jayakumar,R jayakumar,same,"lowercase, dot removed",train
+P0413,B028,B028,Kaveri S,Kaveri R,different,"same name, different initial",train
+P0414,B044,B098,Hema S,K. Nagarajan,different,random different,train
+P0415,B037,B037,Uma R,R. Uma,same,initial moved to front,train
+P0416,B068,B068,A. Raja,Raja,probably_same,initial missing,train
+P0417,B069,B069,Ramasamy A,Rammasamy A,probably_same,single->double,train
+P0418,B008,B008,Mala T,Mala,probably_same,initial missing,train
+P0419,B089,B089,P. Iyappan,Iyappan,probably_same,initial missing,val
+P0420,B044,B044,Hema S,Hemma S,probably_same,single->double,train
+P0421,B075,B111,Kannan T,K. Vadivel,different,random different,val
+P0422,B041,B041,A. Bharathi,A bharathi,same,"lowercase, dot removed",train
+P0423,B008,B068,Mala T,A. Raja,different,random different,train
+P0424,B102,B102,Prakash T,Pragash,probably_same,k->g,train
+P0425,B007,B007,Kalpana R,Kalpana K,different,"same name, different initial",val
+P0426,B114,B114,Vijay R,Vijay.R,same,dot instead of space,val
+P0427,B130,B118,Ponnusamy R,K. Ilango,different,random different,val
+P0428,B022,B022,Dhanalakshmi T,Dhannalakshmi T,probably_same,single->double,train
+P0429,B106,B129,Shanmugam V,S. Marimuthu,different,random different,train
+P0430,B106,B106,Shanmugam V,Shanmugam A,different,"same name, different initial",train
+P0431,B065,B066,Senthil G,Sendhur G,different,"lookalike, same initial",train
+P0432,B016,B016,Sumathi M,Summathi,probably_same,single->double,train
+P0433,B026,B026,Indira N,INDIRA N.,same,uppercase + dot,train
+P0434,B063,B063,Murugesan V,MURUGESAN V.,same,uppercase + dot,train
+P0435,B087,B087,Elangovan A,Elangowan,probably_same,v->w,val
+P0436,B036,B036,Tamilselvi R,Tamilselvee,probably_same,final i->ee,train
+P0437,B127,B127,P. Gopal,Gopal,probably_same,initial missing,train
+P0438,B027,B027,Janaki P,P. Ganaki,probably_same,j->g,train
+P0439,B057,B057,S. Mangai,Mangai (S),same,initial in brackets,train
+P0440,B064,B089,Murugan P,P. Iyappan,different,random different,val
+P0441,B033,B033,Rani K,Ranee K,probably_same,final i->ee,train
+P0442,B091,B092,Kumar M,Kumaresan M,different,"lookalike, same initial",cross_split
+P0443,B023,B040,Bhuvaneswari V,A. Amutha,different,random different,train
+P0444,B015,B015,Geetha M,M. Getha,probably_same,double->single,train
+P0445,B071,B071,Karthikeyan,கார்த்திகேயன்,same,Tamil script vs English,train
+P0446,B083,B035,Rajendran A,A. Shanthi,different,random different,train
+P0447,B066,B066,Sendhur A,Sendhur.A,same,dot instead of space,train
+P0448,B064,B064,Murugan,முருகன்,same,Tamil script vs English,val
+P0449,B110,B058,Thirumalai M,M. Poongodi,different,random different,train
+P0450,B131,B131,Raman T,T. Ramman,probably_same,single->double,train
+P0451,B004,B004,Jayalakshmi M,  Jayalakshmi   M ,same,extra spaces,train
+P0452,B015,B015,Geetha M,M. Geetha,same,initial moved to front,train
+P0453,B008,B008,Mala T,Mala K,different,"same name, different initial",train
+P0454,B018,B102,Valli N,T. Prakash,different,random different,train
+P0455,B082,B082,Ramesh M,M. Rammesh,probably_same,single->double,train
+P0456,B040,B040,Amutha A,Amutha.A,same,dot instead of space,train
+P0457,B051,B051,P. Vanitha,Vanitha (P),same,initial in brackets,train
+P0458,B117,B117,Durai K,  Durai   K ,same,extra spaces,train
+P0459,B067,B067,Ravi K,Rawi,probably_same,v->w,train
+P0460,B018,B018,Valli N,N. Vali,probably_same,double->single,train
+P0461,B086,B116,Dhandapani S,R. Azhagesan,different,random different,train
+P0462,B081,B018,Suresh T,N. Valli,different,random different,train
+P0463,B096,B096,Muthu V,Moothu V,probably_same,u->oo,train
+P0464,B065,B057,Senthil G,S. Mangai,different,random different,train
+P0465,B047,B047,R. Nagammal,Nagammal,probably_same,initial missing,train
+P0466,B047,B047,Nagammal R,R. Nakammal,probably_same,g->k,train
+P0467,B057,B057,Mangai S,Mangaee,probably_same,final i->ee,train
+P0468,B102,B123,Prakash T,V. Sakthivel,different,random different,train
+P0469,B020,B020,Saroja T,Saroja.T,same,dot instead of space,train
+P0470,B077,B077,Palani K,  Palani   K ,same,extra spaces,train
+P0471,B067,B068,Ravi K,Raja K,different,"lookalike, same initial",train
+P0472,B107,B050,Sivakumar N,T. Sivagami,different,random different,val
+P0473,B057,B013,Mangai S,S. Parvathi,different,random different,train
+P0474,B018,B046,Valli N,T. Muthulakshmi,different,random different,train
+P0475,B047,B047,Nagammal R,NAGAMMAL R.,same,uppercase + dot,train
+P0476,B082,B082,Ramesh,ரமேஷ்,same,Tamil script vs English,train
+P0477,B098,B098,Nagarajan K,Nagaragan K,probably_same,j->g,train
+P0478,B030,B030,V. Mahalakshmi,Mahalakshmi (V),same,initial in brackets,val
+P0479,B009,B009,Malar R,R. Malar,same,initial moved to front,train
+P0480,B110,B110,Thirumalai M,Thirumalai R,different,"same name, different initial",train
+P0481,B005,B005,Thenmozhi M,  Thenmozhi   M ,same,extra spaces,train
+P0482,B056,B056,R. Kanimozhi,R kanimozhi,same,"lowercase, dot removed",train
+P0483,B099,B099,P. Natarajan,Natarajan (P),same,initial in brackets,train
+P0484,B009,B009,Malar R,Malar P,different,"same name, different initial",train
+P0485,B077,B077,Palani K,Palanee,probably_same,final i->ee,train
+P0486,B059,B018,Radha P,N. Valli,different,random different,train
+P0487,B019,B019,Kamala S,KAMALA S.,same,uppercase + dot,val
+P0488,B004,B004,Jayalakshmi M,Jayallakshmi M,probably_same,single->double,train
+P0489,B120,B120,Madhavan,மாதவன்,same,Tamil script vs English,train
+P0490,B128,B128,Kalaiselvan T,T. Kallaiselvan,probably_same,single->double,train
+P0491,B060,B108,Sundari R,Sundaram R,different,"lookalike, same initial",train
+P0492,B040,B059,Amutha A,P. Radha,different,random different,train
+P0493,B101,B101,Perumal M,M. Perummal,probably_same,single->double,train
+P0494,B086,B115,Dhandapani S,S. Anbalagan,different,random different,train
+P0495,B027,B027,Janaki P,Janaki N,different,"same name, different initial",train
+P0496,B052,B052,Akila N,N. Akila,same,initial moved to front,train
+P0497,B117,B016,Durai K,M. Sumathi,different,random different,train
+P0498,B132,B071,Selvaraj P,P. Karthikeyan,different,random different,train
+P0499,B063,B083,Murugesan V,A. Rajendran,different,random different,train
+P0500,B008,B008,Mala,மாலா,same,Tamil script vs English,train
+P0501,B119,B119,Kathiresan V,Kathiressan,probably_same,single->double,train
+P0502,B119,B059,Kathiresan V,P. Radha,different,random different,train
+P0503,B123,B123,Sakthivel V,Sakdhivel,probably_same,th->dh,train
+P0504,B081,B081,Suresh T,Sures T,probably_same,sh->s,train
+P0505,B070,B037,Arumugam M,R. Uma,different,random different,train
+P0506,B055,B055,Jothi M,Joti,probably_same,th->t,train
+P0507,B078,B078,Pandian,பாண்டியன்,same,Tamil script vs English,train
+P0508,B045,B045,G. Kalaivani,Kalaivani (G),same,initial in brackets,val
+P0509,B115,B115,Anbalagan S,ANBALAGAN S.,same,uppercase + dot,train
+P0510,B110,B110,Thirumalai M,M. Thirumalai,same,initial moved to front,train
+P0511,B024,B007,Chitra M,R. Kalpana,different,random different,val
+P0512,B011,B011,Anitha V,V. Anita,probably_same,th->t,train
+P0513,B112,B112,T. Velmurugan,Velmurugan,probably_same,initial missing,train
+P0514,B088,B088,V. Govindan,Govindan,probably_same,initial missing,train
+P0515,B121,B098,Pugazhendhi R,K. Nagarajan,different,random different,train
+P0516,B042,B042,Deepa N,N. Deepaa,probably_same,final a->aa,train
+P0517,B107,B107,Sivakumar N,Sivakoomar N,probably_same,u->oo,val
+P0518,B112,B112,Velmurugan T,T. Welmurugan,probably_same,v->w,train
+P0519,B078,B078,G. Pandian,G pandian,same,"lowercase, dot removed",train
+P0520,B029,B021,Latha K,M. Pushpa,different,random different,train
+P0521,B083,B083,Rajendran A,RAJENDRAN A.,same,uppercase + dot,train
+P0522,B095,B083,Mohan G,A. Rajendran,different,random different,train
+P0523,B033,B029,Rani K,K. Latha,different,random different,train
+P0524,B081,B081,Suresh T,Suresh,probably_same,initial missing,train
+P0525,B043,B043,Gowri P,Gowri T,different,"same name, different initial",val
+P0526,B013,B051,Parvathi S,P. Vanitha,different,random different,train
+P0527,B108,B108,Sundaram V,Sundaram,probably_same,initial missing,train
+P0528,B020,B020,Saroja T,T. Saroga,probably_same,j->g,train
+P0529,B107,B107,Sivakumar,சிவக்குமார்,same,Tamil script vs English,val
+P0530,B021,B021,Pushpa M,Pooshpa,probably_same,u->oo,train
+P0531,B068,B068,A. Raja,Raja (A),same,initial in brackets,train
+P0532,B131,B131,Raman T,RAMAN T.,same,uppercase + dot,train
+P0533,B092,B092,Kumaresan N,Kumaresan P,different,"same name, different initial",train
+P0534,B125,B125,Babu G,Babu,probably_same,initial missing,val
+P0535,B125,B125,Babu G,Babu.G,same,dot instead of space,val
+P0536,B075,B073,Kannan T,Ganesan T,different,"lookalike, same initial",cross_split
+P0537,B085,B085,Chinnasamy M,Chinnasamy,probably_same,initial missing,train
+P0538,B076,B012,Krishnan M,S. Saraswathi,different,random different,train
+P0539,B111,B111,K. Vadivel,K vadivel,same,"lowercase, dot removed",val
+P0540,B101,B101,M. Perumal,M perumal,same,"lowercase, dot removed",train
+P0541,B053,B024,Banu A,M. Chitra,different,random different,val
+P0542,B015,B120,Geetha M,N. Madhavan,different,random different,train
+P0543,B056,B088,Kanimozhi R,V. Govindan,different,random different,train
+P0544,B092,B080,Kumaresan N,P. Sekar,different,random different,train
+P0545,B084,B084,Balasubramanian S,BALASUBRAMANIAN S.,same,uppercase + dot,train
+P0546,B107,B105,Sivakumar N,N. Sathish,different,random different,val
+P0547,B008,B009,Mala T,Malar T,different,"lookalike, same initial",train
+P0548,B072,B072,Subramanian R,Subrammanian,probably_same,single->double,val
+P0549,B049,B049,R. Rajeswari,R rajeswari,same,"lowercase, dot removed",train
+P0550,B012,B021,Saraswathi S,M. Pushpa,different,random different,train
+P0551,B064,B063,Murugan P,Murugesan P,different,"lookalike, same initial",cross_split
+P0552,B119,B119,V. Kathiresan,V kathiresan,same,"lowercase, dot removed",train
+P0553,B100,B100,Paramasivam K,Parammasivam K,probably_same,single->double,train
+P0554,B104,B120,Saravanan P,Madhavan P,different,"lookalike, same initial",cross_split
+P0555,B018,B083,Valli N,A. Rajendran,different,random different,train
+P0556,B080,B080,P. Sekar,Sekar,probably_same,initial missing,train
+P0557,B011,B011,Anitha V,ANITHA V.,same,uppercase + dot,train
+P0558,B042,B004,Deepa N,M. Jayalakshmi,different,random different,train
+P0559,B068,B103,Raja A,Rajkumar A,different,"lookalike, same initial",train
+P0560,B051,B051,Vanitha P,Vanithaa,probably_same,final a->aa,train
+P0561,B074,B074,Velu K,Vellu K,probably_same,single->double,val
+P0562,B009,B009,Malar R,Malar,probably_same,initial missing,train
+P0563,B127,B088,Gopal P,Govindan P,different,"lookalike, same initial",train
+P0564,B090,B004,Jayakumar R,Jayalakshmi R,different,"lookalike, same initial",train
+P0565,B034,B034,M. Sangeetha,Sangeetha,probably_same,initial missing,train
+P0566,B046,B046,Muthulakshmi T,Moothulakshmi T,probably_same,u->oo,train
+P0567,B120,B120,Madhavan N,N. Madhawan,probably_same,v->w,train
+P0568,B117,B117,K. Durai,K durai,same,"lowercase, dot removed",train
+P0569,B045,B045,G. Kalaivani,G kalaivani,same,"lowercase, dot removed",val
+P0570,B007,B075,Kalpana R,T. Kannan,different,random different,val
+P0571,B101,B101,Perumal M,Perumal T,different,"same name, different initial",train
+P0572,B089,B089,Iyappan P,P. Iyappan,same,initial moved to front,val
+P0573,B012,B012,S. Saraswathi,S saraswathi,same,"lowercase, dot removed",train
+P0574,B034,B034,Sangeetha M,M. Sangeeta,probably_same,th->t,train
+P0575,B084,B084,Balasubramanian S,S. Ballasubramanian,probably_same,single->double,train
+P0576,B027,B027,Janaki P,  Janaki   P ,same,extra spaces,train
+P0577,B056,B005,Kanimozhi R,Thenmozhi R,different,"lookalike, same initial",train
+P0578,B087,B087,A. Elangovan,A elangovan,same,"lowercase, dot removed",val
+P0579,B114,B038,Vijay R,Vijaya R,different,"lookalike, same initial",cross_split
+P0580,B090,B090,Jayakumar,ஜெயக்குமார்,same,Tamil script vs English,train
+P0581,B056,B117,Kanimozhi R,K. Durai,different,random different,train
+P0582,B064,B064,P. Murugan,Murugan,probably_same,initial missing,val
+P0583,B015,B068,Geetha M,A. Raja,different,random different,train
+P0584,B107,B030,Sivakumar N,V. Mahalakshmi,different,random different,val
+P0585,B096,B069,Muthu V,A. Ramasamy,different,random different,train
+P0586,B118,B118,Ilango K,Illango K,probably_same,single->double,val
+P0587,B098,B098,Nagarajan K,Nagarajan,probably_same,initial missing,train
+P0588,B006,B006,Meena K,MEENA K.,same,uppercase + dot,val
+P0589,B053,B107,Banu A,N. Sivakumar,different,random different,val
+P0590,B001,B004,Lakshmi R,Jayalakshmi R,different,"lookalike, same initial",train
+P0591,B001,B079,Lakshmi R,V. Selvam,different,random different,train
+P0592,B003,B003,Selvi P,Selvi R,different,"same name, different initial",train
+P0593,B093,B093,Mani A,Mani K,different,"same name, different initial",train
+P0594,B018,B018,Valli,வள்ளி,same,Tamil script vs English,train
+P0595,B091,B091,Kumar M,Koomar,probably_same,u->oo,val
+P0596,B089,B107,Iyappan P,N. Sivakumar,different,random different,val
+P0597,B022,B022,Dhanalakshmi T,DHANALAKSHMI T.,same,uppercase + dot,train
+P0598,B048,B048,Ponni V,PONNI V.,same,uppercase + dot,train
+P0599,B105,B105,Sathish N,Sadhish,probably_same,th->dh,val
+P0600,B100,B004,Paramasivam K,M. Jayalakshmi,different,random different,train
+P0601,B061,B061,Thilaga M,Dhilaga,probably_same,th->dh,train
+P0602,B089,B089,Iyappan P,Iyappan.P,same,dot instead of space,val
+P0603,B001,B001,Lakshmi,லட்சுமி,same,Tamil script vs English,train
+P0604,B108,B108,Sundaram V,V. Soondaram,probably_same,u->oo,train
+P0605,B073,B073,Ganesan N,Ganesan,probably_same,initial missing,train
+P0606,B037,B037,R. Uma,Uma (R),same,initial in brackets,train
+P0607,B062,B062,R. Vimala,R vimala,same,"lowercase, dot removed",train
+P0608,B001,B022,Lakshmi R,Dhanalakshmi R,different,"lookalike, same initial",train
+P0609,B130,B130,Ponnusamy R,Ponnusamy.R,same,dot instead of space,val
+P0610,B005,B005,M. Thenmozhi,Thenmozhi (M),same,initial in brackets,train
+P0611,B109,B109,Thangaraj A,Thangaraj M,different,"same name, different initial",train
+P0612,B126,B126,Dinesh T,  Dinesh   T ,same,extra spaces,train
+P0613,B078,B115,Pandian G,S. Anbalagan,different,random different,train
+P0614,B017,B017,Vasanthi T,  Vasanthi   T ,same,extra spaces,train
+P0615,B115,B115,Anbalagan S,Anballagan S,probably_same,single->double,train
+P0616,B106,B106,Shanmugam V,Shanmugam.V,same,dot instead of space,train
+P0617,B104,B007,Saravanan P,R. Kalpana,different,random different,val
+P0618,B012,B012,Saraswathi S,Saraswathee S,probably_same,final i->ee,train
+P0619,B031,B031,Nirmala A,A. Nirmalaa,probably_same,final a->aa,train
+P0620,B076,B076,M. Krishnan,Krishnan,probably_same,initial missing,train
+P0621,B068,B094,Raja A,M. Manikandan,different,random different,train
+P0622,B073,B073,Ganesan N,Ganesan.N,same,dot instead of space,train
+P0623,B028,B028,Kaveri S,Kaweri S,probably_same,v->w,train
+P0624,B003,B052,Selvi P,N. Akila,different,random different,train
+P0625,B049,B055,Rajeswari R,M. Jothi,different,random different,train
+P0626,B069,B013,Ramasamy A,S. Parvathi,different,random different,train
+P0627,B032,B032,Padma P,Padma V,different,"same name, different initial",train
+P0628,B104,B107,Saravanan P,N. Sivakumar,different,random different,val
+P0629,B055,B055,M. Jothi,Jothi (M),same,initial in brackets,train
+P0630,B065,B065,Senthil G,G. Sendhil,probably_same,th->dh,train
+P0631,B005,B005,Thenmozhi M,Thenmozhee,probably_same,final i->ee,train
+P0632,B020,B020,Saroja T,Saroja,probably_same,initial missing,train
+P0633,B002,B002,Kavitha S,Kavithaa,probably_same,final a->aa,train
+P0634,B052,B060,Akila N,R. Sundari,different,random different,train
+P0635,B090,B095,Jayakumar R,G. Mohan,different,random different,train
+P0636,B014,B042,Revathi R,N. Deepa,different,random different,train
+P0637,B035,B035,Shanthi A,A. Shandhi,probably_same,th->dh,train
+P0638,B119,B119,Kathiresan V,  Kathiresan   V ,same,extra spaces,train
+P0639,B072,B072,Subramanian R,Soobramanian,probably_same,u->oo,val
+P0640,B010,B010,Priya N,N. Priya,same,initial moved to front,val
+P0641,B080,B088,Sekar P,V. Govindan,different,random different,train
+P0642,B037,B037,Uma R,Umaa,probably_same,final a->aa,train
+P0643,B085,B085,Chinnasamy,சின்னசாமி,same,Tamil script vs English,train
+P0644,B025,B025,Devi G,G. Dewi,probably_same,v->w,val
+P0645,B081,B081,Suresh T,T. Sooresh,probably_same,u->oo,train
+P0646,B007,B007,Kalpana R,Kalpana,probably_same,initial missing,val
+P0647,B057,B057,Mangai S,Mangai.S,same,dot instead of space,train
+P0648,B094,B094,Manikandan M,M. Manigandan,probably_same,k->g,train
+P0649,B125,B104,Babu G,P. Saravanan,different,random different,val
+P0650,B130,B045,Ponnusamy R,G. Kalaivani,different,random different,val
+P0651,B060,B060,Sundari R,Sundaree R,probably_same,final i->ee,train
+P0652,B094,B094,Manikandan M,Manikandan.M,same,dot instead of space,train
+P0653,B056,B001,Kanimozhi R,R. Lakshmi,different,random different,train
+P0654,B100,B100,Paramasivam,பரமசிவம்,same,Tamil script vs English,train
+P0655,B014,B014,R. Revathi,R revathi,same,"lowercase, dot removed",train
+P0656,B105,B105,Sathish N,  Sathish   N ,same,extra spaces,val
+P0657,B007,B007,Kalpana R,R. Kalpanna,probably_same,single->double,val
+P0658,B088,B088,V. Govindan,V govindan,same,"lowercase, dot removed",train
+P0659,B113,B113,Venkatesan G,G. Wenkatesan,probably_same,v->w,train
+P0660,B056,B056,Kanimozhi R,Kanimoli R,probably_same,zh->l,train
+P0661,B023,B023,Bhuvaneswari V,V. Bhuvaneswaree,probably_same,final i->ee,train
+P0662,B110,B110,Thirumalai M,Thirumalaee M,probably_same,final i->ee,train
+P0663,B037,B037,Uma R,Umma,probably_same,single->double,train
+P0664,B129,B129,Marimuthu S,Marimmuthu S,probably_same,single->double,train
+P0665,B113,B113,Venkatesan G,Venkadesan,probably_same,t->d,train
+P0666,B069,B069,Ramasamy A,RAMASAMY A.,same,uppercase + dot,train
+P0667,B041,B041,Bharathi A,Bharathi.A,same,dot instead of space,train
+P0668,B021,B021,Pushpa M,Pushpaa,probably_same,final a->aa,train
+P0669,B014,B009,Revathi R,R. Malar,different,random different,train
+P0670,B032,B032,Padma P,PADMA P.,same,uppercase + dot,train
+P0671,B130,B130,R. Ponnusamy,Ponnusamy (R),same,initial in brackets,val
+P0672,B026,B026,Indira N,Indira,probably_same,initial missing,train
+P0673,B098,B098,Nagarajan K,Nagarajan S,different,"same name, different initial",train
+P0674,B093,B093,Mani A,Mani,probably_same,initial missing,train
+P0675,B121,B121,Pugazhendhi R,R. Pugazhendhi,same,initial moved to front,train
+P0676,B094,B088,Manikandan M,V. Govindan,different,random different,train
+P0677,B072,B075,Subramanian R,T. Kannan,different,random different,val
+P0678,B064,B064,P. Murugan,Murugan (P),same,initial in brackets,val
+P0679,B035,B035,Shanthi A,Shanti A,probably_same,th->t,train
+P0680,B020,B012,Saroja T,Saraswathi T,different,"lookalike, same initial",train
+P0681,B051,B051,Vanitha P,P. Vanitha,same,initial moved to front,train
+P0682,B041,B041,Bharathi A,Bharati,probably_same,th->t,train
+P0683,B105,B105,Sathish N,Sathish,probably_same,initial missing,val
+P0684,B095,B095,Mohan G,Mohan N,different,"same name, different initial",train
+P0685,B127,B127,P. Gopal,Gopal (P),same,initial in brackets,train
+P0686,B097,B097,Muthukumar G,G. Muthukumar,same,initial moved to front,train
+P0687,B071,B071,Karthikeyan P,Karthigeyan,probably_same,k->g,train
+P0688,B116,B116,Azhagesan R,Asagesan R,probably_same,zh->s,train
+P0689,B111,B111,K. Vadivel,Vadivel (K),same,initial in brackets,val
+P0690,B131,B082,Raman T,Ramesh T,different,"lookalike, same initial",train
+P0691,B092,B092,N. Kumaresan,Kumaresan,probably_same,initial missing,train
+P0692,B050,B050,Sivagami T,Sivagami.T,same,dot instead of space,val
+P0693,B118,B118,Ilango,இளங்கோ,same,Tamil script vs English,val
+P0694,B092,B067,Kumaresan N,K. Ravi,different,random different,train
+P0695,B061,B061,Thilaga M,Thilaga.M,same,dot instead of space,train
+P0696,B016,B016,Sumathi M,Sumathi S,different,"same name, different initial",train
+P0697,B060,B060,Sundari R,SUNDARI R.,same,uppercase + dot,train
+P0698,B113,B113,Venkatesan,வெங்கடேசன்,same,Tamil script vs English,train
+P0699,B072,B072,R. Subramanian,R subramanian,same,"lowercase, dot removed",val
+P0700,B096,B023,Muthu V,V. Bhuvaneswari,different,random different,train
+P0701,B112,B112,Velmurugan T,VELMURUGAN T.,same,uppercase + dot,train
+P0702,B061,B061,Thilaga,திலகா,same,Tamil script vs English,train
+P0703,B060,B066,Sundari R,A. Sendhur,different,random different,train
+P0704,B092,B092,Kumaresan N,Kumaresan.N,same,dot instead of space,train
+P0705,B104,B104,Saravanan,சரவணன்,same,Tamil script vs English,val
+P0706,B011,B011,Anitha V,Annitha V,probably_same,single->double,train
+P0707,B043,B114,Gowri P,R. Vijay,different,random different,val
+P0708,B042,B042,Deepa N,Dipa,probably_same,ee->i,train
+P0709,B035,B068,Shanthi A,A. Raja,different,random different,train
+P0710,B056,B068,Kanimozhi R,A. Raja,different,random different,train
+P0711,B046,B046,Muthulakshmi T,Muthulaksmi T,probably_same,sh->s,train
+P0712,B041,B041,Bharathi A,A. Bharadhi,probably_same,th->dh,train
+P0713,B039,B039,Yamuna R,Yamunaa R,probably_same,final a->aa,train
+P0714,B028,B013,Kaveri S,S. Parvathi,different,random different,train
+P0715,B079,B132,Selvam V,Selvaraj V,different,"lookalike, same initial",train
+P0716,B034,B034,M. Sangeetha,Sangeetha (M),same,initial in brackets,train
+P0717,B047,B071,Nagammal R,P. Karthikeyan,different,random different,train
+P0718,B085,B085,Chinnasamy M,Chinnasamy.M,same,dot instead of space,train
+P0719,B101,B088,Perumal M,V. Govindan,different,random different,train
+P0720,B010,B010,N. Priya,N priya,same,"lowercase, dot removed",val
+P0721,B017,B039,Vasanthi T,R. Yamuna,different,random different,train
+P0722,B085,B085,Chinnasamy M,Chinnasamy A,different,"same name, different initial",train
+P0723,B128,B128,Kalaiselvan T,  Kalaiselvan   T ,same,extra spaces,train
+P0724,B026,B026,N. Indira,N indira,same,"lowercase, dot removed",train
+P0725,B075,B075,Kannan T,Kannan.T,same,dot instead of space,val
+P0726,B020,B020,Saroja T,T. Sarojaa,probably_same,final a->aa,train
+P0727,B039,B039,Yamuna R,R. Yammuna,probably_same,single->double,train
+P0728,B035,B035,Shanthi A,A. Shanthi,same,initial moved to front,train
+P0729,B057,B057,S. Mangai,Mangai,probably_same,initial missing,train
+P0730,B049,B049,Rajeswari R,Rajeshwari R,probably_same,s->sh,train
+P0731,B122,B122,Raghu V,  Raghu   V ,same,extra spaces,train
+P0732,B086,B086,Dhandapani,தண்டபாணி,same,Tamil script vs English,train
+P0733,B054,B054,Ezhilarasi N,N. Elilarasi,probably_same,zh->l,train
+P0734,B046,B046,Muthulakshmi T,Muthulakshmi.T,same,dot instead of space,train
+P0735,B079,B079,Selvam V,SELVAM V.,same,uppercase + dot,train
+P0736,B091,B091,Kumar M,Kumar,probably_same,initial missing,val
+P0737,B005,B005,Thenmozhi M,Tenmozhi,probably_same,th->t,train
+P0738,B091,B091,Kumar M,Kummar M,probably_same,single->double,val
+P0739,B128,B128,Kalaiselvan T,Kalaiselwan,probably_same,v->w,train
+P0740,B107,B107,Sivakumar N,Sivakumar.N,same,dot instead of space,val
+P0741,B014,B062,Revathi R,R. Vimala,different,random different,train
+P0742,B067,B116,Ravi K,R. Azhagesan,different,random different,train
+P0743,B024,B024,Chitra M,CHITRA M.,same,uppercase + dot,val
+P0744,B026,B026,Indira N,Indira K,different,"same name, different initial",train
+P0745,B009,B108,Malar R,V. Sundaram,different,random different,train
+P0746,B022,B122,Dhanalakshmi T,V. Raghu,different,random different,train
+P0747,B090,B103,Jayakumar R,T. Rajkumar,different,random different,train
+P0748,B033,B033,Rani,ராணி,same,Tamil script vs English,train
+P0749,B083,B083,Rajendran A,Ragendran A,probably_same,j->g,train
+P0750,B106,B020,Shanmugam V,T. Saroja,different,random different,train
+P0751,B095,B095,Mohan G,  Mohan   G ,same,extra spaces,train
+P0752,B030,B030,Mahalakshmi V,Mahalakshmi S,different,"same name, different initial",val
+P0753,B096,B026,Muthu V,N. Indira,different,random different,train
+P0754,B022,B022,T. Dhanalakshmi,Dhanalakshmi (T),same,initial in brackets,train
+P0755,B060,B084,Sundari R,S. Balasubramanian,different,random different,train
+P0756,B064,B112,Murugan P,Velmurugan P,different,"lookalike, same initial",cross_split
+P0757,B033,B033,Rani K,K. Ranni,probably_same,single->double,train
+P0758,B099,B099,Natarajan P,P. Natarajan,same,initial moved to front,train
+P0759,B004,B096,Jayalakshmi M,V. Muthu,different,random different,train
+P0760,B062,B095,Vimala R,G. Mohan,different,random different,train
+P0761,B122,B044,Raghu V,S. Hema,different,random different,train
+P0762,B079,B079,V. Selvam,Selvam (V),same,initial in brackets,train
+P0763,B088,B088,Govindan V,Gowindan,probably_same,v->w,train
+P0764,B036,B036,R. Tamilselvi,Tamilselvi (R),same,initial in brackets,train
+P0765,B103,B110,Rajkumar T,M. Thirumalai,different,random different,train
+P0766,B045,B128,Kalaivani G,Kalaiselvan G,different,"lookalike, same initial",cross_split
+P0767,B021,B021,Pushpa M,M. Pushpa,same,initial moved to front,train
+P0768,B084,B084,Balasubramanian S,Balasoobramanian S,probably_same,u->oo,train
+P0769,B038,B038,Vijaya V,V. Vijaya,same,initial moved to front,train
+P0770,B028,B002,Kaveri S,Kavitha S,different,"lookalike, same initial",train
+P0771,B092,B036,Kumaresan N,R. Tamilselvi,different,random different,train
+P0772,B098,B071,Nagarajan K,P. Karthikeyan,different,random different,train
+P0773,B064,B064,Murugan P,Moorugan P,probably_same,u->oo,val
+P0774,B072,B072,Subramanian R,Subramanian.R,same,dot instead of space,val
+P0775,B098,B098,Nagarajan K,Nagarajan.K,same,dot instead of space,train
+P0776,B027,B059,Janaki P,P. Radha,different,random different,train
+P0777,B116,B116,Azhagesan R,Azhagesan S,different,"same name, different initial",train
+P0778,B024,B024,Chitra M,Chitraa M,probably_same,final a->aa,val
+P0779,B083,B083,Rajendran A,Rajendran,probably_same,initial missing,train
+P0780,B017,B017,Vasanthi T,Vasanti,probably_same,th->t,train
+P0781,B084,B084,S. Balasubramanian,Balasubramanian,probably_same,initial missing,train
+P0782,B009,B046,Malar R,T. Muthulakshmi,different,random different,train
+P0783,B051,B106,Vanitha P,V. Shanmugam,different,random different,train
+P0784,B014,B014,R. Revathi,Revathi (R),same,initial in brackets,train
+P0785,B107,B050,Sivakumar N,Sivagami N,different,"lookalike, same initial",val
+P0786,B049,B116,Rajeswari R,R. Azhagesan,different,random different,train
+P0787,B085,B085,Chinnasamy M,M. Chinnasami,probably_same,final y->i,train
+P0788,B103,B103,Rajkumar T,Ragkumar T,probably_same,j->g,train
+P0789,B098,B098,K. Nagarajan,Nagarajan (K),same,initial in brackets,train
+P0790,B071,B071,Karthikeyan P,Kardhikeyan,probably_same,th->dh,train
+P0791,B094,B094,M. Manikandan,M manikandan,same,"lowercase, dot removed",train
+P0792,B092,B092,N. Kumaresan,Kumaresan (N),same,initial in brackets,train
+P0793,B040,B040,Amutha A,A. Ammutha,probably_same,single->double,train
+P0794,B014,B052,Revathi R,N. Akila,different,random different,train
+P0795,B132,B132,Selvaraj P,Selvarag,probably_same,j->g,train
+P0796,B132,B132,Selvaraj P,Selwaraj P,probably_same,v->w,train
+P0797,B110,B110,Thirumalai M,Thirumalai,probably_same,initial missing,train
+P0798,B110,B110,Thirumalai M,M. Tirumalai,probably_same,th->t,train

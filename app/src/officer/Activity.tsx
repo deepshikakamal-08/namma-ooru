@@ -14,7 +14,6 @@ const ACTION: Record<string, { text: string; tone: string }> = {
   officer_created: { text: "Officer login created", tone: "green" },
   user_disabled: { text: "Login disabled", tone: "red" },
   user_enabled: { text: "Login enabled", tone: "green" },
-  mfa_reset: { text: "Two-step verification reset", tone: "amber" },
   member_added: { text: "New family member added", tone: "grey" },
   member_login: { text: "Resident opened the app (PIN)", tone: "grey" },
   pin_wrong: { text: "Wrong PIN entered", tone: "amber" },
@@ -38,7 +37,8 @@ const FILTERS: { key: string; label: string; match: (a: ActivityItem) => boolean
   { key: "staff", label: "Staff", match: (a) => a.role !== "Resident" },
 ];
 
-export default function Activity({ load: loader = getActivity }: { load?: () => Promise<ActivityItem[]> }) {
+export default function Activity({ load: source }: { load?: () => Promise<ActivityItem[]> }) {
+  const loader = source ?? getActivity;
   const [items, setItems] = useState<ActivityItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState("all");

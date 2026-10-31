@@ -82,6 +82,7 @@ export const adminApi = {
     if (USE_MOCK) { const s = mock.staff.find((x) => x.id === id)!; s.active = active; return s; }
     return call(`/admin/staff/${id}`, patch({ active }));
   },
+  resetMfa: async (id: string): Promise<{ reset: boolean }> => (USE_MOCK ? { reset: true } : call(`/admin/staff/${id}/reset-mfa`, post({}))),
   dashboard: async (dept?: string): Promise<Dashboard> => {
     if (USE_MOCK) {
       await wait();

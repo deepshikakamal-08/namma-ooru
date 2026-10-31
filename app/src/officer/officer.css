@@ -129,3 +129,13 @@
 .ofc-form h2 { margin: 0; }
 .ofc-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 1rem; }
 .ofc-ok { color: var(--ofc-green); background: var(--ofc-green-soft); padding: 0.6rem 0.8rem; border-radius: 8px; margin: 0; }
+
+/* staff sign-in + two-step verification */
+.ofc-login-head { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 0.4rem; }
+.ofc-login-head p { margin: 0; }
+.ofc-login-wide { max-width: 480px; }
+.ofc-steps { padding-left: 1.2rem; margin: 0.4rem 0; display: grid; gap: 0.6rem; }
+.ofc-qr { display: grid; place-items: center; width: 200px; height: 200px; margin: 0.6rem 0; border: 1px solid var(--ofc-line); border-radius: 10px; background: #fff; }
+.ofc-qr img { width: 184px; height: 184px; }
+.ofc-secret { background: #f3f6f4; border-radius: 6px; padding: 0.4rem 0.6rem; word-break: break-all; font-size: 0.9rem; margin-top: 0.2rem; }
+.ofc-code { font-size: 1.4rem; letter-spacing: 0.4em; text-align: center; font-family: "JetBrains Mono", ui-monospace, monospace; }

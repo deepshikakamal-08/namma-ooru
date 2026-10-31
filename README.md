@@ -34,3 +34,11 @@ the app's route guard → the API (role + department) → the database (row-leve
 **Set up once:** run `backend/supabase/03_roles_departments.sql` in Supabase, then make yourself super admin:
 `update public.profiles set role = 'superadmin', department_id = null where id = '<your uid>';`
 Log in at `<app>/#/superadmin` and create departments, admins and officers from the screens.
+
+## Two-step verification (MFA) for staff
+Officers, admins and the super admin sign in with **password + a 6-digit code** from an authenticator app
+(Google Authenticator / Microsoft Authenticator). The first sign-in shows a QR code to set it up.
+The backend refuses staff requests whose token has not passed MFA (`aal2`). Residents use phone OTP + family PIN.
+- Supabase → Authentication → Multi-Factor: **Authenticator app (TOTP) = enabled** (free).
+- Lost phone: admin / super admin → staff list → **Reset 2-step**.
+- Emergency switch only: `STAFF_MFA=off` (backend) and `VITE_STAFF_MFA=off` (app).

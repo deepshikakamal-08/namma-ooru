@@ -37,6 +37,17 @@ export interface ApplicationDetail {
   history: { event: string; at: string }[];
 }
 
+export interface ActivityItem {
+  id: number;
+  at: string;
+  action: string;
+  who: string;
+  role: "Officer" | "Resident";
+  member: string | null;
+  ref_no: string | null;
+  service: string | null;
+}
+
 export interface ReturnReason {
   code: string;
   text: { ta: string; en: string };

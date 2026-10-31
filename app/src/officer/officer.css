@@ -105,9 +105,17 @@
 
 .ofc-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--ofc-ink); color: #fff; padding: 0.8rem 1.3rem; border-radius: 10px; font-weight: 600; z-index: 60; max-width: calc(100% - 2rem); }
 
+.ofc-nav { display: flex; gap: 0.25rem; }
+.ofc-navbtn { font: inherit; font-weight: 600; background: transparent; border: 0; color: inherit; opacity: 0.75; padding: 0.45rem 0.8rem; border-radius: 8px; cursor: pointer; }
+.ofc-navbtn:hover { opacity: 1; background: rgba(255, 255, 255, 0.12); }
+.ofc-navbtn-on { opacity: 1; background: rgba(255, 255, 255, 0.18); }
+.ofc-small { font-size: 0.82rem; }
+.ofc-log tbody tr { cursor: default; }
+
 @media (max-width: 760px) {
+  .ofc-nav { order: 3; width: 100%; }
   .ofc-main { padding: 1rem; }
   .ofc-grid, .ofc-reasons { grid-template-columns: 1fr; }
-  .ofc-top { padding: 0.7rem 1rem; }
+  .ofc-top { padding: 0.7rem 1rem; flex-wrap: wrap; }
   .ofc-top-right .ofc-muted { display: none; }
 }

@@ -124,3 +124,46 @@ async def decide(app_id: uuid.UUID, body: Decision, officer: User = Depends(requ
         except ApiError:
             await supa.audit(str(app_id), officer.id, "photo_delete_failed", {"count": len(paths)})
     return {"status": new_status, "notified": True}
+
+
+# ---------------- Activity log: who logged in and what they did ----------------
+@router.post("/login-event", status_code=204)
+async def login_event(officer: User = Depends(require_officer)):
+    """Called by the officer screen right after a successful sign-in."""
+    await supa.audit(None, officer.id, "officer_login", {"email": officer.email})
+
+
+def _who(profile: Optional[dict]) -> str:
+    if not profile:
+        return "Unknown"
+    name = profile.get("display_name") or ""
+    digits = "".join(c for c in name if c.isdigit())
+    if digits and "@" not in name:  # a resident's phone number: show only the last 4 digits
+        return f"Phone ••••••{digits[-4:]}"
+    return name or "Unknown"
+
+
+@router.get("/activity")
+async def activity(limit: int = Query(100, ge=1, le=500), officer: User = Depends(require_officer)):
+    rows = await supa.select("audit_log", select="id,application_id,actor_id,action,detail,at",
+                             order="at.desc", limit=str(limit))
+    actor_ids = sorted({r["actor_id"] for r in rows if r.get("actor_id")})
+    app_ids = sorted({r["application_id"] for r in rows if r.get("application_id")})
+    profiles = {p["id"]: p for p in (await supa.select(
+        "profiles", id=f"in.({','.join(actor_ids)})", select="id,role,display_name") if actor_ids else [])}
+    apps = {a["id"]: a for a in (await supa.select(
+        "applications", id=f"in.({','.join(app_ids)})", select="id,ref_no,service_id,member_id") if app_ids else [])}
+    names = await applicant_names(list(apps.values()))
+    out = []
+    for r in rows:
+        p = profiles.get(r.get("actor_id") or "")
+        a = apps.get(r.get("application_id") or "")
+        detail = r.get("detail") or {}
+        out.append({
+            "id": r["id"], "at": r["at"], "action": r["action"],
+            "who": _who(p), "role": "Officer" if p and p.get("role") == "panchayat" else "Resident",
+            "member": detail.get("member") or (names.get(a.get("member_id") or "") if a else None),
+            "ref_no": a.get("ref_no") if a else None,
+            "service": services.name(a["service_id"], "en") if a else None,
+        })
+    return out

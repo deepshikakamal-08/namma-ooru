@@ -7,6 +7,7 @@
 import { mockApps, mockReasons, flagsFor } from "./mock";
 import {
   ApiError,
+  type ActivityItem,
   type ApplicationDetail,
   type InboxItem,
   type ReturnReason,
@@ -77,6 +78,8 @@ export async function login(email: string, password: string): Promise<Session> {
   }
   const s = { token: body.access_token as string, email };
   saveSession(s);
+  // record the sign-in in the activity log (never blocks the login)
+  fetch(`${API}/panchayat/login-event`, { method: "POST", headers: { Authorization: `Bearer ${s.token}` } }).catch(() => {});
   return s;
 }
 
@@ -129,6 +132,20 @@ export async function getApplication(id: string): Promise<ApplicationDetail> {
     return structuredClone(a);
   }
   return call<ApplicationDetail>(`/panchayat/applications/${encodeURIComponent(id)}`);
+}
+
+export async function getActivity(): Promise<ActivityItem[]> {
+  if (USE_MOCK) {
+    await wait(200);
+    const now = Date.now();
+    const at = (min: number) => new Date(now - min * 60_000).toISOString();
+    return [
+      { id: 3, at: at(2), action: "submitted", who: "Phone ••••••0001", role: "Resident", member: "Lakshmi S", ref_no: "NO-2026-00112", service: "Property name transfer" },
+      { id: 2, at: at(9), action: "member_login", who: "Phone ••••••0001", role: "Resident", member: "Lakshmi S", ref_no: null, service: null },
+      { id: 1, at: at(30), action: "officer_login", who: "officer.demo", role: "Officer", member: null, ref_no: null, service: null },
+    ];
+  }
+  return call<ActivityItem[]>(`/panchayat/activity?limit=200`);
 }
 
 export async function getReturnReasons(): Promise<ReturnReason[]> {

@@ -44,6 +44,7 @@ async def add_member(body: NewMember, user: User = Depends(get_user)):
         raise ApiError(400, "VALIDATION_ERROR", "Choose a PIN that is harder to guess", "pin")
     row = (await supa.insert("members", {"owner_id": user.id, "display_name": body.display_name.strip(),
                                          "lang": body.lang, "pin_hash": hash_pin(body.pin)}))[0]
+    await supa.audit(None, user.id, "member_added", {"member": row["display_name"]})
     return {"id": row["id"], "display_name": row["display_name"], "lang": row["lang"],
             "member_session": make_member_session(row["id"], user.id),
             "expires_in": config.MEMBER_SESSION_SECONDS}
@@ -64,6 +65,7 @@ async def unlock(member_id: uuid.UUID, body: Unlock, user: User = Depends(get_us
 
     if check_pin(body.pin, m["pin_hash"]):
         await supa.update("members", {"id": f"eq.{member_id}"}, {"failed_tries": 0, "locked_until": None})
+        await supa.audit(None, user.id, "member_login", {"member": m["display_name"]})
         return {"member_session": make_member_session(member_id, user.id),
                 "expires_in": config.MEMBER_SESSION_SECONDS, "display_name": m["display_name"]}
 
@@ -73,6 +75,8 @@ async def unlock(member_id: uuid.UUID, body: Unlock, user: User = Depends(get_us
         values = {"failed_tries": 0,
                   "locked_until": (now + timedelta(minutes=config.PIN_LOCK_MINUTES)).isoformat()}
     await supa.update("members", {"id": f"eq.{member_id}"}, values)
+    await supa.audit(None, user.id, "pin_locked" if tries >= config.PIN_MAX_TRIES else "pin_wrong",
+                     {"member": m["display_name"]})
     if tries >= config.PIN_MAX_TRIES:
         raise ApiError(429, "RATE_LIMITED", f"Too many wrong PINs. Locked for {config.PIN_LOCK_MINUTES} minutes")
     raise ApiError(403, "WRONG_PIN", f"Wrong PIN. {config.PIN_MAX_TRIES - tries} tries left", "pin")

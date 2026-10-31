@@ -7,6 +7,7 @@ import { startRecording, type Recording } from "../lib/recorder";
 import { go, useApp } from "../store";
 import { Btn, ErrorBox, Screen, Spinner } from "../ui";
 import { service as getService } from "./data";
+import { Icon } from "../icons";
 
 type Phase = "idle" | "recording" | "thinking" | "heard" | "typing";
 
@@ -131,7 +132,7 @@ export default function Questions({ appId, index }: { appId: string; index: numb
       <div className="progress"><span style={{ width: `${((index + 1) / total) * 100}%` }} /></div>
       <div className="ask">
         <p className="ask-text">{q.ask}</p>
-        <button className="icon-btn" aria-label={t("readAloud")} onClick={() => speak(q.ask, lang)}>🔊</button>
+        <button className="icon-btn" aria-label={t("readAloud")} onClick={() => speak(q.ask, lang)}><Icon name="speaker" /></button>
       </div>
 
       {q.type === "choice" && q.options ? (
@@ -144,8 +145,8 @@ export default function Questions({ appId, index }: { appId: string; index: numb
           <div className="heard">{q.type === "choice" ? label(OPTION, String(heard), lang) : String(heard)}</div>
           <div className="muted">{t("isRight")}</div>
           <div className="two">
-            <Btn big disabled={saving} onClick={() => commit(heard, source)}>{t("yesRight")}</Btn>
-            <Btn kind="ghost" big onClick={() => { setTyped(String(heard)); setPhase("typing"); }}>{t("change")}</Btn>
+            <Btn big disabled={saving} onClick={() => commit(heard, source)}><Icon name="check" /> {t("yesRight")}</Btn>
+            <Btn kind="ghost" big onClick={() => { setTyped(String(heard)); setPhase("typing"); }}><Icon name="edit" size={18} /> {t("change")}</Btn>
           </div>
         </div>
       ) : phase === "typing" ? (
@@ -157,13 +158,13 @@ export default function Questions({ appId, index }: { appId: string; index: numb
           </label>
           <div className="two">
             <Btn type="submit" big disabled={saving || !typed.trim()}>{t("next")}</Btn>
-            <Btn kind="ghost" big onClick={() => setPhase("idle")}>🎙</Btn>
+            <Btn kind="ghost" big onClick={() => setPhase("idle")}><Icon name="mic" /></Btn>
           </div>
         </form>
       ) : (
         <div className="mic-area">
           <button className={`mic ${phase === "recording" ? "rec" : ""}`} onClick={phase === "recording" ? stopMic : startMic} disabled={phase === "thinking"} aria-label={t("tapToSpeak")}>
-            {phase === "thinking" ? <span className="spinner" /> : "🎙"}
+            {phase === "thinking" ? <span className="spinner" /> : <Icon name="mic" size={54} />}
           </button>
           <p className="mic-hint">{phase === "recording" ? t("listening") : phase === "thinking" ? t("thinking") : t("tapToSpeak")}</p>
           <button className="link" onClick={() => setPhase("typing")}>{t("typeInstead")}</button>

@@ -4,6 +4,7 @@ import { SOURCE, label } from "../i18n";
 import { speak } from "../lib/audio";
 import { go, useApp } from "../store";
 import { Badge, Btn, ErrorBox, Screen, Spinner } from "../ui";
+import { Icon } from "../icons";
 
 function Item({ it }: { it: CheckItem }) {
   const { t, lang } = useApp();
@@ -25,14 +26,14 @@ function Item({ it }: { it: CheckItem }) {
       <p className="reason">{it.reason[lang]}</p>
       {cp && (
         <div className="path">
-          <div className="path-title">🏛 {t("correctionPath")}</div>
+          <div className="path-title"><Icon name="office" size={20} /> {t("correctionPath")}</div>
           {(cp.offices?.length ? cp.offices : [{ record: cp.documents[0], office: cp.office, text: cp.text }]).map((o) => (
             <div key={o.record} className="path-office"><b>{o.office[lang]}</b><span>{o.text[lang]}</span></div>
           ))}
           <ol>{cp.steps[lang].map((s, i) => <li key={i}>{s}</li>)}</ol>
         </div>
       )}
-      <button className="link" onClick={say}>{t("readAloud")}</button>
+      <button className="link" onClick={say}><Icon name="speaker" size={18} /> {t("readAloud")}</button>
     </div>
   );
 }
@@ -64,7 +65,7 @@ export default function Check({ appId }: { appId: string }) {
         {bad.length > 0 && <div className="two"><Btn kind="ghost" onClick={() => go(`q/${appId}/0`)}>{t("fixAnswers")}</Btn><Btn kind="ghost" onClick={() => go(`docs/${appId}`)}>{t("fixDocs")}</Btn></div>}
       </div>}>
       <div className={`summary ${bad.length ? "summary-warn" : "summary-ok"}`}>
-        <span className="summary-big">{bad.length ? bad.length : "✓"}</span>
+        <span className="summary-big">{bad.length ? bad.length : <Icon name="check" size={26} />}</span>
         <span>{bad.length ? t("toFix") : t("allGood")}</span>
       </div>
       {bad.map((it) => <Item key={it.field} it={it} />)}

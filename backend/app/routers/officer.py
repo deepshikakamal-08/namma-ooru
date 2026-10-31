@@ -12,7 +12,8 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
 from .. import services, supa
-from ..auth import User, require_officer
+from .. import activity as activity_log
+from ..auth import User, require_officer, require_staff
 from ..errors import ApiError
 from ..util import mask
 
@@ -47,7 +48,7 @@ def answers_view(answers: dict) -> dict:
 @router.get("/inbox")
 async def inbox(status: Literal["submitted", "approved", "returned", "pack_ready"] = Query("submitted"),
                 officer: User = Depends(require_officer)):
-    apps = await supa.select("applications", status=f"eq.{status}",
+    apps = await supa.select("applications", status=f"eq.{status}", department_id=f"eq.{officer.department_id}",
                              select="id,ref_no,service_id,member_id,submitted_at,check_result",
                              order="submitted_at.asc.nullslast", limit="200")  # OLDEST FIRST
     if not apps:
@@ -63,7 +64,8 @@ async def inbox(status: Literal["submitted", "approved", "returned", "pack_ready
 @router.get("/applications/{app_id}")
 async def detail(app_id: uuid.UUID, officer: User = Depends(require_officer)):
     rows = await supa.select("applications", id=f"eq.{app_id}", select="*")
-    if not rows or rows[0]["status"] == "draft":  # officers never see drafts
+    if not rows or rows[0]["status"] == "draft" or rows[0].get("department_id") != officer.department_id:
+        # officers never see drafts, and only see their own department
         raise ApiError(404, "NOT_FOUND", "Application not found")
     a = rows[0]
     docs = await supa.select("documents", application_id=f"eq.{app_id}",
@@ -104,12 +106,14 @@ async def decide(app_id: uuid.UUID, body: Decision, officer: User = Depends(requ
 
     new_status = "approved" if body.decision == "approve" else "returned"
     updated = await supa.update(
-        "applications", {"id": f"eq.{app_id}", "status": "eq.submitted"},  # only if still submitted
+        "applications", {"id": f"eq.{app_id}", "status": "eq.submitted",  # only if still submitted
+                         "department_id": f"eq.{officer.department_id}"},  # and only own department
         {"status": new_status, "decided_at": datetime.now(timezone.utc).isoformat(), "decided_by": officer.id,
          "reason_code": body.reason_code if body.decision == "return" else None,
          "officer_note": (body.note or "").strip() or None})
     if not updated:
-        if not await supa.select("applications", id=f"eq.{app_id}", select="id"):
+        if not await supa.select("applications", id=f"eq.{app_id}", department_id=f"eq.{officer.department_id}",
+                                 select="id"):
             raise ApiError(404, "NOT_FOUND", "Application not found")
         raise ApiError(409, "INVALID_STATE", "Already decided")
 
@@ -124,3 +128,15 @@ async def decide(app_id: uuid.UUID, body: Decision, officer: User = Depends(requ
         except ApiError:
             await supa.audit(str(app_id), officer.id, "photo_delete_failed", {"count": len(paths)})
     return {"status": new_status, "notified": True}
+
+
+# ---------------- Activity log: who logged in and what they did ----------------
+@router.post("/login-event", status_code=204)
+async def login_event(staff: User = Depends(require_staff)):
+    """Called by the staff screen right after a successful sign-in (officer, admin or super admin)."""
+    await supa.audit(None, staff.id, "staff_login", {"email": staff.email, "role": staff.role})
+
+
+@router.get("/activity")
+async def activity(limit: int = Query(100, ge=1, le=500), officer: User = Depends(require_officer)):
+    return await activity_log.build(limit, officer.department_id)

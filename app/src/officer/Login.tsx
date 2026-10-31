@@ -25,8 +25,8 @@ export default function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="ofc ofc-login-wrap">
       <form className="ofc-card ofc-login" onSubmit={submit}>
-        <h1>Officer login</h1>
-        <p className="ofc-muted">Namma Ooru · review pre-checked applications</p>
+        <h1>Staff login</h1>
+        <p className="ofc-muted">Namma Ooru · officers, admins and super admin</p>
 
         <label className="ofc-label">
           Email

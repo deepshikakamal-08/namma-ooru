@@ -3,6 +3,7 @@ import { api, type MyApp } from "../api";
 import { speak } from "../lib/audio";
 import { go, useApp } from "../store";
 import { Badge, Btn, ErrorBox, Screen, Spinner } from "../ui";
+import { Icon } from "../icons";
 
 export default function MyApps() {
   const { t, lang } = useApp();
@@ -35,7 +36,7 @@ export default function MyApps() {
             <div className="returned"><b>{t("reasonLabel")}:</b> {a.reason[lang]}{a.officer_note ? <div className="muted small">“{a.officer_note}”</div> : null}</div>
           )}
           <div className="two">
-            <Btn kind="ghost" onClick={() => sayStatus(a)}>🔊</Btn>
+            <Btn kind="ghost" onClick={() => sayStatus(a)}><Icon name="speaker" /></Btn>
             {a.status === "draft" && <Btn onClick={() => go(`q/${a.id}/0`)}>{t("continueDraft")}</Btn>}
             {a.status === "draft" && <Btn kind="danger" disabled={busy === a.id} onClick={() => act(a.id, () => api.remove(a.id))}>{t("deleteDraft")}</Btn>}
             {a.status === "returned" && <Btn disabled={busy === a.id} onClick={() => act(a.id, () => api.reopen(a.id), `q/${a.id}/0`)}>{t("reopen")}</Btn>}

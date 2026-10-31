@@ -37,14 +37,29 @@ export interface ApplicationDetail {
   history: { event: string; at: string }[];
 }
 
+export interface ActivityItem {
+  id: number;
+  at: string;
+  action: string;
+  who: string;
+  role: "Officer" | "Admin" | "Super admin" | "Resident";
+  member: string | null;
+  ref_no: string | null;
+  service: string | null;
+  target?: string | null;
+}
+
 export interface ReturnReason {
   code: string;
   text: { ta: string; en: string };
 }
 
+export type StaffRole = "panchayat" | "admin" | "superadmin";
+
 export interface Session {
   token: string;
   email: string;
+  role: StaffRole;
 }
 
 export class ApiError extends Error {

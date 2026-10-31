@@ -10,6 +10,11 @@
 | **API integration** | Supabase REST + Auth + Storage; Sarvam STT / TTS / Document AI; Gemini backup for document reading; our ML service | Live load testing |
 | **AI** | Trained name matcher (95%), DOB / address / phone / Aadhaar matchers, spoken-answer parser, Tamil voice | Retrain on real, consented data in a pilot |
 
+## Roles & departments (added)
+Super admin → admin → officer → resident. Departments table, department-scoped officer inbox, admin
+dashboard, create / disable logins (Supabase Admin API), activity log per department, route guard in
+the app. Tests: `python backend/tests/test_roles.py` → 23/23.
+
 ## AI integration
 | Feature | Type | Where |
 |---|---|---|

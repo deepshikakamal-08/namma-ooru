@@ -7,10 +7,12 @@
 import { mockApps, mockReasons, flagsFor } from "./mock";
 import {
   ApiError,
+  type ActivityItem,
   type ApplicationDetail,
   type InboxItem,
   type ReturnReason,
   type Session,
+  type StaffRole,
   type Status,
 } from "./types";
 
@@ -48,11 +50,17 @@ export function logout() {
   saveSession(null);
 }
 
+const STAFF_ROLES: (string | undefined)[] = ["panchayat", "admin", "superadmin"];
+
+/** Where each role lands after signing in (and the only area it may open). */
+export const HOME: Record<StaffRole, string> = { panchayat: "officer", admin: "admin", superadmin: "superadmin" };
+
 export async function login(email: string, password: string): Promise<Session> {
   if (USE_MOCK) {
     await wait(300);
     if (password !== "demo123") throw new ApiError("UNAUTHENTICATED", "Wrong email or password (demo password: demo123)");
-    const s = { token: "mock-token", email: email || "officer.demo" };
+    const role: StaffRole = email.startsWith("super") ? "superadmin" : email.startsWith("admin") ? "admin" : "panchayat";
+    const s: Session = { token: "mock-token", email: email || "officer.demo", role };
     saveSession(s);
     return s;
   }
@@ -68,20 +76,22 @@ export async function login(email: string, password: string): Promise<Session> {
   if (!res.ok || !body.access_token) throw new ApiError("UNAUTHENTICATED", "Wrong email or password");
 
   // 2. Check the role in profiles (RLS lets a user read only their own row)
-  const pr = await fetch(`${SB_URL}/rest/v1/profiles?id=eq.${body.user.id}&select=role`, {
+  const pr = await fetch(`${SB_URL}/rest/v1/profiles?id=eq.${body.user.id}&select=*`, {
     headers: { apikey: SB_ANON, Authorization: `Bearer ${body.access_token}` },
   });
   const rows = await pr.json().catch(() => []);
-  if (!Array.isArray(rows) || rows[0]?.role !== "panchayat") {
-    throw new ApiError("FORBIDDEN", "This account is not an officer account");
-  }
-  const s = { token: body.access_token as string, email };
+  const role = Array.isArray(rows) ? rows[0]?.role : undefined;
+  if (!STAFF_ROLES.includes(role)) throw new ApiError("FORBIDDEN", "This account is not a staff account");
+  if (rows[0]?.active === false) throw new ApiError("FORBIDDEN", "This account has been disabled. Contact your administrator");
+  const s: Session = { token: body.access_token as string, email, role };
   saveSession(s);
+  // record the sign-in in the activity log (never blocks the login)
+  fetch(`${API}/panchayat/login-event`, { method: "POST", headers: { Authorization: `Bearer ${s.token}` } }).catch(() => {});
   return s;
 }
 
 // ---------- real API helper ----------
-async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(API + path, {
     ...init,
     headers: {
@@ -129,6 +139,20 @@ export async function getApplication(id: string): Promise<ApplicationDetail> {
     return structuredClone(a);
   }
   return call<ApplicationDetail>(`/panchayat/applications/${encodeURIComponent(id)}`);
+}
+
+export async function getActivity(): Promise<ActivityItem[]> {
+  if (USE_MOCK) {
+    await wait(200);
+    const now = Date.now();
+    const at = (min: number) => new Date(now - min * 60_000).toISOString();
+    return [
+      { id: 3, at: at(2), action: "submitted", who: "Phone ••••••0001", role: "Resident", member: "Lakshmi S", ref_no: "NO-2026-00112", service: "Property name transfer" },
+      { id: 2, at: at(9), action: "member_login", who: "Phone ••••••0001", role: "Resident", member: "Lakshmi S", ref_no: null, service: null },
+      { id: 1, at: at(30), action: "officer_login", who: "officer.demo", role: "Officer", member: null, ref_no: null, service: null },
+    ];
+  }
+  return call<ActivityItem[]>(`/panchayat/activity?limit=200`);
 }
 
 export async function getReturnReasons(): Promise<ReturnReason[]> {

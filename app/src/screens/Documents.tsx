@@ -5,6 +5,7 @@ import { inspect, type Inspection } from "../lib/quality";
 import { go, useApp } from "../store";
 import { Btn, ErrorBox, Screen, Spinner } from "../ui";
 import { service as getService } from "./data";
+import { Icon } from "../icons";
 
 const FIELDS: { key: keyof Extracted; en: string; ta: string }[] = [
   { key: "name", en: "Name", ta: "பெயர்" },
@@ -75,7 +76,7 @@ function DocCard({ spec, doc, appId, onChange }: { spec: DocSpec; doc?: AppDoc; 
     <div className={`doc ${doc ? "doc-done" : ""}`}>
       <div className="doc-head">
         <div><b>{spec.name}</b><div className="muted small">{spec.required ? t("required") : t("optional")}</div></div>
-        {doc ? <span className="badge badge-ok">✓</span> : null}
+        {doc ? <span className="badge badge-ok"><Icon name="check" size={16} /></span> : null}
       </div>
       <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={(e) => picked(e.target.files?.[0])} />
       {pending ? (
@@ -111,13 +112,13 @@ function DocCard({ spec, doc, appId, onChange }: { spec: DocSpec; doc?: AppDoc; 
           )}
           {!edit && (
             <div className="two">
-              <Btn kind="ghost" onClick={() => setEdit({ ...(ex ?? {}) })}>{t("change")}</Btn>
+              <Btn kind="ghost" onClick={() => setEdit({ ...(ex ?? {}) })}><Icon name="edit" size={18} /> {t("change")}</Btn>
               <Btn kind="ghost" onClick={() => input.current?.click()}>{t("retake")}</Btn>
             </div>
           )}
         </>
       ) : (
-        <Btn big onClick={() => input.current?.click()}>{t("takePhoto")}</Btn>
+        <Btn big onClick={() => input.current?.click()}><Icon name="camera" /> {t("takePhoto")}</Btn>
       )}
       {dup && <p className="note">{t("duplicate")}</p>}
       <ErrorBox error={error} />
@@ -138,8 +139,8 @@ export default function Documents({ appId }: { appId: string }) {
 
   if (!svc || !app) return <Screen title={t("documents")} back={() => go("home")}>{error ? <ErrorBox error={error} onRetry={load} /> : <Spinner text={t("loading")} />}</Screen>;
   const byType = new Map(app.documents.map((d) => [d.doc_type, d]));
-  const main = svc.documents.filter((d) => d.detail_check);
-  const rest = svc.documents.filter((d) => !d.detail_check);
+  const main = svc.documents; // show every document this service needs, nothing hidden
+  const rest = svc.documents.filter(() => false);
   const hasAadhaar = byType.has("aadhaar");
 
   async function check() {

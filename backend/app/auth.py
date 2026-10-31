@@ -1,6 +1,8 @@
 """Who is calling?
 - get_user: verifies the Supabase login token (phone OTP or email) and loads the role.
-- require_officer: role must be "panchayat".
+- roles: villager (resident) < panchayat (officer) < admin (department head) < superadmin (Namma Ooru team).
+- require_officer / require_admin / require_superadmin / require_staff check the role (and that the
+  account is active and, for officers/admins, has a department).
 - member sessions: after the right 4-digit PIN, a 30-minute signed token (X-Member-Session).
 - PINs are stored only as a salted PBKDF2 hash (Python standard library, nothing to install).
 """
@@ -19,16 +21,29 @@ from . import config, supa
 from .errors import ApiError
 
 
+STAFF_ROLES = ("panchayat", "admin", "superadmin")
+
+
 @dataclass
 class User:
     id: str
     role: str
     phone: Optional[str] = None
     email: Optional[str] = None
+    department_id: Optional[str] = None
+    active: bool = True
 
     @property
     def is_officer(self) -> bool:
         return self.role == "panchayat"
+
+    @property
+    def is_admin(self) -> bool:
+        return self.role == "admin"
+
+    @property
+    def is_superadmin(self) -> bool:
+        return self.role == "superadmin"
 
 
 _cache: dict[str, tuple[float, User]] = {}
@@ -45,18 +60,56 @@ async def get_user(authorization: Optional[str] = Header(default=None)) -> User:
     info = await supa.auth_user(token)
     if not info or not info.get("id"):
         raise ApiError(401, "UNAUTHENTICATED", "Session expired. Please log in again")
-    rows = await supa.select("profiles", id=f"eq.{info['id']}", select="role")
-    role = rows[0]["role"] if rows else "villager"
-    user = User(id=info["id"], role=role, phone=info.get("phone"), email=info.get("email"))
+    rows = await supa.select("profiles", id=f"eq.{info['id']}", select="*")  # "*" works before and after 03_roles
+    p = rows[0] if rows else {}
+    user = User(id=info["id"], role=p.get("role") or "villager", phone=info.get("phone"), email=info.get("email"),
+                department_id=p.get("department_id"), active=p.get("active", True) is not False)
+    if not user.active:
+        raise ApiError(403, "ACCOUNT_DISABLED", "This account has been disabled. Contact your administrator")
     if len(_cache) > 5000:
         _cache.clear()
     _cache[token] = (time.time() + 60, user)
     return user
 
 
+def forget(user_id: str) -> None:
+    """Drop cached logins of a user (after disabling them or changing their role)."""
+    for k in [k for k, v in _cache.items() if v[1].id == user_id]:
+        _cache.pop(k, None)
+
+
 async def require_officer(user: User = Depends(get_user)) -> User:
     if not user.is_officer:
         raise ApiError(403, "FORBIDDEN", "Officer access only")
+    if not user.department_id:
+        raise ApiError(403, "NO_DEPARTMENT", "This officer is not assigned to a department yet")
+    return user
+
+
+async def require_admin(user: User = Depends(get_user)) -> User:
+    if not user.is_admin:
+        raise ApiError(403, "FORBIDDEN", "Admin access only")
+    if not user.department_id:
+        raise ApiError(403, "NO_DEPARTMENT", "This admin is not assigned to a department yet")
+    return user
+
+
+async def require_superadmin(user: User = Depends(get_user)) -> User:
+    if not user.is_superadmin:
+        raise ApiError(403, "FORBIDDEN", "Super admin access only")
+    return user
+
+
+async def require_manager(user: User = Depends(get_user)) -> User:
+    """Admin (own department) or super admin (everything)."""
+    if user.is_superadmin:
+        return user
+    return await require_admin(user)
+
+
+async def require_staff(user: User = Depends(get_user)) -> User:
+    if user.role not in STAFF_ROLES:
+        raise ApiError(403, "FORBIDDEN", "Staff access only")
     return user
 
 

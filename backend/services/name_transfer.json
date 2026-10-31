@@ -94,31 +94,13 @@
       "status": "used_for_detail_check"
     },
     {
-      "key": "ration_card",
+      "key": "tax_receipt",
       "name": {
-        "en": "Smart ration card",
-        "ta": "குடும்ப அட்டை"
-      },
-      "required": false,
-      "status": "used_for_detail_check"
-    },
-    {
-      "key": "voter_id",
-      "name": {
-        "en": "Voter ID (EPIC card)",
-        "ta": "வாக்காளர் அடையாள அட்டை"
-      },
-      "required": false,
-      "status": "used_for_detail_check"
-    },
-    {
-      "key": "identity_proof",
-      "name": {
-        "en": "Applicant identity proof",
-        "ta": "விண்ணப்பதாரர் அடையாளச் சான்று"
+        "en": "Latest property-tax receipt / assessment details",
+        "ta": "சமீபத்திய சொத்து வரி ரசீது / மதிப்பீட்டு விவரம்"
       },
       "required": true,
-      "status": "suggested"
+      "status": "used_for_detail_check"
     },
     {
       "key": "transfer_deed",
@@ -128,15 +110,6 @@
       },
       "required": true,
       "status": "suggested"
-    },
-    {
-      "key": "tax_receipt",
-      "name": {
-        "en": "Latest property-tax receipt / assessment details",
-        "ta": "சமீபத்திய சொத்து வரி ரசீது / மதிப்பீட்டு விவரம்"
-      },
-      "required": true,
-      "status": "used_for_detail_check"
     },
     {
       "key": "death_certificate",

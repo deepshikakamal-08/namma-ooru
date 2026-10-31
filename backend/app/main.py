@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import config, errors, services, supa
-from .routers import applications, members, meta, officer, voice
+from .routers import admin, applications, members, meta, officer, voice
 
 logging.basicConfig(level=logging.INFO)
 
@@ -29,7 +29,7 @@ app.add_middleware(
     expose_headers=["X-Request-Id"],
 )
 
-for r in (meta.router, members.router, applications.router, voice.router, officer.router):
+for r in (meta.router, members.router, applications.router, voice.router, officer.router, admin.router):
     app.include_router(r)
 
 

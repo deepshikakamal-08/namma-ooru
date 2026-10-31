@@ -7,6 +7,7 @@ import uuid
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import jwt  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app import auth, services, supa  # noqa: E402
@@ -37,8 +38,6 @@ def reset():
              "department_id": D2, "submitted_at": "2026-11-01T01:05:00Z", "check_result": None, "decided_by": None}],
         "documents": [], "members": [], "audit_log": [], "return_reasons": []})
     TOKENS.clear()
-    TOKENS.update({f"t-{p['id']}": p["id"] for p in DB["profiles"]})
-    TOKENS.update({"t-of1": OF1, "t-of2": OF2})
     auth._cache.clear()
 
 
@@ -77,9 +76,20 @@ async def f_audit(app_id, actor, action, detail=None):
                             "action": action, "detail": detail or {}, "at": f"2026-11-01T02:{len(DB['audit_log']):02d}:00Z"})
 
 
+ALIAS = {"of1": OF1, "of2": OF2}
+
+
+def tok(who, aal="aal2"):
+    uid = ALIAS.get(who, who)
+    return jwt.encode({"sub": uid, "aal": aal}, "test-only-key-for-unit-tests-0123456789", algorithm="HS256")
+
+
 async def f_auth_user(token):
-    uid = TOKENS.get(token)
-    return {"id": uid, "email": f"{uid}@x.in"} if uid else None
+    try:
+        uid = jwt.decode(token, options={"verify_signature": False})["sub"]
+    except jwt.PyJWTError:
+        return None
+    return {"id": uid, "email": f"{uid}@x.in"}
 
 
 async def f_create_login(email, password):
@@ -88,7 +98,6 @@ async def f_create_login(email, password):
         raise ApiError(409, "ALREADY_EXISTS", "A login with this email already exists", "email")
     uid = str(uuid.uuid4())
     DB["profiles"].append({"id": uid, "role": "villager", "department_id": None, "active": True, "display_name": email})
-    TOKENS[f"t-{email}"] = uid
     return uid
 
 
@@ -99,9 +108,14 @@ async def f_noop(*a, **k):
 supa.select, supa.insert, supa.update, supa.audit = f_select, f_insert, f_update, f_audit
 supa.auth_user, supa.create_login, supa.set_login_blocked = f_auth_user, f_create_login, f_noop
 supa.signed_url = f_noop
+supa.reset_mfa = lambda uid: f_count()
+
+
+async def f_count():
+    return 1
 services.load()
 client = TestClient(app)
-H = lambda who: {"Authorization": f"Bearer t-{who}"}  # noqa: E731
+H = lambda who, aal="aal2": {"Authorization": f"Bearer {tok(who, aal)}"}  # noqa: E731
 PW = "StrongPass#2026"
 results = []
 
@@ -167,6 +181,24 @@ def run():
     check("super admin activity shows everything", r.status_code == 200 and "department_created" in acts and "officer_created" in acts, acts)
     r = client.get("/api/v1/admin/activity", headers=H("ad1"))
     check("admin activity only own dept", r.status_code == 200 and "admin_created" not in [a["action"] for a in r.json()], r.text)
+
+    r = client.post(f"/api/v1/admin/staff/{OF2}/reset-mfa", headers=H("ad1"))
+    check("admin cannot reset MFA of another dept's officer (403)", r.status_code == 403, r.text)
+    r = client.post(f"/api/v1/admin/staff/{OF2}/reset-mfa", headers=H("sa"))
+    check("super admin resets an officer's MFA", r.status_code == 200 and r.json()["reset"] is True, r.text)
+
+    # two-step verification (MFA): staff need "aal2"; residents do not
+    auth._cache.clear()
+    r = client.get("/api/v1/admin/overview", headers=H("sa", "aal1"))
+    check("super admin without MFA is blocked", r.status_code == 403 and r.json()["error"]["code"] == "MFA_REQUIRED", r.text)
+    r = client.get("/api/v1/admin/dashboard", headers=H("ad1", "aal1"))
+    check("admin without MFA is blocked", r.status_code == 403 and r.json()["error"]["code"] == "MFA_REQUIRED", r.text)
+    r = client.get("/api/v1/panchayat/inbox", headers=H("of2", "aal1"))
+    check("officer without MFA is blocked", r.status_code == 403 and r.json()["error"]["code"] == "MFA_REQUIRED", r.text)
+    r = client.get("/api/v1/panchayat/inbox", headers=H("of2", "aal2"))
+    check("officer with MFA gets in", r.status_code == 200, r.text)
+    r = client.get("/api/v1/members", headers=H("res", "aal1"))
+    check("resident does not need MFA (OTP + PIN)", r.status_code == 200, r.text)
 
     failed = [n for n, ok in results if not ok]
     print(f"\nRESULT: {len(results) - len(failed)} passed, {len(failed)} failed")

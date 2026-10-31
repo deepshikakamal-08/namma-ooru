@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from .. import activity as activity_log
 from .. import auth, services, supa
-from ..auth import User, get_user, require_manager, require_superadmin
+from ..auth import User, require_manager, require_staff, require_superadmin
 from ..errors import ApiError
 
 router = APIRouter(prefix="/api/v1/admin", tags=["admin"])
@@ -89,9 +89,7 @@ def _counts(apps: list[dict]) -> dict:
 
 # ---------------- who am I ----------------
 @router.get("/me")
-async def me(user: User = Depends(get_user)):
-    if user.role not in auth.STAFF_ROLES:
-        raise ApiError(403, "FORBIDDEN", "Staff access only")
+async def me(user: User = Depends(require_staff)):
     dept = await _department(user.department_id) if user.department_id else None
     return {"id": user.id, "email": user.email, "role": ROLE_NAME[user.role],
             "department": {"id": dept["id"], "name": dept["name"]} if dept else None}
@@ -207,6 +205,21 @@ async def set_staff_active(user_id: uuid.UUID, body: StaffPatch, user: User = De
     await supa.audit(None, user.id, "user_enabled" if body.active else "user_disabled",
                      {"target": target.get("display_name")})
     return {**_staff_view(target), "active": body.active}
+
+
+@router.post("/staff/{user_id}/reset-mfa")
+async def reset_staff_mfa(user_id: uuid.UUID, user: User = Depends(require_manager)):
+    """Lost phone: remove the staff member's authenticator so they can set up a new one."""
+    rows = await supa.select("profiles", id=f"eq.{user_id}", select="*")
+    if not rows or rows[0].get("role") not in ("panchayat", "admin"):
+        raise ApiError(404, "NOT_FOUND", "Staff member not found")
+    target = rows[0]
+    if user.is_admin and (target["role"] != "panchayat" or target.get("department_id") != user.department_id):
+        raise ApiError(403, "FORBIDDEN", "You can only manage officers of your own department")
+    removed = await supa.reset_mfa(str(user_id))
+    auth.forget(str(user_id))
+    await supa.audit(None, user.id, "mfa_reset", {"target": target.get("display_name")})
+    return {"reset": True, "removed": removed}
 
 
 # ---------------- dashboard + activity ----------------

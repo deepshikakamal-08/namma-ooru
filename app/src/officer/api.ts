@@ -55,14 +55,39 @@ const STAFF_ROLES: (string | undefined)[] = ["panchayat", "admin", "superadmin"]
 /** Where each role lands after signing in (and the only area it may open). */
 export const HOME: Record<StaffRole, string> = { panchayat: "officer", admin: "admin", superadmin: "superadmin" };
 
-export async function login(email: string, password: string): Promise<Session> {
+// ---------- staff sign-in: password, then two-step verification (authenticator app, TOTP) ----------
+export const MFA_ON = env.VITE_STAFF_MFA !== "off"; // staff MFA is on unless explicitly switched off
+interface Pending { token: string; email: string; role: StaffRole }
+export type LoginStep =
+  | { step: "done"; session: Session }
+  | { step: "enroll"; pending: Pending; factorId: string; qr: string; secret: string }
+  | { step: "verify"; pending: Pending; factorId: string };
+
+async function sb<T>(path: string, token: string, init: RequestInit = {}): Promise<T> {
+  const res = await fetch(`${SB_URL}${path}`, {
+    ...init,
+    headers: { "Content-Type": "application/json", apikey: SB_ANON, Authorization: `Bearer ${token}`, ...(init.headers ?? {}) },
+  }).catch(() => { throw new ApiError("NETWORK", "Cannot reach the login server. Check your internet connection."); });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError("AUTH", body.msg || body.message || body.error_description || "Verification failed", res.status);
+  return body as T;
+}
+
+function finish(p: Pending): LoginStep {
+  const s: Session = { token: p.token, email: p.email, role: p.role };
+  saveSession(s);
+  // record the sign-in in the activity log (never blocks the login)
+  if (!USE_MOCK) fetch(`${API}/panchayat/login-event`, { method: "POST", headers: { Authorization: `Bearer ${s.token}` } }).catch(() => {});
+  return { step: "done", session: s };
+}
+
+export async function login(email: string, password: string): Promise<LoginStep> {
   if (USE_MOCK) {
     await wait(300);
     if (password !== "demo123") throw new ApiError("UNAUTHENTICATED", "Wrong email or password (demo password: demo123)");
     const role: StaffRole = email.startsWith("super") ? "superadmin" : email.startsWith("admin") ? "admin" : "panchayat";
-    const s: Session = { token: "mock-token", email: email || "officer.demo", role };
-    saveSession(s);
-    return s;
+    const pending = { token: "mock-token", email: email || "officer.demo", role };
+    return MFA_ON ? { step: "enroll", pending, factorId: "mock", qr: "", secret: "DEMO SECRET ONLY" } : finish(pending);
   }
   if (!SB_URL || !SB_ANON) throw new ApiError("CONFIG", "Supabase URL / anon key missing in app/.env");
 
@@ -74,20 +99,47 @@ export async function login(email: string, password: string): Promise<Session> {
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok || !body.access_token) throw new ApiError("UNAUTHENTICATED", "Wrong email or password");
+  const token = body.access_token as string;
 
   // 2. Check the role in profiles (RLS lets a user read only their own row)
   const pr = await fetch(`${SB_URL}/rest/v1/profiles?id=eq.${body.user.id}&select=*`, {
-    headers: { apikey: SB_ANON, Authorization: `Bearer ${body.access_token}` },
+    headers: { apikey: SB_ANON, Authorization: `Bearer ${token}` },
   });
   const rows = await pr.json().catch(() => []);
   const role = Array.isArray(rows) ? rows[0]?.role : undefined;
   if (!STAFF_ROLES.includes(role)) throw new ApiError("FORBIDDEN", "This account is not a staff account");
   if (rows[0]?.active === false) throw new ApiError("FORBIDDEN", "This account has been disabled. Contact your administrator");
-  const s: Session = { token: body.access_token as string, email, role };
-  saveSession(s);
-  // record the sign-in in the activity log (never blocks the login)
-  fetch(`${API}/panchayat/login-event`, { method: "POST", headers: { Authorization: `Bearer ${s.token}` } }).catch(() => {});
-  return s;
+  const pending: Pending = { token, email, role };
+  if (!MFA_ON) return finish(pending);
+
+  // 3. Two-step verification: use the verified authenticator, or set one up the first time
+  const user = await sb<{ factors?: { id: string; factor_type: string; status: string }[] }>("/auth/v1/user", token);
+  const totp = (user.factors ?? []).filter((f) => f.factor_type === "totp");
+  const verified = totp.find((f) => f.status === "verified");
+  if (verified) return { step: "verify", pending, factorId: verified.id };
+  for (const f of totp) await sb(`/auth/v1/factors/${f.id}`, token, { method: "DELETE" }).catch(() => {}); // old unfinished set-ups
+  const en = await sb<{ id: string; totp: { qr_code: string; secret: string } }>("/auth/v1/factors", token, {
+    method: "POST",
+    body: JSON.stringify({ factor_type: "totp", friendly_name: `Namma Ooru ${new Date().toISOString().slice(0, 16)}`, issuer: "Namma Ooru" }),
+  });
+  const qr = en.totp.qr_code.startsWith("data:") ? en.totp.qr_code : `data:image/svg+xml;utf8,${encodeURIComponent(en.totp.qr_code)}`;
+  return { step: "enroll", pending, factorId: en.id, qr, secret: en.totp.secret };
+}
+
+/** Check the 6-digit authenticator code. On success the session is upgraded to "aal2" (MFA passed). */
+export async function verifyMfa(pending: Pending, factorId: string, code: string): Promise<LoginStep> {
+  if (!/^\d{6}$/.test(code)) throw new ApiError("VALIDATION_ERROR", "Enter the 6-digit code");
+  if (USE_MOCK) {
+    await wait(200);
+    if (code !== "123456") throw new ApiError("AUTH", "Wrong code (demo code: 123456)");
+    return finish(pending);
+  }
+  const ch = await sb<{ id: string }>(`/auth/v1/factors/${factorId}/challenge`, pending.token, { method: "POST", body: "{}" });
+  const v = await sb<{ access_token?: string }>(`/auth/v1/factors/${factorId}/verify`, pending.token, {
+    method: "POST", body: JSON.stringify({ challenge_id: ch.id, code }),
+  }).catch((e) => { throw e instanceof ApiError && e.status === 422 ? new ApiError("AUTH", "Wrong or expired code. Try the new code", 422) : e; });
+  if (!v.access_token) throw new ApiError("AUTH", "Verification failed");
+  return finish({ ...pending, token: v.access_token });
 }
 
 // ---------- real API helper ----------

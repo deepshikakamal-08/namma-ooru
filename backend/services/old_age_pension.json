@@ -1,0 +1,156 @@
+{
+  "id": "old_age_pension",
+  "name": {
+    "ta": "முதியோர் ஓய்வூதியம்",
+    "en": "Old-age pension"
+  },
+  "handled_by": "esevai_pack",
+  "demo": false,
+  "jurisdiction": {
+    "route": "Tamil Nadu e-Sevai / Revenue Department",
+    "local_contact": "Special Tahsildar (Social Security Scheme), Kulithalai — TO_VERIFY contact details"
+  },
+  "questions": [
+    {
+      "key": "name",
+      "type": "name",
+      "ask": {
+        "ta": "உங்கள் பெயர் என்ன?",
+        "en": "What is your name?"
+      }
+    },
+    {
+      "key": "age",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் வயது என்ன?",
+        "en": "How old are you?"
+      }
+    },
+    {
+      "key": "phone",
+      "type": "phone",
+      "ask": {
+        "ta": "உங்கள் கைபேசி எண் என்ன?",
+        "en": "What is your mobile number?"
+      }
+    },
+    {
+      "key": "aadhaar_last4",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் ஆதார் எண்ணின் கடைசி 4 இலக்கங்கள் என்ன?",
+        "en": "What are the last 4 digits of your Aadhaar number?"
+      }
+    },
+    {
+      "key": "address",
+      "type": "address",
+      "ask": {
+        "ta": "உங்கள் முழு முகவரி என்ன? (கிராமம் அல்லது வார்டு)",
+        "en": "What is your full address (village or ward)?"
+      }
+    },
+    {
+      "key": "living_alone",
+      "type": "yes_no",
+      "ask": {
+        "ta": "நீங்கள் தனியாக வசிக்கிறீர்களா?",
+        "en": "Do you live alone?"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "key": "aadhaar",
+      "name": {
+        "en": "Aadhaar card",
+        "ta": "ஆதார் அட்டை"
+      },
+      "required": true,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "ration_card",
+      "name": {
+        "en": "Smart ration card",
+        "ta": "குடும்ப அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "voter_id",
+      "name": {
+        "en": "Voter ID (EPIC card)",
+        "ta": "வாக்காளர் அடையாள அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "photograph",
+      "name": {
+        "en": "Applicant photograph",
+        "ta": "விண்ணப்பதாரர் புகைப்படம்"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "aadhaar_consent",
+      "name": {
+        "en": "Aadhaar consent form",
+        "ta": "ஆதார் ஒப்புதல் படிவம்"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "address_proof",
+      "name": {
+        "en": "Smart ration card or accepted address proof",
+        "ta": "குடும்ப அட்டை அல்லது ஏற்கப்பட்ட முகவரிச் சான்று"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "self_declaration",
+      "name": {
+        "en": "Self-declaration",
+        "ta": "சுய உறுதிமொழி"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "bank_passbook",
+      "name": {
+        "en": "Bank passbook",
+        "ta": "வங்கிக் கணக்குப் புத்தகம்"
+      },
+      "required": true,
+      "status": "suggested"
+    }
+  ],
+  "match_fields": [
+    "name",
+    "date_of_birth",
+    "address",
+    "phone",
+    "aadhaar"
+  ],
+  "local_rules": {
+    "note": "Prepare the application pack only. The Revenue Department verifies eligibility and decides. Age alone does not establish eligibility. Confirm the live e-Sevai checklist before use.",
+    "status": "to_confirm"
+  },
+  "correction_paths_ref": "correction/correction_path.json",
+  "never_show_unverified": [
+    "fee",
+    "timeline",
+    "office_contact"
+  ],
+  "source": "Namma_Ooru_Service_Workflows_Kulithalai.docx (team research, 30 Oct 2026)",
+  "last_checked": "2026-10-30"
+}

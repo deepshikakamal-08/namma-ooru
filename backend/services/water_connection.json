@@ -1,0 +1,154 @@
+{
+  "id": "water_connection",
+  "name": {
+    "ta": "புதிய குடிநீர் இணைப்பு",
+    "en": "New water connection"
+  },
+  "handled_by": "panchayat",
+  "demo": false,
+  "jurisdiction": {
+    "municipal": "Kulithalai Municipality (addresses within municipal limits)",
+    "rural": "Concerned Village Panchayat / authorised Executive Authority",
+    "rule": "Confirm the applicant's village and local-body boundary before showing an office, checklist, fee or timeline."
+  },
+  "questions": [
+    {
+      "key": "name",
+      "type": "name",
+      "ask": {
+        "ta": "உங்கள் பெயர் என்ன?",
+        "en": "What is your name?"
+      }
+    },
+    {
+      "key": "age",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் வயது என்ன?",
+        "en": "How old are you?"
+      }
+    },
+    {
+      "key": "phone",
+      "type": "phone",
+      "ask": {
+        "ta": "உங்கள் கைபேசி எண் என்ன?",
+        "en": "What is your mobile number?"
+      }
+    },
+    {
+      "key": "aadhaar_last4",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் ஆதார் எண்ணின் கடைசி 4 இலக்கங்கள் என்ன?",
+        "en": "What are the last 4 digits of your Aadhaar number?"
+      }
+    },
+    {
+      "key": "address",
+      "type": "address",
+      "ask": {
+        "ta": "உங்கள் முழு முகவரி என்ன? (கிராமம் அல்லது வார்டு)",
+        "en": "What is your full address (village or ward)?"
+      }
+    },
+    {
+      "key": "property_no",
+      "type": "number",
+      "ask": {
+        "ta": "சொத்து வரி எண் என்ன?",
+        "en": "What is the property tax number?"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "key": "aadhaar",
+      "name": {
+        "en": "Aadhaar card",
+        "ta": "ஆதார் அட்டை"
+      },
+      "required": true,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "ration_card",
+      "name": {
+        "en": "Smart ration card",
+        "ta": "குடும்ப அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "voter_id",
+      "name": {
+        "en": "Voter ID (EPIC card)",
+        "ta": "வாக்காளர் அடையாள அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "identity_proof",
+      "name": {
+        "en": "Applicant identity proof",
+        "ta": "விண்ணப்பதாரர் அடையாளச் சான்று"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "ownership_or_occupancy",
+      "name": {
+        "en": "Ownership or accepted occupancy proof",
+        "ta": "உரிமை அல்லது ஏற்கப்பட்ட குடியிருப்புச் சான்று"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "tax_receipt",
+      "name": {
+        "en": "Property-tax assessment / receipt (if applicable)",
+        "ta": "சொத்து வரி மதிப்பீடு / ரசீது (பொருந்தினால்)"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "application_form",
+      "name": {
+        "en": "Prescribed application form",
+        "ta": "குறிப்பிட்ட விண்ணப்பப் படிவம்"
+      },
+      "required": true,
+      "status": "suggested"
+    }
+  ],
+  "match_fields": [
+    "name",
+    "date_of_birth",
+    "address",
+    "phone",
+    "aadhaar"
+  ],
+  "local_rules": {
+    "municipal": {
+      "fee": "₹50 application cost per Citizen Charter — confirm current fee",
+      "timeline": "30 days per Citizen Charter — confirm",
+      "status": "to_confirm"
+    },
+    "rural": {
+      "fee_timeline": "TO_VERIFY with the concerned Village Panchayat"
+    }
+  },
+  "correction_paths_ref": "correction/correction_path.json",
+  "never_show_unverified": [
+    "fee",
+    "timeline",
+    "office_contact"
+  ],
+  "source": "Namma_Ooru_Service_Workflows_Kulithalai.docx (team research, 30 Oct 2026)",
+  "last_checked": "2026-10-30"
+}

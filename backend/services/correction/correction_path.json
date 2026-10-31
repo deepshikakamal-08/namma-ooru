@@ -1,0 +1,97 @@
+{
+  "rule": "Find WHICH document has the wrong name, then route to the authority that issued that record. Never edit a government record or present a match as official proof.",
+  "steps_en": [
+    "Confirm which spelling is correct, using your original records.",
+    "Go to the office that issued the wrong document (below).",
+    "Carry the original documents and an accepted proof.",
+    "Check again in Namma Ooru before you apply."
+  ],
+  "steps_ta": [
+    "உங்கள் அசல் ஆவணங்களைக் கொண்டு எந்த எழுத்துக்கூட்டல் சரி என்று உறுதிசெய்யுங்கள்.",
+    "தவறான ஆவணத்தை வழங்கிய அலுவலகத்திற்குச் செல்லுங்கள் (கீழே).",
+    "அசல் ஆவணங்களையும் ஏற்கப்பட்ட சான்றையும் எடுத்துச் செல்லுங்கள்.",
+    "விண்ணப்பிக்கும் முன் நம்ம ஊருவில் மீண்டும் சரிபார்க்கவும்."
+  ],
+  "paths": [
+    {
+      "record": "aadhaar",
+      "office": {
+        "en": "UIDAI-authorised Aadhaar Enrolment/Update Centre",
+        "ta": "UIDAI அங்கீகாரம் பெற்ற ஆதார் பதிவு / புதுப்பிப்பு மையம்"
+      },
+      "text": {
+        "en": "If the name on your Aadhaar is wrong, visit an Aadhaar Enrolment/Update Centre with a document from UIDAI's accepted list.",
+        "ta": "உங்கள் ஆதாரில் பெயர் தவறாக இருந்தால், UIDAI ஏற்கும் ஆவணத்துடன் ஆதார் பதிவு / புதுப்பிப்பு மையத்திற்குச் செல்லுங்கள்."
+      },
+      "note": "Use UIDAI's current accepted-document list. Do not promise every change can be done online.",
+      "status": "general_route_identified_confirm_case_rules"
+    },
+    {
+      "record": "ration_card",
+      "office": {
+        "en": "TNPDS / authorised Civil Supplies channel",
+        "ta": "TNPDS / குடிமைப் பொருள் வழங்கல் துறை"
+      },
+      "text": {
+        "en": "If the name on your Smart Ration Card is wrong, request a correction through TNPDS or the Civil Supplies office, with supporting documents.",
+        "ta": "குடும்ப அட்டையில் பெயர் தவறாக இருந்தால், ஆதார ஆவணங்களுடன் TNPDS அல்லது குடிமைப் பொருள் வழங்கல் அலுவலகம் மூலம் திருத்தம் கோருங்கள்."
+      },
+      "note": "Use the current official correction procedure.",
+      "status": "general_route_identified_confirm_case_rules"
+    },
+    {
+      "record": "property_tax_record",
+      "office": {
+        "en": "Kulithalai Municipality or your Village Panchayat",
+        "ta": "குளித்தலை நகராட்சி அல்லது உங்கள் கிராம ஊராட்சி"
+      },
+      "text": {
+        "en": "If the name on the property-tax record is wrong, ask the municipality or your village panchayat, with the ownership or transfer document.",
+        "ta": "சொத்து வரிப் பதிவில் பெயர் தவறாக இருந்தால், உரிமை அல்லது மாற்ற ஆவணத்துடன் நகராட்சி அல்லது கிராம ஊராட்சியை அணுகவும்."
+      },
+      "note": "Depends on property jurisdiction.",
+      "status": "general_route_identified_confirm_case_rules"
+    },
+    {
+      "record": "patta",
+      "office": {
+        "en": "Revenue Department (Tahsildar)",
+        "ta": "வருவாய்த் துறை (வட்டாட்சியர்)"
+      },
+      "text": {
+        "en": "If the name on the patta is wrong, apply through the Revenue Department (Tahsildar). A spelling error and an ownership dispute are handled differently.",
+        "ta": "பட்டாவில் பெயர் தவறாக இருந்தால், வருவாய்த் துறை (வட்டாட்சியர்) மூலம் விண்ணப்பிக்கவும். எழுத்துப் பிழையும் உரிமைச் சர்ச்சையும் வேறு வழிகளில் கையாளப்படும்."
+      },
+      "note": "Distinguish clerical correction from title dispute.",
+      "status": "general_route_identified_confirm_case_rules"
+    },
+    {
+      "record": "birth_certificate",
+      "office": {
+        "en": "Birth and Death Registrar of your area (municipal or village panchayat)",
+        "ta": "உங்கள் பகுதியின் பிறப்பு-இறப்பு பதிவாளர் (நகராட்சி அல்லது கிராம ஊராட்சி)"
+      },
+      "text": {
+        "en": "If the name on your birth certificate is wrong, ask the Birth and Death Registrar of your area. The Registrar decides if the correction is allowed.",
+        "ta": "பிறப்புச் சான்றிதழில் பெயர் தவறாக இருந்தால், உங்கள் பகுதியின் பிறப்பு-இறப்பு பதிவாளரை அணுகவும். திருத்தம் அனுமதிக்கப்படுமா என்பதை பதிவாளர் முடிவு செய்வார்."
+      },
+      "note": "Confirm the appointed Registrar for the specific panchayat.",
+      "status": "general_route_identified_confirm_case_rules"
+    },
+    {
+      "record": "voter_id",
+      "office": {
+        "en": "Electoral Registration Officer (ERO) / Voters' Service Portal",
+        "ta": "வாக்காளர் பதிவு அலுவலர் (ERO) / வாக்காளர் சேவை இணையதளம்"
+      },
+      "text": {
+        "en": "If a detail on your Voter ID is wrong, apply for correction with Form 8 on the Voters' Service Portal or at the Electoral Registration Officer's office, with a supporting document.",
+        "ta": "வாக்காளர் அட்டையில் விவரம் தவறாக இருந்தால், ஆதார ஆவணத்துடன் வாக்காளர் சேவை இணையதளத்தில் அல்லது வாக்காளர் பதிவு அலுவலகத்தில் படிவம் 8 மூலம் திருத்தம் கோருங்கள்."
+      },
+      "note": "Use the Election Commission's current procedure.",
+      "status": "general_route_identified_confirm_case_rules"
+    }
+  ],
+  "source": "Namma_Ooru_Service_Workflows_Kulithalai.docx (team research, 30 Oct 2026)",
+  "last_checked": "2026-10-30"
+}

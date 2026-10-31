@@ -1,0 +1,101 @@
+﻿pair_id,name_a,name_b,label_person1,label_person2,final_label,resolved_by,note
+T001,Mariyammal,மாரியம்மாள்,same,same,same,agreed,
+T002,G. Valarmathi,Valarmadhi G,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T003,Thangavel V,Thangamani V,different,different,different,agreed,
+T004,Veerappan S,Chellappan S,different,different,different,agreed,
+T005,Nandhini T,Nandhakumar T,different,different,different,agreed,
+T006,Ponnambalam M,N. Karuppasamy,different,different,different,agreed,
+T007,Nandhini R,Nandhini,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T008,Kandasamy K,Kandasamy N,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T009,Arulmani T,R. Maheswari,different,different,different,agreed,
+T010,Arunachalam,அருணாசலம்,same,same,same,agreed,
+T011,Shobana V,Sobana,probably_same,probably_same,probably_same,agreed,
+T012,Arulmozhi N,Arulmoli,probably_same,probably_same,probably_same,agreed,
+T013,T. Veerappan,VEERAPPAN T,same,same,same,agreed,
+T014,Lalitha A,Kalaiselvi A,different,different,different,agreed,
+T015,Kandasamy N,Karuppasamy N,different,probably_same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T016,Rukmani,ருக்மணி,same,same,same,agreed,
+T017,Kaliammal,காளியம்மாள்,same,probably_same,same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T018,Mariappan P,Mariyammal P,different,probably_same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T019,Lalitha T,T. Lalita,same,same,same,agreed,"both chose same but spelling differs; rule says probably_same, please check"
+T020,Rukmani R,R. Rukmani,same,same,same,agreed,
+T021,A. Kaliammal,Kaliyammal A,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T022,Chellammal,செல்லம்மாள்,same,same,same,agreed,
+T023,Arulmozhi S,Arulmozhi G,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T024,Sornam G,G. Chinnaraj,different,different,different,agreed,
+T025,Ramalingam,ராமலிங்கம்,same,same,same,agreed,
+T026,Chellammal G,A. Chellappan,different,probably_same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T027,Nandhakumar V,V. Nandhakumar,same,same,same,agreed,
+T028,Arulmani,அருள்மணி,same,probably_same,same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T029,Manoharan V,V. Nandhakumar,different,different,different,agreed,
+T030,Nallathambi G,Nallathambi,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T031,Chellammal N,Chellammal K,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T032,Rukmani G,Rukmani,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T033,Vasanthamani R,S. Arunachalam,different,different,different,agreed,
+T034,Mariappan R,Mariappan.R,same,same,same,agreed,
+T035,Kandasamy A,A. Kanthasamy,probably_same,probably_same,probably_same,agreed,
+T036,R. Ramalingam,Ramalinkam R,probably_same,probably_same,probably_same,agreed,
+T037,Valarmathi P,R. Chellappan,different,different,different,agreed,
+T038,Ramalingam N,Ramalingam.N,same,different,same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T039,Anandhi P,G. Karuppasamy,different,different,different,agreed,
+T040,Chellammal S,Chellappan S,different,different,different,agreed,
+T041,Nandhini T,Nandhini P,different,different,different,agreed,
+T042,Nandhini G,Nandini,probably_same,different,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T043,Muniyandi T,T. Arulmozhi,different,different,different,agreed,
+T044,Valarmathi A,Vasanthamani A,different,probably_same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T045,Arulmozhi K,Arulmani K,different,probably_same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T046,Muniyandi P,Muniyammal P,different,probably_same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T047,Maheswari N,N. Maheshwari,same,same,same,agreed,"both chose same but spelling differs; rule says probably_same, please check"
+T048,Karuppasamy G,G. Karuppusamy,same,same,same,agreed,"both chose same but spelling differs; rule says probably_same, please check"
+T049,S. Muniyandi,Muniandi S,probably_same,probably_same,probably_same,agreed,
+T050,Muniyandi S,Muniyandi,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T051,Veerappan N,N. Virappan,same,probably_same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T052,Lalitha M,Lalitha N,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T053,Thangavel R,A. Lalitha,different,different,different,agreed,
+T054,Ayyanar A,Aiyanar,probably_same,probably_same,probably_same,agreed,
+T055,Sudha T,T. Sudha,probably_same,same,same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T056,Maheswari M,M. Maheswari,same,same,same,agreed,
+T057,Manoharan M,M. Manoharan,same,same,same,agreed,
+T058,Kalaiselvi T,Kalaiselvi P,probably_same,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T059,Sudha N,Sornam N,different,different,different,agreed,
+T060,Nallathambi P,A. Maheswari,different,different,different,agreed,
+T061,Anandhi N,N. Anandhi,same,same,same,agreed,
+T062,Arunachalam R,M. Chellammal,different,different,different,agreed,
+T063,G. Ponnambalam,Ponnampalam G,different,probably_same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T064,Thangavel N,Thangavel,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T065,Veerappan V,Veerappan A,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T066,Shobana K,Shobana,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T067,Valarmathi K,Valarmathi.K,same,same,same,agreed,
+T068,A. Sivasubramanian,Sivasubramaniam A,same,same,same,agreed,"both chose same but spelling differs; rule says probably_same, please check"
+T069,Valarmathi M,Valarmathi,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T070,Annamalai N,Anamalai,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T071,Duraisamy K,Ramalingam K,different,different,different,agreed,
+T072,Veerappan G,V. Anandhi,different,different,different,agreed,
+T073,Arunachalam A,Arunachalam,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T074,Anandhi,ஆனந்தி,same,same,same,agreed,
+T075,Ramalingam R,M. Valarmathi,different,different,different,agreed,
+T076,Lalitha S,M. Chellappan,different,different,different,agreed,
+T077,Annamalai N,Arunachalam N,different,probably_same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T078,Ayyanar V,V. Ayyanar,probably_same,same,same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T079,Chinnaraj K,Chinnaraj R,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T080,Rukmani N,N. Rukmini,different,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T081,A. Thangavel,Thangavelu A,different,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T082,Arunachalam A,A. Arunasalam,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T083,Sudha A,K. Chellappan,different,different,different,agreed,
+T084,Pappathi M,Pappati,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T085,Muniyammal P,Muniyammal.P,same,same,same,agreed,
+T086,Anandhi M,Ananthi,probably_same,probably_same,probably_same,agreed,
+T087,P. Chellappan,CHELLAPPAN P,same,same,same,agreed,
+T088,Sundaresan R,R. Sundharesan,probably_same,same,probably_same,rule,"resolved by written labelling rule (Claude), not by discussion"
+T089,Duraisamy R,K. Shobana,different,different,different,agreed,
+T090,Pappathi K,Pappathi V,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T091,G. Duraisamy,Thuraisamy G,probably_same,probably_same,probably_same,agreed,
+T092,Manoharan T,Mariappan T,different,different,different,agreed,
+T093,Vasanthamani G,R. Ramalingam,different,different,different,agreed,
+T094,Mariappan T,T. Mariyappan,probably_same,probably_same,probably_same,agreed,
+T095,Chellammal G,G. Chellamal,same,same,same,agreed,"both chose same but spelling differs; rule says probably_same, please check"
+T096,Nandhakumar V,Nandhakumar M,different,same,different,rule,"resolved by written labelling rule (Claude), not by discussion"
+T097,R. Kalaiselvi,Kalaichelvi R,probably_same,probably_same,probably_same,agreed,
+T098,Chellammal V,M. Kalaiselvi,different,different,different,agreed,
+T099,Arunachalam S,Arunachalam.S,same,same,same,agreed,
+T100,Chellappan K,T. Ramalingam,different,different,different,agreed,

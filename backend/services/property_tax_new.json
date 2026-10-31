@@ -1,0 +1,168 @@
+{
+  "id": "property_tax_new",
+  "name": {
+    "ta": "புதிய சொத்து வரி மதிப்பீடு",
+    "en": "New property tax assessment"
+  },
+  "handled_by": "panchayat",
+  "demo": false,
+  "jurisdiction": {
+    "municipal": "Kulithalai Municipality (addresses within municipal limits)",
+    "rural": "Concerned Village Panchayat / authorised Executive Authority",
+    "rule": "Confirm the applicant's village and local-body boundary before showing an office, checklist, fee or timeline."
+  },
+  "questions": [
+    {
+      "key": "name",
+      "type": "name",
+      "ask": {
+        "ta": "உங்கள் பெயர் என்ன?",
+        "en": "What is your name?"
+      }
+    },
+    {
+      "key": "age",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் வயது என்ன?",
+        "en": "How old are you?"
+      }
+    },
+    {
+      "key": "phone",
+      "type": "phone",
+      "ask": {
+        "ta": "உங்கள் கைபேசி எண் என்ன?",
+        "en": "What is your mobile number?"
+      }
+    },
+    {
+      "key": "aadhaar_last4",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் ஆதார் எண்ணின் கடைசி 4 இலக்கங்கள் என்ன?",
+        "en": "What are the last 4 digits of your Aadhaar number?"
+      }
+    },
+    {
+      "key": "address",
+      "type": "address",
+      "ask": {
+        "ta": "உங்கள் முழு முகவரி என்ன? (கிராமம் அல்லது வார்டு)",
+        "en": "What is your full address (village or ward)?"
+      }
+    },
+    {
+      "key": "building_use",
+      "type": "choice",
+      "ask": {
+        "ta": "கட்டடம் எதற்குப் பயன்படுகிறது? வீடு, கடை, அல்லது வேறு?",
+        "en": "What is the building used for? House, shop or other?"
+      },
+      "options": [
+        "house",
+        "shop",
+        "other"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "key": "aadhaar",
+      "name": {
+        "en": "Aadhaar card",
+        "ta": "ஆதார் அட்டை"
+      },
+      "required": true,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "ration_card",
+      "name": {
+        "en": "Smart ration card",
+        "ta": "குடும்ப அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "voter_id",
+      "name": {
+        "en": "Voter ID (EPIC card)",
+        "ta": "வாக்காளர் அடையாள அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "identity_proof",
+      "name": {
+        "en": "Applicant identity proof",
+        "ta": "விண்ணப்பதாரர் அடையாளச் சான்று"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "ownership_document",
+      "name": {
+        "en": "Registered ownership document or other accepted ownership evidence",
+        "ta": "பதிவு செய்யப்பட்ட உரிமை ஆவணம் அல்லது ஏற்கப்பட்ட உரிமைச் சான்று"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "patta_survey",
+      "name": {
+        "en": "Patta / survey details (where applicable)",
+        "ta": "பட்டா / சர்வே விவரம் (பொருந்தினால்)"
+      },
+      "required": false,
+      "status": "suggested"
+    },
+    {
+      "key": "building_details",
+      "name": {
+        "en": "Building address, measurements and usage",
+        "ta": "கட்டட முகவரி, அளவு மற்றும் பயன்பாடு"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "approved_plan",
+      "name": {
+        "en": "Approved plan / completion details (if required locally)",
+        "ta": "அங்கீகரிக்கப்பட்ட வரைபடம் / நிறைவு விவரம் (தேவைப்பட்டால்)"
+      },
+      "required": false,
+      "status": "suggested"
+    }
+  ],
+  "match_fields": [
+    "name",
+    "date_of_birth",
+    "address",
+    "phone",
+    "aadhaar"
+  ],
+  "local_rules": {
+    "municipal": {
+      "timeline": "20 days per Citizen Charter — exact checklist needs confirmation",
+      "status": "to_confirm"
+    },
+    "rural": {
+      "documents_timeline": "TO_VERIFY with the concerned Village Panchayat"
+    },
+    "note": "Do not treat patta or an approved plan as mandatory unless the local authority confirms it."
+  },
+  "correction_paths_ref": "correction/correction_path.json",
+  "never_show_unverified": [
+    "fee",
+    "timeline",
+    "office_contact"
+  ],
+  "source": "Namma_Ooru_Service_Workflows_Kulithalai.docx (team research, 30 Oct 2026)",
+  "last_checked": "2026-10-30"
+}

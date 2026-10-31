@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
 import { ApiError, type Result, type Status } from "./api";
 import { useApp } from "./store";
+import { Icon, Logo } from "./icons";
 
 export function Screen({ title, back, children, footer }: { title?: string; back?: () => void; children: ReactNode; footer?: ReactNode }) {
   const { lang, setLang } = useApp();
   return (
     <div className="screen">
       <header className="bar">
-        {back ? <button className="icon-btn" onClick={back} aria-label="Back">←</button> : <span className="mark">ஊ</span>}
+        {back ? <button className="icon-btn" onClick={back} aria-label="Back"><Icon name="back" /></button> : <span className="mark"><Logo size={30} onDark /></span>}
         <h1 className="bar-title">{title}</h1>
         <button className="lang-btn" onClick={() => setLang(lang === "ta" ? "en" : "ta")} aria-label="Change language">
           {lang === "ta" ? "EN" : "தமிழ்"}
@@ -74,7 +75,7 @@ export function PinPad({ value, onChange, onDone }: { value: string; onChange: (
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => <button key={d} className="pin-key" onClick={() => press(d)}>{d}</button>)}
         <span />
         <button className="pin-key" onClick={() => press("0")}>0</button>
-        <button className="pin-key" aria-label="Delete" onClick={() => onChange(value.slice(0, -1))}>⌫</button>
+        <button className="pin-key" aria-label="Delete" onClick={() => onChange(value.slice(0, -1))}><Icon name="del" size={26} /></button>
       </div>
     </div>
   );

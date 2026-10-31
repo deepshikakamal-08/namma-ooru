@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { emailLogin, sendOtp, verifyOtp } from "../auth";
 import { go, useApp } from "../store";
 import { Btn, ErrorBox, Screen } from "../ui";
+import { Logo } from "../icons";
 
 export default function Login() {
   const { t, lang, setLang } = useApp();
@@ -28,7 +29,7 @@ export default function Login() {
   return (
     <Screen title={t("loginTitle")}>
       <div className="hero-card">
-        <div className="hero-mark">ஊ</div>
+        <div className="hero-mark"><Logo size={56} /></div>
         <h2>{t("appName")}</h2>
         <p>{t("tagline")}</p>
         <div className="seg">

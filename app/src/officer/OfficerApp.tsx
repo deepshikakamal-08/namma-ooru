@@ -5,6 +5,7 @@ import Login from "./Login";
 import Inbox from "./Inbox";
 import Detail from "./Detail";
 import Activity from "./Activity";
+import { Logo } from "../icons";
 
 // Self-contained officer area. Mount it at /officer (see README). Navigation uses the URL hash
 // (#/inbox, #/app/<id>) so it works with or without react-router and the browser Back button works.
@@ -47,7 +48,7 @@ export default function OfficerApp() {
     <div className="ofc">
       <header className="ofc-top">
         <button className="ofc-brand" onClick={() => goInbox()}>
-          Namma Ooru <span>· Officer</span>
+          <Logo size={28} onDark /> Namma Ooru <span>· Officer</span>
         </button>
         <nav className="ofc-nav">
           <button className={view.name === "activity" ? "ofc-navbtn" : "ofc-navbtn ofc-navbtn-on"} onClick={() => goInbox()}>Applications</button>

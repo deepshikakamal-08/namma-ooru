@@ -3,7 +3,8 @@ import { api, type MyApp, type Service } from "../api";
 import { speak } from "../lib/audio";
 import { go, useApp } from "../store";
 import { Badge, Btn, ErrorBox, Screen, Spinner } from "../ui";
-import { ICON, services } from "./data";
+import { services } from "./data";
+import { Icon, SERVICE_ICON } from "../icons";
 
 export default function Home() {
   const { t, lang, member, signOutMember } = useApp();
@@ -44,21 +45,23 @@ export default function Home() {
       )}
       <div className="section-head">
         <h2>{t("whichService")}</h2>
-        <button className="icon-btn" aria-label={t("readAloud")} onClick={() => speak(t("whichService") + ". " + (list ?? []).map((s) => s.name).join(", "), lang)}>🔊</button>
+        <button className="icon-btn" aria-label={t("readAloud")} onClick={() => speak(t("whichService") + ". " + (list ?? []).map((s) => s.name).join(", "), lang)}><Icon name="speaker" /></button>
       </div>
       {!list && !error && <Spinner text={t("loading")} />}
       <div className="service-grid">
         {list?.map((s) => (
           <button key={s.id} className="service" onClick={() => start(s)} disabled={!!busy}>
-            <span className="service-icon">{ICON[s.id] ?? "📄"}</span>
-            <span className="service-name">{s.name}</span>
-            {s.handled_by === "esevai_pack" && <span className="muted small">{t("esevai")}</span>}
-            {busy === s.id && <span className="spinner small" />}
+            <span className="service-icon"><Icon name={SERVICE_ICON[s.id] ?? "doc"} size={26} /></span>
+            <span className="service-text">
+              <span className="service-name">{s.name}</span>
+              {s.handled_by === "esevai_pack" && <span className="muted small">{t("esevai")}</span>}
+            </span>
+            {busy === s.id ? <span className="spinner small" /> : <Icon name="chevron" size={20} className="ico chev" />}
           </button>
         ))}
       </div>
       <div className="home-actions">
-        <Btn kind="ghost" big onClick={() => go("my")}>📋 {t("myApplications")}</Btn>
+        <Btn kind="ghost" big onClick={() => go("my")}><Icon name="list" /> {t("myApplications")}</Btn>
         <button className="link" onClick={() => { signOutMember(); go("members"); }}>{t("switchMember")}</button>
       </div>
     </Screen>

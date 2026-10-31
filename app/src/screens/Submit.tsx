@@ -3,6 +3,7 @@ import { api, type Application } from "../api";
 import { speak } from "../lib/audio";
 import { go, useApp } from "../store";
 import { Btn, ErrorBox, Screen, Spinner } from "../ui";
+import { Icon } from "../icons";
 
 export function Submit({ appId }: { appId: string }) {
   const { t, lang } = useApp();
@@ -40,7 +41,7 @@ export function Done({ appId }: { appId: string }) {
   return (
     <Screen title={t("submitted")} footer={<Btn big onClick={() => go("home")}>{t("home")}</Btn>}>
       <div className="done">
-        <div className="done-icon">✓</div>
+        <div className="done-icon"><Icon name="check" size={52} /></div>
         <p className="muted">{t("refNo")}</p>
         <div className="ref">{app.ref_no}</div>
         <p>{app.status === "pack_ready" ? t("packReady") : t("keepRef")}</p>

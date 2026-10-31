@@ -11,6 +11,4 @@ export async function service(lang: Lang, id: string): Promise<Service | undefin
   return (await services(lang)).find((s) => s.id === id);
 }
 
-export const ICON: Record<string, string> = {
-  name_transfer: "🏠", water_connection: "💧", property_tax_new: "🧾", trade_licence: "🏪", old_age_pension: "👵",
-};
+

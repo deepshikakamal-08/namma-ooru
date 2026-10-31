@@ -103,6 +103,26 @@ async def auth_user(token: str) -> Optional[dict]:
     return r.json() if r.status_code == 200 else None
 
 
+async def create_login(email: str, password: str) -> str:
+    """Create a confirmed email + password login (Supabase Admin API). Returns the new user id."""
+    r = await _req("POST", "/auth/v1/admin/users",
+                   json={"email": email, "password": password, "email_confirm": True})
+    if r.status_code in (400, 409, 422) and "already" in r.text.lower():
+        raise ApiError(409, "ALREADY_EXISTS", "A login with this email already exists", "email")
+    if r.status_code in (400, 422):
+        raise ApiError(400, "VALIDATION_ERROR", "Login could not be created: " + r.text[:120], "password")
+    _check(r, "create login")
+    body = r.json()
+    return (body.get("user") or body)["id"]
+
+
+async def set_login_blocked(user_id: str, blocked: bool) -> None:
+    """Block / unblock signing in (a disabled account cannot get a new token)."""
+    r = await _req("PUT", f"/auth/v1/admin/users/{user_id}",
+                   json={"ban_duration": "876000h" if blocked else "none"})
+    _check(r, "update login")
+
+
 # ---------------- Storage (private bucket) ----------------
 def _obj(path: str) -> str:
     return quote(path, safe="/")

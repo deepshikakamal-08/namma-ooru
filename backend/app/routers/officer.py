@@ -12,7 +12,8 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
 from .. import services, supa
-from ..auth import User, require_officer
+from .. import activity as activity_log
+from ..auth import User, require_officer, require_staff
 from ..errors import ApiError
 from ..util import mask
 
@@ -47,7 +48,7 @@ def answers_view(answers: dict) -> dict:
 @router.get("/inbox")
 async def inbox(status: Literal["submitted", "approved", "returned", "pack_ready"] = Query("submitted"),
                 officer: User = Depends(require_officer)):
-    apps = await supa.select("applications", status=f"eq.{status}",
+    apps = await supa.select("applications", status=f"eq.{status}", department_id=f"eq.{officer.department_id}",
                              select="id,ref_no,service_id,member_id,submitted_at,check_result",
                              order="submitted_at.asc.nullslast", limit="200")  # OLDEST FIRST
     if not apps:
@@ -63,7 +64,8 @@ async def inbox(status: Literal["submitted", "approved", "returned", "pack_ready
 @router.get("/applications/{app_id}")
 async def detail(app_id: uuid.UUID, officer: User = Depends(require_officer)):
     rows = await supa.select("applications", id=f"eq.{app_id}", select="*")
-    if not rows or rows[0]["status"] == "draft":  # officers never see drafts
+    if not rows or rows[0]["status"] == "draft" or rows[0].get("department_id") != officer.department_id:
+        # officers never see drafts, and only see their own department
         raise ApiError(404, "NOT_FOUND", "Application not found")
     a = rows[0]
     docs = await supa.select("documents", application_id=f"eq.{app_id}",
@@ -104,12 +106,14 @@ async def decide(app_id: uuid.UUID, body: Decision, officer: User = Depends(requ
 
     new_status = "approved" if body.decision == "approve" else "returned"
     updated = await supa.update(
-        "applications", {"id": f"eq.{app_id}", "status": "eq.submitted"},  # only if still submitted
+        "applications", {"id": f"eq.{app_id}", "status": "eq.submitted",  # only if still submitted
+                         "department_id": f"eq.{officer.department_id}"},  # and only own department
         {"status": new_status, "decided_at": datetime.now(timezone.utc).isoformat(), "decided_by": officer.id,
          "reason_code": body.reason_code if body.decision == "return" else None,
          "officer_note": (body.note or "").strip() or None})
     if not updated:
-        if not await supa.select("applications", id=f"eq.{app_id}", select="id"):
+        if not await supa.select("applications", id=f"eq.{app_id}", department_id=f"eq.{officer.department_id}",
+                                 select="id"):
             raise ApiError(404, "NOT_FOUND", "Application not found")
         raise ApiError(409, "INVALID_STATE", "Already decided")
 
@@ -128,42 +132,11 @@ async def decide(app_id: uuid.UUID, body: Decision, officer: User = Depends(requ
 
 # ---------------- Activity log: who logged in and what they did ----------------
 @router.post("/login-event", status_code=204)
-async def login_event(officer: User = Depends(require_officer)):
-    """Called by the officer screen right after a successful sign-in."""
-    await supa.audit(None, officer.id, "officer_login", {"email": officer.email})
-
-
-def _who(profile: Optional[dict]) -> str:
-    if not profile:
-        return "Unknown"
-    name = profile.get("display_name") or ""
-    digits = "".join(c for c in name if c.isdigit())
-    if digits and "@" not in name:  # a resident's phone number: show only the last 4 digits
-        return f"Phone ••••••{digits[-4:]}"
-    return name or "Unknown"
+async def login_event(staff: User = Depends(require_staff)):
+    """Called by the staff screen right after a successful sign-in (officer, admin or super admin)."""
+    await supa.audit(None, staff.id, "staff_login", {"email": staff.email, "role": staff.role})
 
 
 @router.get("/activity")
 async def activity(limit: int = Query(100, ge=1, le=500), officer: User = Depends(require_officer)):
-    rows = await supa.select("audit_log", select="id,application_id,actor_id,action,detail,at",
-                             order="at.desc", limit=str(limit))
-    actor_ids = sorted({r["actor_id"] for r in rows if r.get("actor_id")})
-    app_ids = sorted({r["application_id"] for r in rows if r.get("application_id")})
-    profiles = {p["id"]: p for p in (await supa.select(
-        "profiles", id=f"in.({','.join(actor_ids)})", select="id,role,display_name") if actor_ids else [])}
-    apps = {a["id"]: a for a in (await supa.select(
-        "applications", id=f"in.({','.join(app_ids)})", select="id,ref_no,service_id,member_id") if app_ids else [])}
-    names = await applicant_names(list(apps.values()))
-    out = []
-    for r in rows:
-        p = profiles.get(r.get("actor_id") or "")
-        a = apps.get(r.get("application_id") or "")
-        detail = r.get("detail") or {}
-        out.append({
-            "id": r["id"], "at": r["at"], "action": r["action"],
-            "who": _who(p), "role": "Officer" if p and p.get("role") == "panchayat" else "Resident",
-            "member": detail.get("member") or (names.get(a.get("member_id") or "") if a else None),
-            "ref_no": a.get("ref_no") if a else None,
-            "service": services.name(a["service_id"], "en") if a else None,
-        })
-    return out
+    return await activity_log.build(limit, officer.department_id)

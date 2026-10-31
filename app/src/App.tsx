@@ -18,8 +18,9 @@ export default function App() {
   const [page, a, b] = r;
 
   // where you are allowed to be
-  const needLogin = page !== "officer" && page !== "login" && !session;
-  const needMember = !!session && page !== "officer" && page !== "login" && page !== "members" && !member;
+  const staff = page === "officer" || page === "admin" || page === "superadmin"; // staff area has its own login
+  const needLogin = !staff && page !== "login" && !session;
+  const needMember = !!session && !staff && page !== "login" && page !== "members" && !member;
   useEffect(() => {
     if (needLogin) go("login");
     else if (needMember) go("members");
@@ -27,7 +28,7 @@ export default function App() {
     else if (page === "login" && session) go(member ? "home" : "members");
   }, [needLogin, needMember, page, session, member]);
 
-  if (page === "officer") return <Suspense fallback={<Spinner />}><OfficerApp /></Suspense>;
+  if (staff) return <Suspense fallback={<Spinner />}><OfficerApp /></Suspense>;
   if (needLogin || needMember || !page) return <Spinner />;
   switch (page) {
     case "login": return <Login />;

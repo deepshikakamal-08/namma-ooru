@@ -19,3 +19,18 @@ Namma_Ooru/
 Data flow: **App → Backend (FastAPI) → Supabase (Postgres + Auth + Storage)**, plus **Sarvam** (speech-to-text, text-to-speech, document reading) and **our ML model** (matching).
 
 See `PHASE2_STATUS.md` for progress, and each folder's README to run it.
+
+## Roles (who can do what)
+| Role | Who | Opens | Can do |
+|---|---|---|---|
+| **Super admin** | Namma Ooru team | `#/superadmin` | Create / suspend departments, create admin logins, overview of every department, all activity |
+| **Admin** | Local body / department head | `#/admin` | Create / disable officer logins in own department, department dashboard, own activity |
+| **Officer** | Department staff | `#/officer` | Inbox of own department, approve / return |
+| **Resident** | Citizen | app home | Apply, check, submit, track |
+
+Each level creates logins only for the level below. Every request is checked three times:
+the app's route guard → the API (role + department) → the database (row-level security).
+
+**Set up once:** run `backend/supabase/03_roles_departments.sql` in Supabase, then make yourself super admin:
+`update public.profiles set role = 'superadmin', department_id = null where id = '<your uid>';`
+Log in at `<app>/#/superadmin` and create departments, admins and officers from the screens.

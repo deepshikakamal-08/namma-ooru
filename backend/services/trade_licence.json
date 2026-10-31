@@ -1,0 +1,154 @@
+{
+  "id": "trade_licence",
+  "name": {
+    "ta": "வர்த்தக உரிமம் (சிறு கடை)",
+    "en": "Trade licence (small shop)"
+  },
+  "handled_by": "panchayat",
+  "demo": false,
+  "jurisdiction": {
+    "municipal": "Kulithalai Municipality (addresses within municipal limits)",
+    "rural": "Concerned Village Panchayat / authorised Executive Authority",
+    "rule": "Confirm the applicant's village and local-body boundary before showing an office, checklist, fee or timeline."
+  },
+  "questions": [
+    {
+      "key": "name",
+      "type": "name",
+      "ask": {
+        "ta": "உங்கள் பெயர் என்ன?",
+        "en": "What is your name?"
+      }
+    },
+    {
+      "key": "age",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் வயது என்ன?",
+        "en": "How old are you?"
+      }
+    },
+    {
+      "key": "phone",
+      "type": "phone",
+      "ask": {
+        "ta": "உங்கள் கைபேசி எண் என்ன?",
+        "en": "What is your mobile number?"
+      }
+    },
+    {
+      "key": "aadhaar_last4",
+      "type": "number",
+      "ask": {
+        "ta": "உங்கள் ஆதார் எண்ணின் கடைசி 4 இலக்கங்கள் என்ன?",
+        "en": "What are the last 4 digits of your Aadhaar number?"
+      }
+    },
+    {
+      "key": "address",
+      "type": "address",
+      "ask": {
+        "ta": "உங்கள் முழு முகவரி என்ன? (கிராமம் அல்லது வார்டு)",
+        "en": "What is your full address (village or ward)?"
+      }
+    },
+    {
+      "key": "business_type",
+      "type": "name",
+      "ask": {
+        "ta": "உங்கள் கடை என்ன வகை?",
+        "en": "What kind of shop or business is it?"
+      }
+    },
+    {
+      "key": "business_name",
+      "type": "name",
+      "ask": {
+        "ta": "கடையின் பெயர் என்ன?",
+        "en": "What is the shop name?"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "key": "aadhaar",
+      "name": {
+        "en": "Aadhaar card",
+        "ta": "ஆதார் அட்டை"
+      },
+      "required": true,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "ration_card",
+      "name": {
+        "en": "Smart ration card",
+        "ta": "குடும்ப அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "voter_id",
+      "name": {
+        "en": "Voter ID (EPIC card)",
+        "ta": "வாக்காளர் அடையாள அட்டை"
+      },
+      "required": false,
+      "status": "used_for_detail_check"
+    },
+    {
+      "key": "identity_proof",
+      "name": {
+        "en": "Accepted identity proof",
+        "ta": "ஏற்கப்பட்ட அடையாளச் சான்று"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "business_address_proof",
+      "name": {
+        "en": "Business address proof: lease/rental agreement, or property-tax receipt if owner-occupied",
+        "ta": "வணிக முகவரிச் சான்று: வாடகை ஒப்பந்தம் அல்லது சொந்த இடம் என்றால் சொத்து வரி ரசீது"
+      },
+      "required": true,
+      "status": "suggested"
+    },
+    {
+      "key": "business_registration",
+      "name": {
+        "en": "Applicable business registration / tax documents",
+        "ta": "பொருந்தும் வணிகப் பதிவு / வரி ஆவணங்கள்"
+      },
+      "required": false,
+      "status": "suggested"
+    }
+  ],
+  "match_fields": [
+    "name",
+    "date_of_birth",
+    "address",
+    "phone",
+    "aadhaar"
+  ],
+  "local_rules": {
+    "municipal": {
+      "timeline": "30 days per Citizen Charter — confirm category-specific process and fees",
+      "status": "to_confirm"
+    },
+    "rural": {
+      "rules": "Tamil Nadu Village Panchayats Trade or Business Licence Rules, 2025 — inspection and decision within 30 days, subject to the rules",
+      "fee": "TO_VERIFY locally"
+    },
+    "note": "Category, fee, inspection and extra NOCs may vary by business activity."
+  },
+  "correction_paths_ref": "correction/correction_path.json",
+  "never_show_unverified": [
+    "fee",
+    "timeline",
+    "office_contact"
+  ],
+  "source": "Namma_Ooru_Service_Workflows_Kulithalai.docx (team research, 30 Oct 2026)",
+  "last_checked": "2026-10-30"
+}

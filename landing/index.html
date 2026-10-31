@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namma Ooru · நம்ம ஊரு — Speak your form. Catch mistakes before rejection.</title>
+<meta name="description" content="Apply for local-body services by speaking Tamil or English. Our checker compares the names and details on your documents before you submit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;600;700;800&family=Mukta+Malar:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --g900:#08391f; --g800:#0c4d2c; --g700:#0f6b3c; --g600:#15834b; --g500:#1e9e5c; --g200:#bfe5cf; --g100:#e5f4eb; --g50:#f3faf6;
+    --white:#fff; --ink:#132a1c; --muted:#4d6457; --line:#d4e6db;
+    --amber:#a86d06; --amber-bg:#fdf0d3; --amber-line:#efd59a; --red:#b0322a; --red-bg:#fbe3e0;
+    --r:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  html,body{overflow-x:clip}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:"Mukta Malar","Baloo Thambi 2",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+  h1,h2,h3,.hd{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;line-height:1.15;margin:0}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+  .mono{font-family:"JetBrains Mono",monospace}
+  .center{text-align:center}
+  /* section header: big, clear subheading */
+  .sec-head{max-width:860px;margin:0 auto 52px;text-align:center}
+  .pill{display:inline-block;font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--g700);background:var(--g100);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .sec-head h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;color:var(--g900);letter-spacing:-.01em}
+  .sec-head .subhead{font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--g800);margin:16px 0 0;line-height:1.45}
+  .sec-head .note{font-size:18px;color:var(--muted);margin:10px 0 0}
+
+  /* nav */
+  header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .mark{width:42px;height:42px;border-radius:12px;background:var(--g700);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px}
+  .brand .name{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:800;font-size:21px;color:var(--g900);line-height:1.1}
+  .brand .name span{color:var(--g600);font-size:15px;font-weight:600}
+  .brand .tagline{font-size:12px;color:var(--muted)}
+  nav.links{display:flex;gap:4px;font-size:15px;font-weight:600}
+  nav.links a{text-decoration:none;color:var(--muted)}
+  nav.links a small{display:block;font-size:12px;font-weight:500;color:#7f9488}
+  nav.links a:hover{color:var(--g700)}
+  nav.links a{padding:6px 10px;border-radius:10px;transition:background .2s,color .2s}
+  nav.links a.active{background:var(--g100);color:var(--g800)}
+  nav.links a.active small{color:var(--g700)}
+  .burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+  .burger span{width:20px;height:2px;background:var(--g800);border-radius:2px;transition:transform .2s,opacity .2s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mnav{display:grid;gap:4px;padding:10px 16px 18px;border-top:1px solid var(--line);background:#fff}
+  .mnav[hidden]{display:none}
+  .mnav a{text-decoration:none;font-weight:700;font-size:17px;padding:12px 14px;border-radius:12px;color:var(--g900)}
+  .mnav a:hover,.mnav a.active{background:var(--g100)}
+  .mnav .btn{justify-content:center;color:#fff;margin-top:6px}
+  .progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--g600);transition:width .1s linear}
+  .totop{position:fixed;right:18px;bottom:18px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;background:var(--g700);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 10px 24px rgba(8,57,31,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+  .totop.show{opacity:1;pointer-events:auto}
+  .actions{display:flex;align-items:center;gap:10px}
+  .lang{white-space:nowrap;border:1.5px solid var(--g700);background:#fff;color:var(--g800);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;font-family:inherit}
+  .lang .dot{width:8px;height:8px;border-radius:50%;background:var(--g500)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--g700);color:#fff;text-decoration:none;font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:700;font-size:17px;padding:13px 24px;border-radius:14px;border:0;cursor:pointer}
+  .btn:hover{background:var(--g800)}
+  .btn.ghost{background:#fff;color:var(--g800);border:2px solid var(--g700)}
+  .btn.sm{padding:10px 18px;font-size:15px}
+  .btn:focus-visible,.lang:focus-visible,a:focus-visible,.step:focus-visible,.tab:focus-visible{outline:3px solid #f2b33d;outline-offset:3px}
+
+  /* language modes: both (default) / ta / en */
+  body.mode-ta [data-pair]{display:none!important}
+  body.mode-en [data-ta],body.mode-en [data-pair]{display:none!important}
+  .lang-empty{display:none!important}
+  body.mode-ta .hero h1{font-size:clamp(32px,3.6vw,46px);line-height:1.25}
+  body.mode-ta .sec-head h2{font-size:clamp(28px,3.6vw,44px);line-height:1.3}
+  body.mode-ta nav.links a{font-size:14px}
+  .btn{white-space:nowrap}
+  .step .n{line-height:1}
+
+  /* HERO: smaller text block, bigger visual */
+  .hero{background:linear-gradient(180deg,var(--g50),#fff);padding:48px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--g800)}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--g500)}
+  .hero h1{font-size:clamp(38px,5vw,62px);font-weight:800;color:var(--g900);margin:16px 0 12px;letter-spacing:-.015em}
+  .hero h1 em{font-style:normal;color:var(--g600)}
+  .hero .ta-sub{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-size:clamp(20px,2vw,24px);font-weight:600;color:var(--g800);margin:0 0 12px;line-height:1.45}
+  .hero .explain{font-size:16px;color:var(--muted);margin:0 0 24px;max-width:470px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .micro{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-size:14px;color:var(--muted);font-weight:600}
+  .micro span{display:flex;align-items:center;gap:6px}
+  .micro svg{color:var(--g600)}
+
+  .stage{position:relative;min-height:490px}
+  .phone{position:relative;margin:0 auto;width:300px;background:#0f2318;border-radius:44px;padding:12px;box-shadow:0 34px 70px rgba(8,57,31,.28)}
+  .screen{background:#fff;border-radius:34px;overflow:hidden;min-height:440px;display:flex;flex-direction:column}
+  .s-top{background:var(--g700);color:#fff;padding:22px 18px 16px;display:flex;justify-content:space-between;align-items:center}
+  .s-top b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+  .s-top b i{width:9px;height:9px;border-radius:50%;background:#ff7a6b;animation:blink 1.4s infinite}
+  .s-top span{font-size:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px}
+  @keyframes blink{50%{opacity:.35}}
+  .s-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .voice{display:flex;align-items:center;gap:12px;background:var(--g50);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .micbtn{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--g600);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 8px rgba(30,158,92,.16);transition:transform .15s}
+  .micbtn:active{transform:scale(.94)}
+  .voice small{display:block;font-size:12px;color:var(--muted)}
+  .voice .said{font-weight:700;font-size:15px;color:var(--g900)}
+  .wave{display:flex;gap:3px;align-items:center;height:28px;margin-left:auto}
+  .wave span{width:4px;border-radius:4px;background:var(--g500);animation:wv 1.2s ease-in-out infinite}
+  .wave span:nth-child(2){animation-delay:.15s}.wave span:nth-child(3){animation-delay:.3s}.wave span:nth-child(4){animation-delay:.45s}.wave span:nth-child(5){animation-delay:.2s}
+  @keyframes wv{0%,100%{height:8px}50%{height:26px}}
+  .field{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+  .field small{display:block;color:var(--muted);font-size:12px}
+  .field b{font-size:14px}
+  .field.warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+  .field.warn b{font-size:15px}
+  .mini{display:flex;justify-content:space-between;align-items:center;padding:3px 0;color:var(--ink);font-weight:600;font-size:13px}
+  .readback{text-align:center;font-size:12px;color:var(--muted);margin-top:auto}
+  .doc{position:absolute;z-index:3;width:210px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 36px rgba(8,57,31,.15);padding:14px 16px}
+  .doc .dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+  .doc .nm{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-size:24px;font-weight:800;margin-top:4px}
+  .doc .meta{font-size:13px;color:var(--muted)}
+  .doc.d1{left:0;top:40px;transform:rotate(-4deg)}
+  .doc.d2{right:-20px;top:380px;transform:rotate(3deg)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .tag.ok{background:var(--g100);color:var(--g700)} .tag.amber{background:var(--amber-bg);color:var(--amber)} .tag.red{background:var(--red-bg);color:var(--red)}
+
+  /* PROBLEM */
+  .problem{background:var(--g50)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column}
+  .stat .ic{width:52px;height:52px;border-radius:14px;background:var(--g100);color:var(--g700);display:grid;place-items:center;margin-bottom:16px}
+  .stat .num{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:800;font-size:46px;line-height:1;color:var(--g700)}
+  .stat h3{font-size:20px;margin:10px 0 2px}
+  .stat .ta{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:600;color:var(--g800);font-size:15px;margin:0 0 10px}
+  .stat p{font-size:14px;color:var(--muted);margin:0 0 14px}
+  .stat .src{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:#6c8276;font-weight:600}
+
+  /* HOW IT WORKS: big steps + live UI */
+  .how-tabs{display:flex;justify-content:center;gap:10px;margin:-20px 0 40px}
+  .tab{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:700;font-size:18px;padding:10px 22px;border-radius:999px;border:2px solid var(--g700);background:#fff;color:var(--g800);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--g700);color:#fff}
+  .how[hidden]{display:none!important}
+  .how{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+  .steps{display:grid;gap:14px}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;padding:20px 22px;border-radius:var(--r);border:2px solid var(--line);background:#fff;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;text-align:left;font:inherit;color:inherit;width:100%}
+  .step:hover{border-color:var(--g200)}
+  .step.on{border-color:var(--g600);background:var(--g50);box-shadow:0 10px 26px rgba(8,57,31,.1)}
+  .step .n{width:64px;height:64px;border-radius:18px;background:var(--g100);color:var(--g700);display:grid;place-items:center;font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:800;font-size:28px}
+  .step.on .n{background:var(--g700);color:#fff}
+  .step h3{font-size:24px;color:var(--g900)}
+  .step h3 .t{display:block;font-size:19px;color:var(--g700);font-weight:700;margin-top:2px}
+  .step p{margin:6px 0 0;font-size:16px;color:var(--muted)}
+  .ui{position:sticky;top:100px}
+  .ui .phone{width:320px}
+  .ui .screen{min-height:600px}
+  .ui-cap{text-align:center;margin-top:16px;font-weight:700;color:var(--g800);font-size:17px}
+  .scr{display:none;flex-direction:column;flex:1}
+  .scr.on{display:flex}
+  .bub{background:var(--g100);border-radius:16px 16px 16px 4px;padding:12px 14px;font-weight:600;font-size:16px;color:var(--g900)}
+  .bub.me{background:#fff;border:1px solid var(--line);border-radius:16px 16px 4px 16px;align-self:flex-end;font-weight:500}
+  .two{display:flex;gap:8px}.two span{flex:1;text-align:center;padding:11px;border-radius:12px;font-weight:700;font-size:15px}
+  .g-btn{background:var(--g700);color:#fff}.o-btn{border:2px solid var(--g700);color:var(--g700)}
+  .bigmic{margin:auto;width:84px;height:84px;border-radius:50%;background:var(--g600);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 12px rgba(30,158,92,.15),0 0 0 26px rgba(30,158,92,.07)}
+  .cam{flex:1;min-height:250px;border-radius:16px;background:#14231a;display:grid;place-items:center}
+  .frame{width:80%;height:60%;min-height:150px;border:3px dashed #8fdcb2;border-radius:12px;display:grid;place-items:center;color:#8fdcb2;font-weight:700;font-size:14px;text-align:center;padding:8px}
+  .okbar{background:var(--g100);color:var(--g700);border-radius:12px;padding:9px 12px;font-weight:700;font-size:14px}
+  .cmp{border:1px solid var(--amber-line);background:var(--amber-bg);border-radius:16px;padding:12px 14px}
+  .cmp b.t{color:var(--amber);font-size:17px;display:block;margin-bottom:4px}
+  .row{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--amber-line)}
+  .row:last-child{border:0}
+  .path{background:var(--g800);color:#fff;border-radius:16px;padding:14px;font-size:14px}
+  .path b{display:block;font-size:16px;margin-bottom:4px}
+  .ref{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;color:var(--g700);text-align:center}
+  .tl{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .tl div{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+  .tl i{width:12px;height:12px;border-radius:50%;background:var(--g500)} .tl i.n{background:var(--line)}
+  /* officer laptop mock inside how-it-works */
+  .laptop{width:100%;max-width:520px;margin:0 auto}
+  .lap-screen{background:#0f2318;border-radius:18px 18px 0 0;padding:10px}
+  .lap-inner{background:#fff;border-radius:10px;min-height:360px;overflow:hidden;display:flex;flex-direction:column}
+  .lap-base{height:16px;background:#c9d6ce;border-radius:0 0 18px 18px;margin:0 -18px}
+  .o-top{background:var(--g700);color:#fff;padding:12px 16px;font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+  .o-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .o-row{display:grid;grid-template-columns:1.1fr 1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .o-row .mono{color:var(--g700);font-size:12px}
+  .o-row.hl{border-color:var(--g600);background:var(--g50)}
+
+  /* CHECKER */
+  .checker{background:var(--g50)}
+  .chk{max-width:1000px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;box-shadow:0 18px 44px rgba(8,57,31,.08)}
+  .chk-grid{display:grid;grid-template-columns:1fr 250px;gap:26px;align-items:center}
+  .cmp-table{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .ct-head,.ct-row{display:grid;grid-template-columns:.75fr 1.25fr 1.25fr .95fr;gap:12px;align-items:center;padding:14px 16px}
+  .ct-head{background:var(--g700);color:#fff;font-size:13px;font-weight:700}
+  .ct-row{border-top:1px solid var(--line);font-size:15px}
+  .ct-row:nth-child(odd){background:var(--g50)}
+  .ct-row .f{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:700;font-size:17px;color:var(--g900)}
+  .ct-row b{font-size:16px;display:block}
+  .ct-row b.mono{font-size:14px}
+  .ct-row small{display:block;font-size:12px;color:var(--muted)}
+  .dcard{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--g50)}
+  .dcard .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .dcard .h small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .kv{margin-bottom:10px}.kv small{display:block;font-size:12px;color:var(--muted)}
+  .kv b{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-size:26px;font-weight:800}
+  .kv span{font-size:15px;font-weight:600}
+  .kv code{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+  .mid{text-align:center}
+  .score{border-radius:18px;padding:16px;border:1px solid var(--amber-line);background:var(--amber-bg);transition:all .3s}
+  .score small{display:block;font-weight:700;color:var(--amber);font-size:13px}
+  .score .v{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:800;font-size:36px;color:var(--amber);line-height:1.1}
+  .score .l{display:inline-block;margin-top:4px;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;background:#fbe4b0;color:var(--amber)}
+  .score.fixed{background:var(--g100);border-color:var(--g200)} .score.fixed small,.score.fixed .v{color:var(--g700)} .score.fixed .l{background:var(--g200);color:var(--g800)}
+  .why{font-size:14px;color:var(--muted);margin:14px 0;text-align:left;display:grid;gap:4px}
+  .resolve{width:100%;padding:12px;border-radius:14px;border:0;background:var(--g700);color:#fff;font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+  .chk-foot{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:15px;color:var(--muted)}
+  .chk-foot b{color:var(--g700);white-space:nowrap;font-size:16px}
+
+  /* OFFICERS */
+  .inbox{max-width:1040px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(8,57,31,.08)}
+  .inbox-top{background:var(--g800);color:#fff;padding:22px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .inbox-top .mono{font-size:12px;color:#9fe3bd}
+  .inbox-top .hd{font-size:24px;font-weight:700}
+  .counts{display:flex;gap:8px}
+  .counts span{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+  .c-ok{background:rgba(159,227,189,.2);color:#bff0d3}.c-fl{background:rgba(242,179,61,.22);color:#ffd98a}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:14px 18px;border-bottom:1px solid var(--line);background:var(--g50)}
+  td{padding:16px 18px;border-bottom:1px solid var(--line);font-size:15px}
+  td.mono{color:var(--g700);font-size:13px}
+  td .rv{padding:7px 14px;border-radius:10px;background:var(--g700);color:#fff;font-weight:700;font-size:13px;border:0}
+  td .rv.y{background:#f2b33d;color:#3a2a00}
+  .inbox-foot{padding:16px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .inbox-foot b{color:var(--g700)}
+  .tbl{overflow-x:auto}
+
+  /* WHERE IT WORKS: big numbers, small heading */
+  .reach{background:var(--g800);color:#fff;padding:80px 0}
+  .reach .lbl{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-size:18px;font-weight:600;color:#bff0d3;text-align:center;margin:0 0 6px}
+  .reach .lbl-ta{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-size:16px;color:#9fd8b8;text-align:center;margin:0 0 36px}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .n{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:34px 20px;text-align:center}
+  .n b{display:block;font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:800;font-size:clamp(54px,6.5vw,84px);line-height:1;color:#9fe3bd}
+  .n span{display:block;margin-top:12px;font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:700;font-size:22px}
+  .n small{display:block;font-size:15px;color:#bfe0cc}
+  .reach cite{display:block;text-align:center;margin-top:22px;font-size:13px;font-style:normal;color:#a9cdb8}
+
+  /* TRUST */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+  .tcard .ic{width:60px;height:60px;border-radius:50%;background:var(--g100);color:var(--g700);display:grid;place-items:center;margin-bottom:16px}
+  .tcard h3{font-size:21px}
+  .tcard .ta{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-weight:600;color:var(--g700);font-size:16px;margin:2px 0 8px}
+  .tcard p{font-size:15px;color:var(--muted);margin:0}
+
+  /* DEMO */
+  .demo{background:var(--g700);color:#fff;text-align:center}
+  .demo .pill{background:rgba(255,255,255,.15);color:#fff}
+  .demo h2{font-size:clamp(34px,4.8vw,58px);font-weight:800}
+  .demo .subhead{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:600;margin:14px 0 8px;color:#e5f4eb}
+  .demo p{color:#d3ecdd;max-width:620px;margin:0 auto 28px}
+  .demo .btn{background:#fff;color:var(--g800);font-size:19px;padding:16px 30px}
+  .demo .fine{font-size:13px;color:#bfe0cc;margin-top:18px}
+
+  footer{background:var(--g900);color:#cfe6d8;padding:56px 0 36px}
+  .fgrid{display:grid;grid-template-columns:1.3fr .8fr 1.1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand .name{color:#fff}
+  footer p{font-size:14px;color:#a9cdb8}
+  footer h4{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 12px}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+  footer ul a{text-decoration:none;color:#a9cdb8}
+  .team li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:6px}
+  .team b{color:#fff}
+  .fbot{padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#8fb7a0}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:80;background:rgba(5,25,14,.6);display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .mbox{background:#fff;border-radius:24px;max-width:560px;width:100%;padding:28px;position:relative;max-height:92vh;overflow:auto}
+  .mclose{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:var(--g50);cursor:pointer;font-size:16px}
+  .mstep{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;font-size:15px}
+  .mstep label{display:block;font-weight:700;margin-bottom:8px}
+  .mstep select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font:inherit}
+  .mstep.amb{background:var(--amber-bg);border-color:var(--amber-line);color:#5e3e04}
+
+  .reveal{opacity:1}
+  @media (prefers-reduced-motion:no-preference){
+    .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .js .reveal.in{opacity:1;transform:none}
+  }
+  @media (max-width:1180px){ nav.links{display:none} .burger{display:flex} }
+  @media (max-width:960px){
+    .hero .wrap,.how,.chk-grid,.fgrid{grid-template-columns:1fr}
+    .stats,.trust,.nums{grid-template-columns:repeat(2,1fr)}
+    .ui{position:static}
+    .stage{min-height:500px}
+  }
+  @media (max-width:560px){
+    section{padding:64px 0}
+    .wrap{padding:0 16px}
+    .stats,.trust,.nums{grid-template-columns:1fr}
+    .actions .btn{display:none}
+    .brand .tagline{display:none}
+    .brand .name span{display:none}
+    .lang{padding:7px 10px;font-size:13px}
+    .phone,.ui .phone{width:268px}
+    .screen,.ui .screen{min-height:520px}
+    .doc{width:170px;padding:10px 12px}.doc .nm{font-size:19px}
+    .doc.d1{left:0;top:10px}.doc.d2{right:0;top:380px}
+    .stage{min-height:480px}
+    .step{grid-template-columns:48px 1fr;padding:16px}
+    .step .n{width:48px;height:48px;font-size:22px;border-radius:14px}
+    .step h3{font-size:20px}.step h3 .t{font-size:16px}
+    .chk{padding:20px}
+    .ct-head{display:none}
+    .ct-row{grid-template-columns:1fr 1fr;row-gap:6px}
+    .ct-row .f{grid-column:1 / -1}
+    .chk-foot{flex-direction:column;align-items:flex-start}
+    .o-row{grid-template-columns:1fr auto}.o-row .svc{display:none}
+    .n b{font-size:56px}
+  }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></symbol>
+  <symbol id="tick" viewBox="0 0 20 20"><path fill="currentColor" fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.3a1 1 0 0 0-1.4-1.4L9 10.6 7.7 9.3a1 1 0 0 0-1.4 1.4l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path fill="currentColor" d="m13.2 5.3-1.4 1.4 4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L20 12z"/></symbol>
+  <symbol id="office" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7v2h20V7L12 2ZM4 11v7H3v2h18v-2h-1v-7h-2v7h-3v-7h-2v7h-2v-7H9v7H6v-7H4Z"/></symbol>
+  <symbol id="rupee" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3h12v2h-3.6c.5.6.9 1.3 1.1 2H18v2h-2.5A5 5 0 0 1 11 13.9L16.6 21h-2.6l-5.4-7H7v-2h3a3 3 0 0 0 3-3H6V7h6.6A3 3 0 0 0 10 5H6V3Z"/></symbol>
+  <symbol id="docs" viewBox="0 0 24 24"><path fill="currentColor" d="M8 2h8l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V7h3.5L15 3.5ZM9 11v2h8v-2H9Zm0 4v2h6v-2H9ZM3 6h2v14a1 1 0 0 0 1 1h10v2H6a3 3 0 0 1-3-3V6Z"/></symbol>
+  <symbol id="elder" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-1 7h2a3 3 0 0 1 3 3v3h-2v7h-2v-6h-2v6H8v-7H6v-3a3 3 0 0 1 3-3h2Zm7 3h2v10h-2V12Z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.6-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4-6.2 6.2Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><path fill="currentColor" d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2ZM9 7a3 3 0 0 1 6 0v2H9V7Z"/></symbol>
+  <symbol id="hand" viewBox="0 0 24 24"><path fill="currentColor" d="M19 11a7 7 0 0 1-7 7 7 7 0 0 1-7-7h2a5 5 0 0 0 10 0h2Zm-7-9a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3Zm-1 18h2v2h-2z"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3v1H4v2h16V4h-5V3H9ZM5 8l1 13h12l1-13H5Z"/></symbol>
+</defs></svg>
+
+<!-- ================= NAV ================= -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <div class="mark">ஊ</div>
+      <div><div class="name">Namma Ooru <span data-pair>· நம்ம ஊரு</span></div><div class="tagline">Civic Tech for Tamil Nadu</div></div>
+    </a>
+    <nav class="links">
+      <a href="#problem">Problem <small data-pair>சிக்கல்</small></a>
+      <a href="#how-it-works">How It Works <small data-pair>செயல்படும் முறை</small></a>
+      <a href="#checker">The Checker <small data-pair>சரிபார்ப்பான்</small></a>
+      <a href="#officers">For Officers <small data-pair>அதிகாரிகளுக்கு</small></a>
+      <a href="#where">Where <small data-pair>எங்கே</small></a>
+      <a href="#trust">Trust <small data-pair>பாதுகாப்பு</small></a>
+    </nav>
+    <div class="actions">
+      <button class="lang" id="langToggle" aria-label="Change language"><span class="dot"></span><span id="langDisplay">தமிழ் + EN</span></button>
+      <a class="btn sm" href="#demo">Try Demo <svg width="16" height="16"><use href="#arrow"/></svg></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="#problem">Problem · சிக்கல்</a>
+    <a href="#how-it-works">How It Works · செயல்படும் முறை</a>
+    <a href="#checker">The Checker · சரிபார்ப்பான்</a>
+    <a href="#officers">For Officers · அதிகாரிகளுக்கு</a>
+    <a href="#where">Where it works · எங்கே</a>
+    <a href="#trust">Trust · பாதுகாப்பு</a>
+    <a href="#demo" class="btn">Try Demo</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= 1. HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="badge"><i></i><span data-en>For Tamil Nadu's towns and villages</span><span data-ta data-pair>· நகராட்சிகள் மற்றும் ஊராட்சிகளுக்காக</span></span>
+      <h1 data-en>Speak your form.<br><em>Catch mistakes</em> before rejection.</h1>
+      <p class="ta-sub" data-ta data-pair>படிவத்தைப் பேசி நிரப்புங்கள். நிராகரிப்புக்கு முன்பே தவறுகளைத் திருத்துங்கள்.</p>
+      <div class="cta">
+        <a class="btn" href="#demo">Try the Live Demo <svg width="18" height="18"><use href="#arrow"/></svg></a>
+        <a class="btn ghost" href="#checker">See The Checker</a>
+      </div>
+    </div>
+
+    <div class="stage reveal">
+      <div class="doc d1"><div class="dt"><span>Aadhaar</span><span class="tag ok">read</span></div><div class="nm">Lakshmi S</div><div class="meta">XXXX XXXX 4821<br>DOB 12-03-1968</div></div>
+      <div class="phone"><div class="screen">
+        <div class="s-top"><b><i></i>Live Voice Simulator</b><span>Interactive</span></div>
+        <div class="s-body">
+          <div class="voice">
+            <button class="micbtn" id="heroMicBtn" aria-label="Simulate speech"><svg width="26" height="26"><use href="#mic"/></svg></button>
+            <div><small>Click mic to simulate speech:</small><div class="said" id="simStatus">"சொத்து வரி பெயர் மாற்றம்..."</div></div>
+          </div>
+          <div class="wave" style="margin:0 auto"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="field warn"><small style="color:var(--amber)">⚠ Aadhaar vs your other records:</small>
+            <div class="mini"><span>Name</span><span class="tag ok">Same</span></div>
+            <div class="mini"><span>Date of birth</span><span class="tag red">Different</span></div>
+            <div class="mini"><span>Phone number</span><span class="tag red">Different</span></div>
+            <div class="mini"><span>Address</span><span class="tag ok">Same</span></div></div>
+          
+        </div>
+      </div></div>
+      <div class="doc d2"><div class="dt"><span>Voter ID</span><span class="tag red">differs</span></div><div class="nm">DOB 1966</div><div class="meta">Phone on tax record: 94XXX X7316</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. PROBLEM ================= -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pill">The Human Cost of Clerical Friction</span>
+      <h2 data-en>Small mistakes, found only after rejection</h2>
+      <p class="subhead" data-ta>ஆவணங்களில் உள்ள சிறிய பிழைகள் விண்ணப்பங்களைத் தடுக்கின்றன; நிராகரிக்கப்பட்ட பிறகுதான் மக்களுக்குத் தெரிகிறது.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="ic"><svg width="26" height="26"><use href="#rupee"/></svg></div><div class="num count" data-val="1.48" data-dec="2" data-suf=" lakh">1.48 lakh</div><h3 data-en>Paid only after appeal</h3><p class="ta" data-ta data-pair>மேல்முறையீட்டுக்குப் பிறகே உதவித்தொகை</p><p data-en>Women first rejected for the ₹1,000 Magalir Urimai Thogai were paid only after appeal. Rejection reasons were not stated.</p><div class="src">Source: DT Next, 16 Jul 2024</div></div>
+      <div class="stat reveal"><div class="ic"><svg width="26" height="26"><use href="#docs"/></svg></div><div class="num">Nov 2025</div><h3 data-en>Names didn't match, forms blocked</h3><p class="ta" data-ta data-pair>பெயர் பொருந்தாததால் படிவம் தடை</p><p data-en>Citizens could not submit voter-list revision forms because names on Voter ID and Aadhaar did not match exactly.</p><div class="src">Source: NewsBricks, 19 Nov 2025</div></div>
+      <div class="stat reveal"><div class="ic"><svg width="26" height="26"><use href="#elder"/></svg></div><div class="num count" data-val="9.4" data-dec="1" data-suf="%">9.4%</div><h3 data-en>Of people aged 60+ are online</h3><p class="ta" data-ta data-pair>60 வயதுக்கு மேற்பட்டோரின் இணையப் பயன்பாடு</p><p data-en>Share of people aged 60+ in India who participate online. Older residents need help that does not depend on reading screens.</p><div class="src">Source: NCAER, Evolving Landscape of Digital Inclusion in India</div></div>
+      <div class="stat reveal"><div class="ic"><svg width="26" height="26"><use href="#office"/></svg></div><div class="num count" data-val="12525" data-dec="0" data-suf="">12,525</div><h3 data-en>Village panchayats in Tamil Nadu</h3><p class="ta" data-ta data-pair>தமிழ்நாட்டின் கிராம ஊராட்சிகள்</p><p data-en>Served by the VP Tax portal, which lists name transfer, new assessment and water connection as planned online services.</p><div class="src">Source: NIC Informatics, Apr 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. HOW IT WORKS (big steps + live UI) ================= -->
+<section id="how-it-works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pill">From Spoken Voice to Approved Form</span>
+      <h2 data-en>How It Works in 6 Simple Steps</h2>
+      <p class="subhead" data-ta>பேசுங்கள், படம் எடுங்கள், சரிபார்த்து அனுப்புங்கள்: படிக்கத் தெரியாதவர்களும் எளிதாக ஊராட்சி சேவைகளைப் பெறலாம்.</p>
+    </div>
+    <div class="how-tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-view="res">Resident app · குடிமக்கள்</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="off">Officer inbox · அதிகாரி</button>
+    </div>
+
+    <div class="how" id="howRes">
+      <div class="steps" id="steps">
+        <button class="step on" data-s="1"><span class="n">1</span><div><h3><span data-en>Speak Naturally</span><span class="t" data-ta data-pair>இயல்பாகப் பேசுங்கள்</span></h3><p data-en>Answer simple guided prompts by speaking in conversational Tamil, Tanglish, or English. No typing required.</p></div></button>
+        <button class="step" data-s="2"><span class="n">2</span><div><h3><span data-en>Auto-Fill Form Fields</span><span class="t" data-ta data-pair>தானியங்கி உருவாக்கம்</span></h3><p data-en>Speech-to-text fills the form fields, and every answer is read back so you can confirm or correct it.</p></div></button>
+        <button class="step" data-s="3"><span class="n">3</span><div><h3><span data-en>Snap Document Photos</span><span class="t" data-ta data-pair>ஆவணங்களை படம் எடுங்கள்</span></h3><p data-en>Photograph your documents with the phone camera. Blurry, dark or glary photos are caught before upload.</p></div></button>
+        <button class="step" data-s="4"><span class="n">4</span><div><h3><span data-en>Smart Cross-Check</span><span class="t" data-ta data-pair>நுண்ணிய ஆவண ஒப்பீடு</span></h3><p data-en>The checker instantly compares names, fathers' initials, DOB, and addresses across all uploaded papers.</p></div></button>
+        <button class="step" data-s="5"><span class="n">5</span><div><h3><span data-en>Catch &amp; Fix Mismatches</span><span class="t" data-ta data-pair>பிழைகளை உடனே திருத்துங்கள்</span></h3><p data-en>If names differ, a Correction Path tells you aloud which office fixes it and what to carry, before you submit.</p></div></button>
+        <button class="step" data-s="6"><span class="n">6</span><div><h3><span data-en>Submit for Review</span><span class="t" data-ta data-pair>அலுவலகத்திற்கு அனுப்புங்கள்</span></h3><p data-en>The pre-checked application reaches the officer's inbox. An authorised officer decides, and you hear the result.</p></div></button>
+      </div>
+      <div class="ui">
+        <div class="phone"><div class="screen">
+          <div class="s-top"><b id="uiTitle">Property name transfer</b><span id="uiStep">Step 1 of 6</span></div>
+          <div class="s-body">
+            <div class="scr on" data-s="1" style="gap:10px">
+              <div class="bub">🔊 உங்கள் பெயர் என்ன?</div>
+              <div class="bub me">என் பெயர் லட்சுமி</div>
+              <div class="bigmic"><svg width="38" height="38"><use href="#mic"/></svg></div>
+              <div class="readback">Or type your answer</div>
+            </div>
+            <div class="scr" data-s="2" style="gap:10px">
+              <div class="bub">🔊 உங்கள் பெயர் என்ன?</div>
+              <div class="field"><small>Heard</small><b>Lakshmi</b> — சரியா?</div>
+              <div class="two"><span class="g-btn">✓ சரி</span><span class="o-btn">✎ மாற்று</span></div>
+              <div class="field"><small>Age</small><b>58</b></div>
+              <div class="field"><small>Property tax number</small><b class="mono">4411</b></div>
+            </div>
+            <div class="scr" data-s="3" style="gap:10px">
+              <div class="cam"><div class="frame">Place the card inside the box<br>அட்டையை கட்டத்துக்குள் வையுங்கள்</div></div>
+              <div class="okbar">✓ Clear photo · no glare</div>
+              <div class="two"><span class="g-btn">Use photo</span><span class="o-btn">Retake</span></div>
+            </div>
+            <div class="scr" data-s="4" style="gap:10px">
+              <div class="cmp"><b class="t">2 things to fix</b>
+                <div class="row"><span>Name</span><span class="tag ok">Same</span></div>
+                <div class="row"><span>Date of birth</span><span class="tag red">Different</span></div>
+                <div class="row"><span>Phone number</span><span class="tag red">Different</span></div>
+                <div class="row"><span>Address</span><span class="tag ok">Same</span></div></div>
+              <div class="readback">Aadhaar compared with house-tax record, Voter ID and your spoken answers</div>
+            </div>
+            <div class="scr" data-s="5" style="gap:10px">
+              <div class="path"><b>🏛 Correction Path</b>1. Confirm correct name<br>2. Visit the office named in the app<br>3. Re-check</div>
+              <div class="two"><span class="g-btn">🔊 Read aloud</span></div>
+              <div class="readback">The app never changes official records</div>
+            </div>
+            <div class="scr" data-s="6" style="gap:10px">
+              <div style="font-size:44px;text-align:center">✅</div>
+              <div class="readback" style="margin:0">Reference number</div>
+              <div class="ref">NO-2026-00112</div>
+              <div class="tl"><div><i></i>Submitted</div><div><i></i>Officer reviewing</div><div><i class="n"></i>Result read aloud in Tamil</div></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="ui-cap" id="uiCap">Resident app · step 1</div>
+      </div>
+    </div>
+
+    <div class="how" id="howOff" hidden>
+      <div class="steps">
+        <div class="step on" style="cursor:default"><span class="n">1</span><div><h3><span data-en>Review inbox · oldest first</span></h3><p data-en>Pre-checked applications, in the order they arrived.</p><p class="t" data-ta data-pair style="color:var(--g700);font-weight:700;margin-top:4px">முன்கூட்டியே சரிபார்க்கப்பட்ட விண்ணப்பங்கள், வந்த வரிசைப்படி.</p></div></div>
+        <div class="step on" style="cursor:default"><span class="n">2</span><div><h3><span data-en>Name check + AI flags</span></h3><p data-en>Name spelled differently · Correction Path shown. Possible duplicate photo · check original.</p></div></div>
+        <div class="step on" style="cursor:default"><span class="n">3</span><div><h3><span data-en>Approve, or return with a reason</span></h3><p data-en>The reason is read aloud to the resident in Tamil. The AI never approves. Every decision logged.</p><p class="t" data-ta data-pair style="color:var(--g700);font-weight:700;margin-top:4px">அதிகாரி ஒப்புதல் அளிக்கிறார் அல்லது காரணத்துடன் திருப்பி அனுப்புகிறார்.</p></div></div>
+      </div>
+      <div class="ui">
+        <div class="laptop">
+          <div class="lap-screen"><div class="lap-inner">
+            <div class="o-top"><span>Review inbox · oldest first</span><span>SAMPLE DATA</span></div>
+            <div class="o-body">
+              <div class="o-row hl"><span class="mono">NO-2026-00112</span><span class="svc">Property name transfer</span><span class="tag amber">⚠ 2 details differ</span></div>
+              <div class="o-row"><span class="mono">NO-2026-00113</span><span class="svc">Water connection</span><span class="tag ok">✓ Same</span></div>
+              <div class="o-row"><span class="mono">NO-2026-00114</span><span class="svc">Trade licence</span><span class="tag red">Duplicate photo?</span></div>
+              <div class="field warn" style="margin-top:6px"><small style="color:var(--amber)">NO-2026-00112 · Lakshmi S.</small><b>Name: same · Date of birth: different · Phone: different</b></div>
+              <div class="two" style="margin-top:auto"><span class="g-btn">Approve</span><span class="o-btn" style="border-color:#e0a42a;color:#7a5200;background:#fdf0d3">Return with reason</span></div>
+            </div>
+          </div></div>
+          <div class="lap-base"></div>
+        </div>
+        <div class="ui-cap">Officer inbox · laptop</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. THE CHECKER ================= -->
+<section class="checker" id="checker">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pill">Spotlight Feature</span>
+      <h2>The Smart Checker: one person, many records</h2>
+      <p class="subhead">One person, different details. Our checker compares name, date of birth, phone number and address, says Same, Probably same or Different, explains why, and never changes your official records.</p>
+    </div>
+    <div class="chk reveal">
+      <div class="chk-grid">
+        <div class="cmp-table">
+          <div class="ct-head"><span>Field</span><span>Document A · Aadhaar Card <small style="display:block;opacity:.85;font-weight:600">XXXX XXXX 4821</small></span><span>Document B · other record</span><span>Result</span></div>
+          <div class="ct-row"><span class="f">Name</span><span><b>Lakshmi S</b></span><span><b>Lakshmi S</b><small>House-tax record (old)</small></span><span><span class="tag ok">Same</span></span></div>
+          <div class="ct-row"><span class="f">Date of birth</span><span><b>12-03-1968</b></span><span><b>1966</b><small>Voter ID</small></span><span><span class="tag red">Different</span></span></div>
+          <div class="ct-row"><span class="f">Phone number</span><span><b class="mono">98XXX X4521</b><small>Spoken in the app</small></span><span><b class="mono">94XXX X7316</b><small>House-tax record (old)</small></span><span><span class="tag red">Different</span></span></div>
+          <div class="ct-row"><span class="f">Address</span><span><b>14 Kovil St, Kulithalai</b></span><span><b>14, Kovil Street, Kulithalai</b><small>Voter ID</small></span><span><span class="tag ok">Same</span></span></div>
+        </div>
+        <div class="mid">
+          <div class="score" id="checkerStatusBadge"><small>Details to fix</small><div class="v" id="matchScoreText">2</div><span class="l" id="matchLabel">Date of birth · Phone</span></div>
+          <div class="why"><div>• Name matches</div><div>• Date of birth differs (1968 vs 1966)</div><div>• Phone number differs</div><div>• Address matches</div></div>
+          <button class="resolve" id="resolveBtn"><span id="resolveBtnText">Show Correction Path</span></button>
+        </div>
+      </div>
+      <div class="chk-foot">
+        <span><svg width="18" height="18" style="color:var(--g600);vertical-align:-3px"><use href="#tick"/></svg> The app flags and explains; it never changes official records. The Correction Path names the office and documents, taken from our research on Kulithalai's local offices.</span>
+        <b>A human officer decides</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5. FOR OFFICERS ================= -->
+<section id="officers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pill">Officer Dashboard</span>
+      <h2 data-en>Built for the Local Body Officer</h2>
+      <p class="subhead" data-ta>முன்கூட்டியே சரிபார்க்கப்பட்ட விண்ணப்பங்கள், வந்த வரிசைப்படி. அதிகாரி ஒப்புதல் அளிக்கிறார் அல்லது காரணத்துடன் திருப்பி அனுப்புகிறார்.</p>
+    </div>
+    <div class="inbox reveal">
+      <div class="inbox-top">
+        <div><div class="mono">KULITHALAI MUNICIPALITY · KARUR DISTRICT · SAMPLE DATA</div><div class="hd">Review inbox · oldest first</div></div>
+        <div class="counts"><span class="c-ok">2 ready to review</span><span class="c-fl">1 flagged</span></div>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Ref no.</th><th>Applicant Name</th><th>Service</th><th>Check</th><th>AI flags</th><th style="text-align:right">Action</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">NO-2026-00112</td><td><b>Lakshmi S.</b></td><td>Property name transfer</td><td><span class="tag amber">⚠ 2 details differ</span></td><td style="color:var(--muted)">Date of birth and phone differ · Correction Path shown</td><td style="text-align:right"><button class="rv">Review</button></td></tr>
+          <tr><td class="mono">NO-2026-00113</td><td><b>Murugan K.</b></td><td>Water connection</td><td><span class="tag ok">✓ Same</span></td><td style="color:var(--muted)">No flags</td><td style="text-align:right"><button class="rv">Review</button></td></tr>
+          <tr><td class="mono">NO-2026-00114</td><td><b>Anitha P.</b></td><td>Trade licence</td><td><span class="tag ok">✓ Same</span></td><td style="color:var(--muted)">Possible duplicate photo · check original</td><td style="text-align:right"><button class="rv y">Review</button></td></tr>
+        </tbody>
+      </table></div>
+      <div class="inbox-foot"><span>Approve, or return with a reason read aloud to the resident in Tamil. The AI never approves.</span><b class="mono">Every decision logged</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. WHERE IT WORKS (big numbers) ================= -->
+<section class="reach" id="where">
+  <div class="wrap">
+    <p class="lbl">Built for every local body in Tamil Nadu</p>
+    <p class="lbl-ta">தமிழ்நாட்டின் ஒவ்வொரு உள்ளாட்சி அமைப்புக்கும்</p>
+    <div class="nums">
+      <div class="n reveal"><b class="count" data-val="25" data-dec="0" data-suf="">25</b><span>Corporations</span><small>மாநகராட்சிகள்</small></div>
+      <div class="n reveal"><b class="count" data-val="148" data-dec="0" data-suf="">148</b><span>Municipalities</span><small>நகராட்சிகள்</small></div>
+      <div class="n reveal"><b class="count" data-val="490" data-dec="0" data-suf="">490</b><span>Town panchayats</span><small>பேரூராட்சிகள்</small></div>
+      <div class="n reveal"><b class="count" data-val="12525" data-dec="0" data-suf="">12,525</b><span>Village panchayats</span><small>கிராம ஊராட்சிகள்</small></div>
+    </div>
+    <cite>Urban local bodies: hackathon problem statement. Village panchayats: NIC VP Tax portal, April 2025.</cite>
+  </div>
+</section>
+
+<!-- ================= 7. TRUST ================= -->
+<section id="trust" style="background:var(--g50)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="pill">Trust &amp; Safety</span>
+      <h2 data-en>Safe and private by design</h2>
+      <p class="subhead" data-ta>ஒப்புதலுக்குப் பிறகே ஆவணங்கள்; ஆதார் எண் மறைக்கப்படும்; முடிவுக்குப் பின் புகைப்படங்கள் நீக்கப்படும்.</p>
+    </div>
+    <div class="trust">
+      <div class="tcard reveal"><div class="ic"><svg width="28" height="28"><use href="#hand"/></svg></div><h3 data-en>Consent first</h3><p class="ta" data-ta data-pair>முதலில் ஒப்புதல்</p><p data-en>A consent screen in Tamil comes before any photo is taken, and a declaration screen before submitting.</p></div>
+      <div class="tcard reveal"><div class="ic"><svg width="28" height="28"><use href="#shield"/></svg></div><h3 data-en>Aadhaar always masked</h3><p class="ta" data-ta data-pair>ஆதார் எண் மறைப்பு</p><p data-en>Only the last 4 digits are shown. Family members on one phone are separated by a PIN after phone OTP login.</p></div>
+      <div class="tcard reveal"><div class="ic"><svg width="28" height="28"><use href="#office"/></svg></div><h3 data-en>Officer roles + row-level security</h3><p class="ta" data-ta data-pair>அதிகாரப் பிரிவு</p><p data-en>A resident can only see their own applications. Officers see only their local body's applications. Every decision is logged.</p></div>
+      <div class="tcard reveal"><div class="ic"><svg width="28" height="28"><use href="#lock"/></svg></div><h3 data-en>Photos deleted after decision</h3><p class="ta" data-ta data-pair>புகைப்படங்கள் நீக்கம்</p><p data-en>HTTPS in transit and encrypted storage. Document photos sit in a private bucket and are deleted once the officer decides.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. DEMO ================= -->
+<section class="demo" id="demo">
+  <div class="wrap reveal">
+    <span class="pill">Experience the Future of Civic Access</span>
+    <h2 data-en>Ready to speak your application?</h2>
+    <p class="subhead" data-ta>எளிய மக்கள் சேவையை இன்றே சோதித்துப் பாருங்கள்</p>
+    <p data-en>Try a short sample application in Tamil or English. No Aadhaar login or real identity credentials required.</p>
+    <button class="btn" id="openDemoModal">Launch Interactive Demo <svg width="18" height="18"><use href="#arrow"/></svg></button>
+    <div class="fine">ARSW001 · Our Town, Reimagined · Team Zero Downtime · Works on mobile and desktop browsers</div>
+  </div>
+</section>
+</main>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#"><div class="mark">ஊ</div><div class="name">Namma Ooru · நம்ம ஊரு</div></a>
+        <p>"Speak your form. Catch mistakes before rejection."<br>Helping residents prepare complete, correct local-body applications, and helping officers review them faster.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#problem">Problem &amp; Stats (சிக்கல்)</a></li>
+          <li><a href="#how-it-works">6-Step Workflow (செயல்பாடு)</a></li>
+          <li><a href="#checker">Name Mismatch Engine (சரிபார்ப்பான்)</a></li>
+          <li><a href="#officers">Field Officer Dashboard (அதிகாரிகள்)</a></li>
+          <li><a href="#trust">Trust &amp; Safety (பாதுகாப்பு)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Team Zero Downtime · உருவாக்கிய குழு</h4>
+        <ul class="team">
+          <li><b>Deepshika K (Lead)</b><span>Backend, integration, pitch</span></li>
+          <li><b>Jeevabharathi V</b><span>App screens, Android build</span></li>
+          <li><b>Aadel Mubarak</b><span>Name matcher (ML)</span></li>
+          <li><b>Lacsita K A</b><span>Landing page, animations</span></li>
+          <li><b>P S Akshitha Sri</b><span>Pitch, slides, testing</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 Namma Ooru. Open civic technology for Tamil Nadu. Independent project, not an official government website.</span>
+      <span>ARSW001 · Our Town, Reimagined</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= DEMO MODAL ================= -->
+<div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+  <div class="mbox">
+    <button class="mclose" id="closeDemoModal" aria-label="Close">✕</button>
+    <a class="brand" href="#demo" style="margin-bottom:6px"><div class="mark">ஊ</div><div><div class="name" id="demoTitle" style="font-size:19px">Namma Ooru Interactive Demo</div><div class="tagline">A quick preview with sample data. The full app is live at the demo.</div></div></a>
+    <div class="mstep"><label>Step 1: Choose service</label>
+      <select><option>Property name transfer (சொத்து வரி பெயர் மாற்றம்)</option><option>New water connection (புதிய குடிநீர் இணைப்பு)</option><option>Trade licence (வர்த்தக உரிமம்)</option></select></div>
+    <div class="mstep"><label>Step 2: Voice Input Simulator</label>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn sm" id="modalRecordBtn"><svg width="16" height="16"><use href="#mic"/></svg>Speak in Tamil</button><span id="modalTranscript" style="font-style:italic;color:var(--muted)">"என் பெயர் லட்சுமி..."</span></div></div>
+    <div class="mstep amb"><div style="display:flex;justify-content:space-between;font-weight:700"><span>Step 3: Document check</span><span>⚠ 2 details differ</span></div>
+      <p style="margin:6px 0 0">The name matches on Aadhaar and the house-tax record. The date of birth (Voter ID) and phone number (house-tax record) differ. The Correction Path tells you how to fix them before you submit.</p></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px"><button class="btn ghost sm" id="modalCloseBtn2">Close</button><a class="btn sm" href="#how-it-works">Open the app →</a></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = window.__io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.1 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+
+  // ===== animations (as on the previous page): smooth scroll, hero entrance, count-up, staggered cards =====
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v, dec) { return dec ? v.toFixed(dec) : Math.floor(v).toLocaleString('en-IN'); }
+  function countUp(el) {
+    var target = parseFloat(el.dataset.val), dec = parseInt(el.dataset.dec || '0', 10), suf = el.dataset.suf || '';
+    if (suf === ' lakh' && document.body.classList.contains('mode-ta')) suf = ' லட்சம்';
+    if (reduce) { el.textContent = fmt(target, dec) + suf; return; }
+    var t0 = null, dur = 1500;
+    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(target * e, dec) + suf; if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(target, dec) + suf; }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('.count');
+  if ('IntersectionObserver' in window) {
+    var co = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } }); }, { threshold: 0.4 });
+    counters.forEach(function (c) { co.observe(c); });
+  }
+  if (!reduce && window.gsap) {
+    gsap.from('.hero .reveal:first-child > *', { y: 25, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power2.out' });
+    gsap.from('.stage .phone', { scale: 0.94, opacity: 0, duration: 1, ease: 'power2.out', delay: 0.3 });
+    gsap.from('.stage .d1', { x: -40, opacity: 0, duration: 0.8, delay: 0.7, ease: 'power2.out' });
+    gsap.from('.stage .d2', { x: 40, opacity: 0, duration: 0.8, delay: 0.9, ease: 'power2.out' });
+    gsap.to('.stage .d1', { y: -8, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1.6 });
+    gsap.to('.stage .d2', { y: 8, duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1.8 });
+  }
+  // staggered fade-up for card groups
+  ['.stats', '#steps', '.trust', '.nums'].forEach(function (sel) {
+    var kids = document.querySelectorAll(sel + ' > *'); kids.forEach(function (k, i) { k.style.transitionDelay = (i * 0.1) + 's'; if (!k.classList.contains('reveal')) { k.classList.add('reveal'); if (window.__io) window.__io.observe(k); } });
+  });
+
+  // navigation: mobile menu, active section, progress bar, back to top
+  var burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  function closeMenu() { mnav.hidden = true; burger.setAttribute('aria-expanded', 'false'); }
+  burger.addEventListener('click', function () { var open = mnav.hidden; mnav.hidden = !open; burger.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  mnav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  var links = document.querySelectorAll('nav.links a, .mnav a[href^="#"]');
+  var secs = ['problem', 'how-it-works', 'checker', 'officers', 'where', 'trust', 'demo'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var prog = document.getElementById('progress'), totop = document.getElementById('totop'), ticking = false;
+  function onScroll() {
+    var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    totop.classList.toggle('show', y > 600);
+    var cur = '';
+    secs.forEach(function (sec) { if (sec.getBoundingClientRect().top <= 120) cur = sec.id; });
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  totop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+  var TA = {"Civic Tech for Tamil Nadu": "தமிழ்நாட்டுக்கான குடிமக்கள் தொழில்நுட்பம்", "Problem": "சிக்கல்", "How It Works": "செயல்படும் முறை", "The Checker": "சரிபார்ப்பான்", "For Officers": "அதிகாரிகளுக்கு", "Where": "எங்கே", "Trust": "பாதுகாப்பு", "Try Demo": "டெமோ பாருங்கள்", "Problem · சிக்கல்": "சிக்கல்", "How It Works · செயல்படும் முறை": "செயல்படும் முறை", "The Checker · சரிபார்ப்பான்": "சரிபார்ப்பான்", "For Officers · அதிகாரிகளுக்கு": "அதிகாரிகளுக்கு", "Where it works · எங்கே": "எங்கே பயன்படும்", "Trust · பாதுகாப்பு": "பாதுகாப்பு", "For Tamil Nadu's towns and villages": "நகராட்சிகள் மற்றும் ஊராட்சிகளுக்காக", "Speak your form.": "படிவத்தைப் பேசுங்கள்.", "Catch mistakes": "தவறுகளைத் திருத்துங்கள்", "before rejection.": "நிராகரிப்புக்கு முன்பே.", "Try the Live Demo": "நேரடி டெமோ பாருங்கள்", "See The Checker": "சரிபார்ப்பானைப் பாருங்கள்", "Aadhaar": "ஆதார்", "read": "படிக்கப்பட்டது", "Live Voice Simulator": "குரல் மாதிரி", "Interactive": "தொட்டுப் பாருங்கள்", "Click mic to simulate speech:": "பேச மைக்கைத் தொடுங்கள்:", "⚠ Aadhaar vs your other records:": "⚠ ஆதார் vs உங்கள் மற்ற ஆவணங்கள்:", "Name": "பெயர்", "Probably same": "பெரும்பாலும் ஒன்றே", "Date of birth": "பிறந்த தேதி", "Different": "வேறுபடுகிறது", "Phone number": "கைபேசி எண்", "Address": "முகவரி", "Same": "ஒன்றே", "Voter ID": "வாக்காளர் அட்டை", "differs": "வேறுபடுகிறது", "DOB 12-03-1968": "பிறந்த தேதி 12-03-1968", "DOB 1966": "பிறந்த ஆண்டு 1966", "14 Kovil St, Kulithalai": "14, கோவில் தெரு, குளித்தலை", "14, Kovil Street, Kulithalai": "14, கோவில் தெரு, குளித்தலை", "Phone on tax record: 98XXX XX415": "வரி ஆவணத்தில் கைபேசி: 98XXX XX415", "The Human Cost of Clerical Friction": "சிறு பிழை, பெரிய சுமை", "Small mistakes, found only after rejection": "சிறிய பிழைகள், நிராகரிப்புக்குப் பிறகுதான் தெரிகின்றன", "1.48 lakh": "1.48 லட்சம்", "Paid only after appeal": "மேல்முறையீட்டுக்குப் பிறகே உதவித்தொகை", "Women first rejected for the ₹1,000 Magalir Urimai Thogai were paid only after appeal. Rejection reasons were not stated.": "₹1,000 மகளிர் உரிமைத் தொகைக்கு முதலில் நிராகரிக்கப்பட்ட பெண்களுக்கு மேல்முறையீட்டுக்குப் பிறகே தொகை வழங்கப்பட்டது. நிராகரிப்புக்கான காரணம் சொல்லப்படவில்லை.", "Source: DT Next, 16 Jul 2024": "ஆதாரம்: DT Next, 16 ஜூலை 2024", "Nov 2025": "நவ. 2025", "Names didn't match, forms blocked": "பெயர் பொருந்தாததால் படிவம் தடை", "Citizens could not submit voter-list revision forms because names on Voter ID and Aadhaar did not match exactly.": "வாக்காளர் அட்டை மற்றும் ஆதாரில் பெயர் சரியாகப் பொருந்தாததால், மக்கள் வாக்காளர் பட்டியல் திருத்தப் படிவங்களைச் சமர்ப்பிக்க முடியவில்லை.", "Source: NewsBricks, 19 Nov 2025": "ஆதாரம்: NewsBricks, 19 நவ. 2025", "Of people aged 60+ are online": "60 வயதுக்கு மேற்பட்டோர் மட்டுமே இணையத்தில்", "Share of people aged 60+ in India who participate online. Older residents need help that does not depend on reading screens.": "இந்தியாவில் 60 வயதுக்கு மேற்பட்டவர்களில் இணையம் பயன்படுத்துவோர் பங்கு. முதியவர்களுக்கு, திரையைப் படிக்கத் தேவையில்லாத உதவி வேண்டும்.", "Source: NCAER, Evolving Landscape of Digital Inclusion in India": "ஆதாரம்: NCAER, இந்தியாவில் டிஜிட்டல் உள்ளடக்கம் குறித்த ஆய்வு", "Village panchayats in Tamil Nadu": "தமிழ்நாட்டின் கிராம ஊராட்சிகள்", "Served by the VP Tax portal, which lists name transfer, new assessment and water connection as planned online services.": "VP Tax இணையதளம் இவற்றுக்குச் சேவை செய்கிறது; பெயர் மாற்றம், புதிய வரி மதிப்பீடு, குடிநீர் இணைப்பு ஆகியவை திட்டமிடப்பட்ட இணையச் சேவைகளாகப் பட்டியலிடப்பட்டுள்ளன.", "Source: NIC Informatics, Apr 2025": "ஆதாரம்: NIC Informatics, ஏப். 2025", "From Spoken Voice to Approved Form": "பேச்சிலிருந்து ஒப்புதல் பெற்ற படிவம் வரை", "How It Works in 6 Simple Steps": "6 எளிய படிகளில் செயல்படும் முறை", "Resident app · குடிமக்கள்": "குடிமக்கள் செயலி", "Officer inbox · அதிகாரி": "அதிகாரி பெட்டி", "Speak Naturally": "இயல்பாகப் பேசுங்கள்", "Answer simple guided prompts by speaking in conversational Tamil, Tanglish, or English. No typing required.": "எளிய கேள்விகளுக்குத் தமிழ், தமிங்கிலம் அல்லது ஆங்கிலத்தில் பேசிப் பதில் சொல்லுங்கள். தட்டச்சு தேவையில்லை.", "Auto-Fill Form Fields": "தானியங்கி உருவாக்கம்", "Speech-to-text fills the form fields, and every answer is read back so you can confirm or correct it.": "நீங்கள் பேசுவது படிவத்தில் தானாக நிரம்பும்; ஒவ்வொரு பதிலும் மீண்டும் படித்துக் காட்டப்படும், நீங்கள் உறுதிசெய்யலாம் அல்லது திருத்தலாம்.", "Snap Document Photos": "ஆவணங்களை படம் எடுங்கள்", "Photograph your documents with the phone camera. Blurry, dark or glary photos are caught before upload.": "கைபேசி கேமராவில் ஆவணங்களைப் படம் எடுங்கள். மங்கலான, இருட்டான அல்லது ஒளிரும் படங்கள் பதிவேற்றத்துக்கு முன்பே கண்டறியப்படும்.", "Smart Cross-Check": "நுண்ணிய ஆவண ஒப்பீடு", "The checker instantly compares names, fathers' initials, DOB, and addresses across all uploaded papers.": "பதிவேற்றிய எல்லா ஆவணங்களிலும் பெயர், தந்தை முதலெழுத்து, பிறந்த தேதி, முகவரி உடனே ஒப்பிடப்படும்.", "Catch & Fix Mismatches": "பிழைகளை உடனே திருத்துங்கள்", "If names differ, a Correction Path tells you aloud which office fixes it and what to carry, before you submit.": "பெயர் வேறுபட்டால், எந்த அலுவலகம் திருத்தும், என்ன எடுத்துச் செல்ல வேண்டும் என்று விண்ணப்பிக்கும் முன்பே குரலில் சொல்லப்படும்.", "Submit for Review": "அலுவலகத்திற்கு அனுப்புங்கள்", "The pre-checked application reaches the officer's inbox. An authorised officer decides, and you hear the result.": "சரிபார்க்கப்பட்ட விண்ணப்பம் அதிகாரியின் பெட்டிக்குச் செல்லும். அங்கீகரிக்கப்பட்ட அதிகாரி முடிவு செய்வார்; முடிவை நீங்கள் கேட்பீர்கள்.", "Property name transfer": "சொத்து வரி பெயர் மாற்றம்", "Or type your answer": "அல்லது பதிலைத் தட்டச்சு செய்யுங்கள்", "Heard": "கேட்டது", "Lakshmi": "லட்சுமி", "Age": "வயது", "Property tax number": "சொத்து வரி எண்", "Place the card inside the box": "அட்டையைக் கட்டத்துக்குள் வையுங்கள்", "✓ Clear photo · no glare": "✓ தெளிவான படம் · ஒளிர்வு இல்லை", "Use photo": "இந்தப் படம் சரி", "Retake": "மீண்டும் எடு", "2 things to fix": "திருத்த வேண்டியவை 2", "Aadhaar compared with house-tax record, Voter ID and your spoken answers": "ஆதார், வீட்டு வரி ஆவணம், வாக்காளர் அட்டை மற்றும் நீங்கள் சொன்ன பதில்களுடன் ஒப்பிடப்பட்டது", "🏛 Correction Path": "🏛 திருத்தும் வழி", "1. Confirm correct name": "1. சரியான பெயரை உறுதிசெய்யுங்கள்", "2. Visit the office named in the app": "2. செயலியில் சொன்ன அலுவலகத்திற்குச் செல்லுங்கள்", "3. Re-check": "3. மீண்டும் சரிபாருங்கள்", "🔊 Read aloud": "🔊 படித்துக் காட்டு", "The app never changes official records": "செயலி அரசு ஆவணங்களை ஒருபோதும் மாற்றாது", "Reference number": "விண்ணப்ப எண்", "Submitted": "சமர்ப்பிக்கப்பட்டது", "Officer reviewing": "அதிகாரி பரிசீலிக்கிறார்", "Result read aloud in Tamil": "முடிவு தமிழில் படித்துக் காட்டப்படும்", "Review inbox · oldest first": "பரிசீலனைப் பெட்டி · முதலில் வந்தது முதலில்", "Pre-checked applications, in the order they arrived.": "முன்கூட்டியே சரிபார்க்கப்பட்ட விண்ணப்பங்கள், வந்த வரிசைப்படி.", "Name check + AI flags": "பெயர் சரிபார்ப்பு + AI குறிப்புகள்", "Name spelled differently · Correction Path shown. Possible duplicate photo · check original.": "பெயர் எழுத்துக்கூட்டல் வேறுபடுகிறது · திருத்தும் வழி காட்டப்பட்டது. ஒரே படம் மீண்டும் இருக்கலாம் · அசலைச் சரிபாருங்கள்.", "Approve, or return with a reason": "ஒப்புதல், அல்லது காரணத்துடன் திருப்புதல்", "The reason is read aloud to the resident in Tamil. The AI never approves. Every decision logged.": "காரணம் விண்ணப்பதாரருக்குத் தமிழில் படித்துக் காட்டப்படும். AI ஒருபோதும் ஒப்புதல் தராது. ஒவ்வொரு முடிவும் பதிவு செய்யப்படும்.", "SAMPLE DATA": "மாதிரித் தரவு", "⚠ Probably same": "⚠ பெரும்பாலும் ஒன்றே", "Water connection": "குடிநீர் இணைப்பு", "✓ Same": "✓ ஒன்றே", "Trade licence": "வர்த்தக உரிமம்", "Duplicate photo?": "ஒரே படம்?", "NO-2026-00112 · Lakshmi S.": "NO-2026-00112 · லட்சுமி எஸ்.", "Name: probably same · Date of birth: different · Phone: different": "பெயர்: பெரும்பாலும் ஒன்றே · பிறந்த தேதி: வேறு · கைபேசி: வேறு", "Approve": "ஒப்புதல்", "Return with reason": "காரணத்துடன் திருப்பு", "Officer inbox · laptop": "அதிகாரி பெட்டி · கணினி", "Spotlight Feature": "முக்கிய அம்சம்", "The Smart Checker: Solving \"Lakshmi S vs Laxmi\"": "நுண்ணறிவு சரிபார்ப்பான்: \"Lakshmi S vs Laxmi\" தீர்வு", "One person, two spellings. Our name matcher says Same, Probably same or Different, explains why, and never changes your official records.": "ஒரே நபர், இரண்டு எழுத்துக்கூட்டல்கள். எங்கள் பெயர் ஒப்பீடு ஒன்றே, பெரும்பாலும் ஒன்றே அல்லது வேறு என்று சொல்லி, ஏன் என்றும் விளக்கும்; உங்கள் அரசு ஆவணங்களை ஒருபோதும் மாற்றாது.", "Field": "விவரம்", "Document A · Aadhaar Card": "ஆவணம் A · ஆதார் அட்டை", "Document B · other record": "ஆவணம் B · மற்ற ஆவணம்", "Result": "முடிவு", "House-tax record (old)": "வீட்டு வரி ஆவணம் (பழையது)", "Spoken in the app": "செயலியில் சொன்னது", "Score (illustrative)": "மதிப்பெண் (மாதிரி)", "Probably Same": "பெரும்பாலும் ஒன்றே", "• Same sound key (ksh ↔ x)": "• ஒரே ஒலி (ksh ↔ x)", "• Initial": "• முதலெழுத்து", "missing on one document": "ஒரு ஆவணத்தில் இல்லை", "• Address matches": "• முகவரி பொருந்துகிறது", "Show Correction Path": "திருத்தும் வழியைக் காட்டு", "The app flags and explains; it never changes official records. The Correction Path names the office and documents, taken from our research on Kulithalai's local offices.": "செயலி குறித்துக் காட்டி விளக்கும்; அரசு ஆவணங்களை ஒருபோதும் மாற்றாது. திருத்தும் வழி, குளித்தலை உள்ளூர் அலுவலகங்கள் பற்றிய எங்கள் ஆய்வின்படி, அலுவலகத்தையும் ஆவணங்களையும் சொல்லும்.", "A human officer decides": "முடிவு எடுப்பது அதிகாரியே", "Officer Dashboard": "அதிகாரி பலகை", "Built for the Local Body Officer": "உள்ளாட்சி அதிகாரிக்காக உருவாக்கப்பட்டது", "KULITHALAI MUNICIPALITY · KARUR DISTRICT · SAMPLE DATA": "குளித்தலை நகராட்சி · கரூர் மாவட்டம் · மாதிரித் தரவு", "2 ready to review": "பரிசீலனைக்கு 2 தயார்", "1 flagged": "1 குறிக்கப்பட்டது", "Ref no.": "விண்ணப்ப எண்", "Applicant Name": "விண்ணப்பதாரர்", "Service": "சேவை", "Name check": "பெயர் சரிபார்ப்பு", "AI flags": "AI குறிப்புகள்", "Action": "செயல்", "Lakshmi S.": "லட்சுமி எஸ்.", "Name spelled differently · Correction Path shown": "பெயர் எழுத்துக்கூட்டல் வேறு · திருத்தும் வழி காட்டப்பட்டது", "Review": "பரிசீலி", "Murugan K.": "முருகன் கே.", "No flags": "குறிப்பு இல்லை", "Anitha P.": "அனிதா பி.", "Possible duplicate photo · check original": "ஒரே படம் மீண்டும் இருக்கலாம் · அசலைச் சரிபாருங்கள்", "Approve, or return with a reason read aloud to the resident in Tamil. The AI never approves.": "ஒப்புதல் தரலாம், அல்லது தமிழில் படித்துக் காட்டப்படும் காரணத்துடன் திருப்பலாம். AI ஒருபோதும் ஒப்புதல் தராது.", "Every decision logged": "ஒவ்வொரு முடிவும் பதிவு", "Built for every local body in Tamil Nadu": "தமிழ்நாட்டின் ஒவ்வொரு உள்ளாட்சி அமைப்புக்கும்", "Corporations": "மாநகராட்சிகள்", "Municipalities": "நகராட்சிகள்", "Town panchayats": "பேரூராட்சிகள்", "Village panchayats": "கிராம ஊராட்சிகள்", "Urban local bodies: hackathon problem statement. Village panchayats: NIC VP Tax portal, April 2025.": "நகர்ப்புற உள்ளாட்சிகள்: ஹேக்கத்தான் சிக்கல் அறிக்கை. கிராம ஊராட்சிகள்: NIC VP Tax இணையதளம், ஏப்ரல் 2025.", "Trust & Safety": "நம்பிக்கை & பாதுகாப்பு", "Safe and private by design": "பாதுகாப்பும் தனியுரிமையும் அடிப்படையிலேயே", "Consent first": "முதலில் ஒப்புதல்", "A consent screen in Tamil comes before any photo is taken, and a declaration screen before submitting.": "எந்தப் படம் எடுப்பதற்கும் முன் தமிழில் ஒப்புதல் திரை வரும்; சமர்ப்பிக்கும் முன் உறுதிமொழித் திரை வரும்.", "Aadhaar always masked": "ஆதார் எண் மறைப்பு", "Only the last 4 digits are shown. Family members on one phone are separated by a PIN after phone OTP login.": "கடைசி 4 இலக்கங்கள் மட்டுமே காட்டப்படும். கைபேசி OTP உள்நுழைவுக்குப் பிறகு, ஒரே கைபேசியில் உள்ள குடும்ப உறுப்பினர்கள் PIN மூலம் தனித்தனியாக இருப்பார்கள்.", "Officer roles + row-level security": "அதிகாரப் பிரிவு + தரவுப் பாதுகாப்பு", "A resident can only see their own applications. Officers see only their local body's applications. Every decision is logged.": "ஒவ்வொருவரும் தங்கள் விண்ணப்பங்களை மட்டுமே பார்க்க முடியும். அதிகாரிகள் தங்கள் உள்ளாட்சி விண்ணப்பங்களை மட்டுமே பார்ப்பார்கள். ஒவ்வொரு முடிவும் பதிவு செய்யப்படும்.", "Photos deleted after decision": "புகைப்படங்கள் நீக்கம்", "HTTPS in transit and encrypted storage. Document photos sit in a private bucket and are deleted once the officer decides.": "பரிமாற்றத்தில் HTTPS, சேமிப்பில் குறியாக்கம். ஆவணப் படங்கள் தனிப்பட்ட சேமிப்பில் இருக்கும்; அதிகாரி முடிவு செய்ததும் நீக்கப்படும்.", "Experience the Future of Civic Access": "எளிய அரசுச் சேவையை அனுபவியுங்கள்", "Ready to speak your application?": "உங்கள் விண்ணப்பத்தைப் பேசத் தயாரா?", "Try a short sample application in Tamil or English. No Aadhaar login or real identity credentials required.": "தமிழ் அல்லது ஆங்கிலத்தில் ஒரு சிறிய மாதிரி விண்ணப்பத்தை முயற்சி செய்யுங்கள். ஆதார் உள்நுழைவோ உண்மை அடையாள விவரங்களோ தேவையில்லை.", "Launch Interactive Demo": "டெமோவைத் தொடங்கு", "ARSW001 · Our Town, Reimagined · Team Zero Downtime · Works on mobile and desktop browsers": "ARSW001 · நம்ம ஊரு, புதிய பார்வை · Team Zero Downtime · கைபேசி மற்றும் கணினியில் இயங்கும்", "\"Speak your form. Catch mistakes before rejection.\"": "\"படிவத்தைப் பேசுங்கள். நிராகரிப்புக்கு முன்பே தவறுகளைத் திருத்துங்கள்.\"", "Helping residents prepare complete, correct local-body applications, and helping officers review them faster.": "மக்கள் முழுமையான, சரியான உள்ளாட்சி விண்ணப்பங்களைத் தயாரிக்கவும், அதிகாரிகள் விரைவாகப் பரிசீலிக்கவும் உதவுகிறோம்.", "Navigation": "பக்கங்கள்", "Problem & Stats (சிக்கல்)": "சிக்கல் & புள்ளிவிவரம்", "6-Step Workflow (செயல்பாடு)": "6 படி செயல்பாடு", "Name Mismatch Engine (சரிபார்ப்பான்)": "பெயர் சரிபார்ப்பான்", "Field Officer Dashboard (அதிகாரிகள்)": "அதிகாரி பலகை", "Trust & Safety (பாதுகாப்பு)": "பாதுகாப்பு", "Team Zero Downtime · உருவாக்கிய குழு": "உருவாக்கிய குழு · Team Zero Downtime", "Backend, integration, pitch": "பின்தளம், இணைப்பு, விளக்கம்", "App screens, Android build": "செயலித் திரைகள், Android", "Name matcher (ML)": "பெயர் ஒப்பீடு (ML)", "Landing page, animations": "முகப்புப் பக்கம், அசைவூட்டம்", "Pitch, slides, testing": "விளக்கம், ஸ்லைடுகள், சோதனை", "© 2026 Namma Ooru. Open civic technology for Tamil Nadu. Independent project, not an official government website.": "© 2026 நம்ம ஊரு. தமிழ்நாட்டுக்கான திறந்த குடிமக்கள் தொழில்நுட்பம். இது தனிப்பட்ட திட்டம், அரசின் அதிகாரப்பூர்வ இணையதளம் அல்ல.", "ARSW001 · Our Town, Reimagined": "ARSW001 · நம்ம ஊரு, புதிய பார்வை", "Namma Ooru Interactive Demo": "நம்ம ஊரு டெமோ", "A quick preview with sample data. The full app is live at the demo.": "மாதிரித் தரவுடன் ஒரு சிறிய முன்னோட்டம். முழுச் செயலி டெமோவில் உள்ளது.", "Step 1: Choose service": "படி 1: சேவையைத் தேர்ந்தெடுங்கள்", "Property name transfer (சொத்து வரி பெயர் மாற்றம்)": "சொத்து வரி பெயர் மாற்றம்", "New water connection (புதிய குடிநீர் இணைப்பு)": "புதிய குடிநீர் இணைப்பு", "Trade licence (வர்த்தக உரிமம்)": "வர்த்தக உரிமம்", "Step 2: Voice Input Simulator": "படி 2: குரல் மாதிரி", "Speak in Tamil": "தமிழில் பேசுங்கள்", "Step 3: Name check": "படி 3: பெயர் சரிபார்ப்பு", "\"Lakshmi S\" (Aadhaar) and \"Laxmi\" (house-tax record) are spelled differently. The Correction Path tells you how to fix it before you submit.": "\"Lakshmi S\" (ஆதார்), \"Laxmi\" (வீட்டு வரி ஆவணம்) எழுத்துக்கூட்டல் வேறுபடுகிறது. சமர்ப்பிக்கும் முன்பே எப்படித் திருத்துவது என்று திருத்தும் வழி சொல்லும்.", "Date of birth, phone number and address are checked the same way.": "பிறந்த தேதி, கைபேசி எண், முகவரியும் இதே போல் சரிபார்க்கப்படும்.", "Close": "மூடு", "Open the app →": "செயலியைத் திற →", "Namma Ooru": "நம்ம ஊரு", "Namma Ooru · நம்ம ஊரு": "நம்ம ஊரு", "Sound-alike key: laksmi · லட்சுமி": "ஒலி அடையாளம்: laksmi · லட்சுமி", "⚠ 2 details differ": "⚠ 2 விவரங்கள் வேறுபடுகின்றன", "Name: same · Date of birth: different · Phone: different": "பெயர்: ஒன்றே · பிறந்த தேதி: வேறு · கைபேசி: வேறு", "The Smart Checker: one person, many records": "நுண்ணறிவு சரிபார்ப்பான்: ஒரே நபர், பல ஆவணங்கள்", "One person, different details. Our checker compares name, date of birth, phone number and address, says Same, Probably same or Different, explains why, and never changes your official records.": "ஒரே நபர், வேறுபட்ட விவரங்கள். பெயர், பிறந்த தேதி, கைபேசி எண், முகவரி ஆகியவற்றை ஒப்பிட்டு ஒன்றே, பெரும்பாலும் ஒன்றே அல்லது வேறு என்று சொல்லி, ஏன் என்றும் விளக்கும்; உங்கள் அரசு ஆவணங்களை ஒருபோதும் மாற்றாது.", "Details to fix": "திருத்த வேண்டியவை", "Date of birth · Phone": "பிறந்த தேதி · கைபேசி", "• Name matches": "• பெயர் பொருந்துகிறது", "• Date of birth differs (1968 vs 1966)": "• பிறந்த தேதி வேறுபடுகிறது (1968 vs 1966)", "• Phone number differs": "• கைபேசி எண் வேறுபடுகிறது", "Check": "சரிபார்ப்பு", "Date of birth and phone differ · Correction Path shown": "பிறந்த தேதி, கைபேசி வேறுபடுகின்றன · திருத்தும் வழி காட்டப்பட்டது", "Step 3: Document check": "படி 3: ஆவணச் சரிபார்ப்பு", "The name matches on Aadhaar and the house-tax record. The date of birth (Voter ID) and phone number (house-tax record) differ. The Correction Path tells you how to fix them before you submit.": "ஆதாரிலும் வீட்டு வரி ஆவணத்திலும் பெயர் ஒன்றே. பிறந்த தேதி (வாக்காளர் அட்டை), கைபேசி எண் (வீட்டு வரி ஆவணம்) வேறுபடுகின்றன. சமர்ப்பிக்கும் முன்பே எப்படித் திருத்துவது என்று திருத்தும் வழி சொல்லும்.", "Phone on tax record: 94XXX X7316": "வரி ஆவணத்தில் கைபேசி: 94XXX X7316", "Lakshmi S": "லட்சுமி எஸ்"};
+  var EN = {"Problem · சிக்கல்": "Problem", "How It Works · செயல்படும் முறை": "How It Works", "The Checker · சரிபார்ப்பான்": "The Checker", "For Officers · அதிகாரிகளுக்கு": "For Officers", "Where it works · எங்கே": "Where it works", "Trust · பாதுகாப்பு": "Trust", "\"சொத்து வரி பெயர் மாற்றம்...\"": "\"Property tax name transfer...\"", "Resident app · குடிமக்கள்": "Resident app", "Officer inbox · அதிகாரி": "Officer inbox", "🔊 உங்கள் பெயர் என்ன?": "🔊 What is your name?", "என் பெயர் லட்சுமி": "My name is Lakshmi", "— சரியா?": "— is that right?", "✓ சரி": "✓ Correct", "✎ மாற்று": "✎ Change", "அட்டையை கட்டத்துக்குள் வையுங்கள்": "", "முன்கூட்டியே சரிபார்க்கப்பட்ட விண்ணப்பங்கள், வந்த வரிசைப்படி.": "", "அதிகாரி ஒப்புதல் அளிக்கிறார் அல்லது காரணத்துடன் திருப்பி அனுப்புகிறார்.": "", "தமிழ்நாட்டின் ஒவ்வொரு உள்ளாட்சி அமைப்புக்கும்": "", "மாநகராட்சிகள்": "", "நகராட்சிகள்": "", "பேரூராட்சிகள்": "", "கிராம ஊராட்சிகள்": "", "Namma Ooru · நம்ம ஊரு": "Namma Ooru", "Problem & Stats (சிக்கல்)": "Problem & Stats", "6-Step Workflow (செயல்பாடு)": "6-Step Workflow", "Name Mismatch Engine (சரிபார்ப்பான்)": "Document Checker", "Field Officer Dashboard (அதிகாரிகள்)": "Field Officer Dashboard", "Trust & Safety (பாதுகாப்பு)": "Trust & Safety", "Team Zero Downtime · உருவாக்கிய குழு": "Team Zero Downtime", "Property name transfer (சொத்து வரி பெயர் மாற்றம்)": "Property name transfer", "New water connection (புதிய குடிநீர் இணைப்பு)": "New water connection", "Trade licence (வர்த்தக உரிமம்)": "Trade licence", "\"என் பெயர் லட்சுமி...\"": "\"My name is Lakshmi...\"", "\"என் பெயர் லட்சுமி எஸ், ஆதார் எண் உள்ளது...\"": "\"My name is Lakshmi S, I have my Aadhaar number...\"", "\"வாக்காளர் அட்டையில் பிறந்த ஆண்டு 1966 என்று உள்ளது...\"": "\"My Voter ID says born in 1966...\"", "\"ஆம், Lakshmi S சரி.\"": "\"Yes, Lakshmi S is correct.\"", "\"ஆதாரில் Lakshmi S என்று உள்ளது. சரியா? — ஆம்\"": "\"Aadhaar says Lakshmi S. Is that right? — Yes\""};
+  var ORIG = new WeakMap();
+  function L(en, ta) { return document.body.classList.contains('mode-ta') ? ta : en; }
+  function translatePage(lang) {
+    var toTa = lang === 'ta', D = lang === 'ta' ? TA : lang === 'en' ? EN : null;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var pe = n.parentElement; return (!pe || pe.tagName === 'SCRIPT' || pe.tagName === 'STYLE' || !n.nodeValue.trim()) ? 2 : 1; } });
+    var n;
+    while ((n = w.nextNode())) {
+      if (!ORIG.has(n)) ORIG.set(n, n.nodeValue);
+      var o = ORIG.get(n), key = o.trim().replace(/\s+/g, ' ');
+      var pe = n.parentElement;
+      if (D && key in D) {
+        n.nodeValue = D[key] ? o.replace(o.trim(), D[key]) : '';
+        if (!D[key] && pe.childNodes.length === 1) pe.classList.add('lang-empty'); else pe.classList.remove('lang-empty');
+      } else { n.nodeValue = o; pe.classList.remove('lang-empty'); }
+    }
+    document.querySelectorAll('select option').forEach(function (op) {
+      if (!op.dataset.en) op.dataset.en = op.textContent;
+      op.textContent = D && D[op.dataset.en] ? D[op.dataset.en] : op.dataset.en;
+    });
+  }
+  window.__refreshDynamic = function () {};
+
+  // language: both -> Tamil -> English
+  var modes = [['', 'தமிழ் + EN'], ['mode-ta', 'தமிழ்'], ['mode-en', 'English']];
+  var m = 0, langDisplay = document.getElementById('langDisplay');
+  try { var saved = parseInt(localStorage.getItem('nammaooru-lang') || '0', 10); if (saved >= 0 && saved < 3) m = saved; } catch (e) {}
+  function applyLang() {
+    document.body.classList.remove('mode-ta', 'mode-en');
+    if (modes[m][0]) document.body.classList.add(modes[m][0]);
+    langDisplay.textContent = modes[m][1];
+    document.documentElement.lang = m === 1 ? 'ta' : 'en';
+    translatePage(m === 1 ? 'ta' : m === 2 ? 'en' : null);
+    window.__refreshDynamic();
+  }
+  applyLang();
+  document.getElementById('langToggle').addEventListener('click', function () {
+    m = (m + 1) % modes.length; applyLang();
+    try { localStorage.setItem('nammaooru-lang', String(m)); } catch (e) {}
+  });
+
+  // how it works: steps drive the phone UI
+  var steps = document.querySelectorAll('#steps .step'), scrs = document.querySelectorAll('#howRes .scr');
+  var cur = 1, timer = null;
+  function show(n) {
+    cur = n;
+    steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.s === n); });
+    scrs.forEach(function (s) { s.classList.toggle('on', +s.dataset.s === n); });
+    document.getElementById('uiStep').textContent = L('Step ' + n + ' of 6', 'படி ' + n + ' / 6');
+    document.getElementById('uiCap').textContent = L('Resident app · step ' + n, 'குடிமக்கள் செயலி · படி ' + n);
+  }
+  function auto() { stop(); timer = setInterval(function () { show(cur % 6 + 1); }, 3200); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  steps.forEach(function (s) { s.addEventListener('click', function () { show(+s.dataset.s); stop(); }); });
+  var howBox = document.getElementById('howRes');
+  if (!reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) auto(); else stop(); }); }, { threshold: 0.4 }).observe(howBox);
+    howBox.addEventListener('mouseenter', stop);
+  }
+
+  // resident / officer tabs
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      var off = t.dataset.view === 'off';
+      document.getElementById('howRes').hidden = off; document.getElementById('howOff').hidden = !off;
+    });
+  });
+
+  // checker: correction path toggle
+  var resolved = false;
+  document.getElementById('resolveBtn').addEventListener('click', function () {
+    resolved = !resolved;
+    var b = document.getElementById('checkerStatusBadge');
+    b.classList.toggle('fixed', resolved);
+    paintResolve();
+  });
+  function paintResolve() {
+    document.getElementById('matchScoreText').textContent = resolved ? L('Fix first', 'முதலில் திருத்துங்கள்') : '2';
+    document.getElementById('matchLabel').textContent = resolved ? L('Correction Path shown', 'திருத்தும் வழி காட்டப்பட்டது') : L('Date of birth · Phone', 'பிறந்த தேதி · கைபேசி');
+    document.getElementById('resolveBtnText').textContent = resolved ? L('1. Confirm which detail is correct · 2. Visit the office named in the app · 3. Re-check', '1. எந்த விவரம் சரி என்று உறுதிசெய்யுங்கள் · 2. செயலியில் சொன்ன அலுவலகத்திற்குச் செல்லுங்கள் · 3. மீண்டும் சரிபாருங்கள்') : L('Show Correction Path', 'திருத்தும் வழியைக் காட்டு');
+  }
+  var prevRefresh = window.__refreshDynamic;
+  window.__refreshDynamic = function () { prevRefresh(); show(cur); paintResolve(); };
+  window.__refreshDynamic();
+
+  // hero mic simulation
+  var phrases = ['"சொத்து வரி பெயர் மாற்றம்..."', '"என் பெயர் லட்சுமி எஸ், ஆதார் எண் உள்ளது..."', '"வாக்காளர் அட்டையில் பிறந்த ஆண்டு 1966 என்று உள்ளது..."', '"ஆம், Lakshmi S சரி."'];
+  var pi = 0;
+  document.getElementById('heroMicBtn').addEventListener('click', function () { pi = (pi + 1) % phrases.length; var t = phrases[pi]; document.getElementById('simStatus').textContent = document.body.classList.contains('mode-en') && EN[t] ? EN[t] : t; });
+
+  // demo modal
+  var modal = document.getElementById('demoModal');
+  function toggle(open) { modal.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : ''; }
+  document.getElementById('openDemoModal').addEventListener('click', function () { toggle(true); });
+  document.getElementById('closeDemoModal').addEventListener('click', function () { toggle(false); });
+  document.getElementById('modalCloseBtn2').addEventListener('click', function () { toggle(false); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
+  modal.querySelector('a[href="#how-it-works"]').addEventListener('click', function () { toggle(false); });
+  var mp = ['"என் பெயர் லட்சுமி..."', '"ஆதாரில் Lakshmi S என்று உள்ளது. சரியா? — ஆம்"', '"வாக்காளர் அட்டையில் பிறந்த ஆண்டு 1966 என்று உள்ளது..."'], mi = 0;
+  document.getElementById('modalRecordBtn').addEventListener('click', function () { mi = (mi + 1) % mp.length; var t2 = mp[mi]; document.getElementById('modalTranscript').textContent = document.body.classList.contains('mode-en') && EN[t2] ? EN[t2] : t2; });
+})();
+</script>
+</body>
+</html>

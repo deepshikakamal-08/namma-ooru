@@ -4,6 +4,7 @@
 - require_officer / require_admin / require_superadmin / require_staff check the role (and that the
   account is active and, for officers/admins, has a department).
 - member sessions: after the right 4-digit PIN, a 30-minute signed token (X-Member-Session).
+- staff must have passed two-step verification (token "aal" = "aal2") unless STAFF_MFA=off.
 - PINs are stored only as a salted PBKDF2 hash (Python standard library, nothing to install).
 """
 import base64
@@ -32,6 +33,7 @@ class User:
     email: Optional[str] = None
     department_id: Optional[str] = None
     active: bool = True
+    aal: Optional[str] = None  # "aal2" = passed two-step verification (MFA)
 
     @property
     def is_officer(self) -> bool:
@@ -63,13 +65,27 @@ async def get_user(authorization: Optional[str] = Header(default=None)) -> User:
     rows = await supa.select("profiles", id=f"eq.{info['id']}", select="*")  # "*" works before and after 03_roles
     p = rows[0] if rows else {}
     user = User(id=info["id"], role=p.get("role") or "villager", phone=info.get("phone"), email=info.get("email"),
-                department_id=p.get("department_id"), active=p.get("active", True) is not False)
+                department_id=p.get("department_id"), active=p.get("active", True) is not False, aal=_aal(token))
     if not user.active:
         raise ApiError(403, "ACCOUNT_DISABLED", "This account has been disabled. Contact your administrator")
     if len(_cache) > 5000:
         _cache.clear()
     _cache[token] = (time.time() + 60, user)
     return user
+
+
+def _aal(token: str) -> Optional[str]:
+    """Authentication level from the token. Safe to read without the key: Supabase has just
+    confirmed this exact token in auth_user() above."""
+    try:
+        return jwt.decode(token, options={"verify_signature": False}).get("aal")
+    except jwt.PyJWTError:
+        return None
+
+
+def _need_mfa(user: User) -> None:
+    if config.STAFF_MFA and user.aal != "aal2":
+        raise ApiError(403, "MFA_REQUIRED", "Two-step verification needed. Please sign in again with your authenticator code")
 
 
 def forget(user_id: str) -> None:
@@ -81,6 +97,7 @@ def forget(user_id: str) -> None:
 async def require_officer(user: User = Depends(get_user)) -> User:
     if not user.is_officer:
         raise ApiError(403, "FORBIDDEN", "Officer access only")
+    _need_mfa(user)
     if not user.department_id:
         raise ApiError(403, "NO_DEPARTMENT", "This officer is not assigned to a department yet")
     return user
@@ -89,6 +106,7 @@ async def require_officer(user: User = Depends(get_user)) -> User:
 async def require_admin(user: User = Depends(get_user)) -> User:
     if not user.is_admin:
         raise ApiError(403, "FORBIDDEN", "Admin access only")
+    _need_mfa(user)
     if not user.department_id:
         raise ApiError(403, "NO_DEPARTMENT", "This admin is not assigned to a department yet")
     return user
@@ -97,12 +115,14 @@ async def require_admin(user: User = Depends(get_user)) -> User:
 async def require_superadmin(user: User = Depends(get_user)) -> User:
     if not user.is_superadmin:
         raise ApiError(403, "FORBIDDEN", "Super admin access only")
+    _need_mfa(user)
     return user
 
 
 async def require_manager(user: User = Depends(get_user)) -> User:
     """Admin (own department) or super admin (everything)."""
     if user.is_superadmin:
+        _need_mfa(user)
         return user
     return await require_admin(user)
 
@@ -110,6 +130,7 @@ async def require_manager(user: User = Depends(get_user)) -> User:
 async def require_staff(user: User = Depends(get_user)) -> User:
     if user.role not in STAFF_ROLES:
         raise ApiError(403, "FORBIDDEN", "Staff access only")
+    _need_mfa(user)
     return user
 
 

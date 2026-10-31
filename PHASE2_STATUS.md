@@ -15,6 +15,10 @@ Super admin → admin → officer → resident. Departments table, department-sc
 dashboard, create / disable logins (Supabase Admin API), activity log per department, route guard in
 the app. Tests: `python backend/tests/test_roles.py` → 23/23.
 
+## Two-step verification for staff (added)
+Password + authenticator-app code (Supabase TOTP) for officer / admin / super admin; backend requires `aal2`
+on every staff endpoint; "Reset 2-step" for lost phones. Tests: `python backend/tests/test_roles.py` → 30/30.
+
 ## Photo safety + load test (added)
 - In-app camera only on the phone app (Capacitor Camera, no gallery); web falls back to the camera input.
 - Server checks the real file type from the bytes (JPEG / PNG / WebP), 5 MB cap, 200-6000 px.

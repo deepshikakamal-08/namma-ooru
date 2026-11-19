@@ -39,3 +39,5 @@ Supabase → Authentication → Multi-Factor: **Authenticator app (TOTP) = enabl
 Open `<app>/superadmin`, set up the authenticator, then create departments and admins.
 Share the `/staff` link only with officers and admins (it is not linked anywhere public).
 Emergency switch for the super-admin two-step check: `STAFF_MFA=off` (backend) + `VITE_STAFF_MFA=off` (app).
+
+
